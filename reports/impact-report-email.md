@@ -1,40 +1,40 @@
-**Subject:** AIBAST weekly and monthly impact report - November 29, 2026
+**Subject:** AIBAST weekly and monthly impact report - November 30, 2026
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-11-29T05:27:01Z`
+**Snapshot:** `2026-11-30T05:13:12Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 36,308 | +1,249 observed - partial | +11,216 observed - partial |
-| Git clones | 33,030 | +1,249 observed | +11,198 observed |
-| Clones excluding CI estimate | 33,030 | +1,817 (+5.8%) | +11,892 (+56.3%) |
-| AIBAST repository and Pages views | 1,583 | +67 observed | +356 observed |
+| AIBAST observed repository downloads | 37,047 | +1,248 observed - partial | +11,326 observed - partial |
+| Git clones | 33,337 | +1,248 observed | +11,308 observed |
+| Clones excluding CI estimate | 33,337 | +2,124 (+6.8%) | +11,984 (+56.1%) |
+| AIBAST repository and Pages views | 1,595 | +67 observed | +365 observed |
 | jsDelivr file hits | 537 | +0 observed | +18 observed |
-| Release asset downloads | 2,741 | +579 (+26.8%) | +1,821 (+197.9%) |
+| Release asset downloads | 3,173 | +1,011 (+46.8%) | +2,250 (+243.8%) |
 | AIBAST direct agent file downloads | 1,182 | +158 (+15.4%) | +493 (+71.6%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +17 (+17.2%) |
-| AIBAST installer file downloads | 400 | +57 (+16.6%) | +166 (+70.9%) |
-| Unique cloners (14-day window) | 804 | -13 (-1.6%) snapshot change | +98 (+13.9%) snapshot change |
-| Unique visitors (14-day window) | 101 | +24 (+31.2%) snapshot change | +66 (+188.6%) snapshot change |
+| AIBAST installer file downloads | 400 | +57 (+16.6%) | +163 (+68.8%) |
+| Unique cloners (14-day window) | 791 | -26 (-3.2%) snapshot change | +55 (+7.5%) snapshot change |
+| Unique visitors (14-day window) | 101 | +24 (+31.2%) snapshot change | +58 (+134.9%) snapshot change |
 
 ## Community engagement
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
-| GitHub forks | 9 | +0 (+0.0%) | +0 (+0.0%) |
+| GitHub forks | 10 | +1 (+11.1%) | +1 (+11.1%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
 | Open GitHub issues | 17 | +1 (+6.2%) | +0 (+0.0%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 1,644 | +81 (+5.2%) - partial | +1,419 (+630.7%) - partial |
-| Workshop views (14-day top paths) | 4 | Baseline unavailable | +1 (+33.3%) snapshot change |
+| Workshop usage events | 1,788 | +225 (+14.4%) - partial | +1,562 (+691.2%) - partial |
+| Workshop views (14-day top paths) | 4 | Baseline unavailable | +0 (+0.0%) snapshot change |
 | Workshop file downloads | 517 | +3 (+0.6%) | +295 (+132.9%) |
-| Workshop bundle downloads | 1,123 | +74 (+7.1%) | +1,123 |
+| Workshop bundle downloads | 1,267 | +218 (+20.8%) | +1,267 |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -66,11 +66,11 @@
 ## Top weekly movers
 
 **Workshop usage**
-- M&A Target Sourcing Agent: +5 (current 23)
-- Account Intelligence Agent: +4 (current 98)
-- Supply Risk Monitoring Agent: +3 (current 20)
-- Ask HR Agent: +1 (current 40)
-- Asset Maintenance Forecast Agent: +1 (current 21)
+- M&A Target Sourcing Agent: +7 (current 25)
+- Account Intelligence Agent: +6 (current 100)
+- Supply Risk Monitoring Agent: +5 (current 22)
+- Ask HR Agent: +3 (current 42)
+- Asset Maintenance Forecast Agent: +3 (current 23)
 
 **Agent downloads**
 - Meeting Prep: +4 (current 18)
@@ -82,11 +82,11 @@
 ## Top monthly movers
 
 **Workshop usage**
-- Deal Progression Agent: +53 (current 83)
-- Account Intelligence Agent: +49 (current 98)
-- Field Service Dispatch Agent: +34 (current 37)
-- M&A Target Sourcing Agent: +23 (current 23)
-- Ask HR Agent: +22 (current 40)
+- Deal Progression Agent: +55 (current 85)
+- Account Intelligence Agent: +50 (current 100)
+- Field Service Dispatch Agent: +36 (current 39)
+- M&A Target Sourcing Agent: +25 (current 25)
+- Ask HR Agent: +24 (current 42)
 
 **Agent downloads**
 - Account Intelligence Agent: +12 (current 30)
