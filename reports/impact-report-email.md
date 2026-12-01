@@ -1,25 +1,25 @@
-**Subject:** AIBAST weekly and monthly impact report - November 30, 2026
+**Subject:** AIBAST weekly and monthly impact report - December 1, 2026
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-11-30T05:29:29Z`
+**Snapshot:** `2026-12-01T05:14:57Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 37,051 | +1,248 observed - partial | +11,326 observed - partial |
-| Git clones | 33,337 | +1,248 observed | +11,308 observed |
-| Clones excluding CI estimate | 33,337 | +1,786 (+5.7%) | +11,728 (+54.3%) |
-| AIBAST repository and Pages views | 1,595 | +67 observed | +365 observed |
+| AIBAST observed repository downloads | 37,449 | +1,464 observed - partial | +11,523 observed - partial |
+| Git clones | 33,732 | +1,464 observed | +11,505 observed |
+| Clones excluding CI estimate | 33,732 | +2,181 (+6.9%) | +12,123 (+56.1%) |
+| AIBAST repository and Pages views | 1,662 | +110 observed | +422 observed |
 | jsDelivr file hits | 537 | +0 observed | +18 observed |
-| Release asset downloads | 3,177 | +489 (+18.2%) | +2,251 (+243.1%) |
+| Release asset downloads | 3,180 | +492 (+18.3%) | +2,254 (+243.4%) |
 | AIBAST direct agent file downloads | 1,182 | +4 (+0.3%) | +493 (+71.6%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +17 (+17.2%) |
-| AIBAST installer file downloads | 404 | +51 (+14.4%) | +164 (+68.3%) |
-| Unique cloners (14-day window) | 791 | -87 (-9.9%) snapshot change | +47 (+6.3%) snapshot change |
-| Unique visitors (14-day window) | 101 | +18 (+21.7%) snapshot change | +54 (+114.9%) snapshot change |
+| AIBAST installer file downloads | 407 | +54 (+15.3%) | +167 (+69.6%) |
+| Unique cloners (14-day window) | 778 | -100 (-11.4%) snapshot change | +34 (+4.6%) snapshot change |
+| Unique visitors (14-day window) | 98 | +15 (+18.1%) snapshot change | +51 (+108.5%) snapshot change |
 
 ## Community engagement
 
@@ -31,8 +31,8 @@
 | Open GitHub issues | 17 | +1 (+6.2%) | +0 (+0.0%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 1,788 | +153 (+9.4%) - partial | +1,562 (+691.2%) - partial |
-| Workshop views (14-day top paths) | 4 | Baseline unavailable | +0 (+0.0%) snapshot change |
+| Workshop usage events | 1,784 | +149 (+9.1%) - partial | +1,558 (+689.4%) - partial |
+| Workshop views (14-day top paths) | Unavailable | Unavailable | Unavailable |
 | Workshop file downloads | 517 | +3 (+0.6%) | +295 (+132.9%) |
 | Workshop bundle downloads | 1,267 | +146 (+13.0%) | +1,267 |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
@@ -66,11 +66,11 @@
 ## Top weekly movers
 
 **Workshop usage**
-- M&A Target Sourcing Agent: +6 (current 25)
 - Account Intelligence Agent: +5 (current 100)
 - Supply Risk Monitoring Agent: +4 (current 22)
 - Ask HR Agent: +2 (current 42)
 - Asset Maintenance Forecast Agent: +2 (current 23)
+- Benefits Enrollment Agent: +2 (current 21)
 
 **Agent downloads**
 - Meeting Prep: +3 (current 18)
@@ -82,8 +82,8 @@
 - Deal Progression Agent: +55 (current 85)
 - Account Intelligence Agent: +50 (current 100)
 - Field Service Dispatch Agent: +36 (current 39)
-- M&A Target Sourcing Agent: +25 (current 25)
 - Ask HR Agent: +24 (current 42)
+- Inventory Visibility Agent: +24 (current 24)
 
 **Agent downloads**
 - Account Intelligence Agent: +12 (current 30)
