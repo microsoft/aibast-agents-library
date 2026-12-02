@@ -69,20 +69,6 @@ it with `probe`, and pass it to `plan` and `deploy`.
 | Real data | `probe <solution> --env <environment>` | With the person's sign-in |
 | Any AI | Give a fresh AI only "Get <SKILL.md> and do it." It passes with one question and answers that match the source | By hand today |
 
-## Check levels
-
-A check names the level it ran at.
-
-| Level | What it checks | Needs sign-in |
-|---|---|---|
-| **Source** | The files in the repository, offline: agent files, fit guides, the registry | No |
-| **Package** | The exact solution ZIP that will be imported | No |
-| **Environment** | The imported solution in a real environment, with the person's data | Yes |
-
-Passing a level means the checks at that level passed. It is not a Microsoft
-certification, and an imported solution is reviewed by the environment's own
-administrators before people use it. Exit codes are in [Exit codes and output](exit-codes.md).
-
 ## What is not standard yet
 
 - One data system is proven (Dynamics 365).
