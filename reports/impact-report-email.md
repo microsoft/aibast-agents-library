@@ -1,18 +1,18 @@
-**Subject:** AIBAST weekly and monthly impact report - December 1, 2026
+**Subject:** AIBAST weekly and monthly impact report - December 2, 2026
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-01T05:33:59Z`
+**Snapshot:** `2026-12-02T05:15:19Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 37,453 | +1,464 observed - partial | +11,523 observed - partial |
-| Git clones | 33,732 | +1,464 observed | +11,505 observed |
+| AIBAST observed repository downloads | 37,453 | +1,312 observed - partial | +11,255 observed - partial |
+| Git clones | 33,732 | +1,312 observed | +11,237 observed |
 | Clones excluding CI estimate | 33,732 | +1,951 (+6.1%) | +11,900 (+54.5%) |
-| AIBAST repository and Pages views | 1,662 | +110 observed | +422 observed |
+| AIBAST repository and Pages views | 1,662 | +94 observed | +414 observed |
 | jsDelivr file hits | 537 | +0 observed | +18 observed |
 | Release asset downloads | 3,184 | +474 (+17.5%) | +2,255 (+242.7%) |
 | AIBAST direct agent file downloads | 1,182 | +4 (+0.3%) | +491 (+71.1%) |
