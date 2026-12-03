@@ -107,6 +107,10 @@ The files themselves live under [`agents/@aibast-agents-library/`](agents/@aibas
 
 ---
 
+## A flight recorder for your AI
+
+The Brainstem records every turn. Under each answer the chat shows which agent ran and what it returned. When a turn goes wrong, edit that one agent file and ask again: the fix is live on the next message, with no restart. **Export** saves the conversation as a plain file and **Import** resumes it later. Agents are plain Python and conversations are plain transcript files, so none of it is tied to one AI. See [why the Brainstem](https://microsoft.github.io/aibast-agents-library/why.html#recorder).
+
 ## The Stack: Brainstem → Azure → Copilot Studio
 
 RAPP teaches you the Microsoft AI stack one layer at a time. Start with the brainstem locally, then layer up when you're ready.
