@@ -2,7 +2,7 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-03T05:26:24Z`
+**Snapshot:** `2026-12-03T05:40:02Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
@@ -11,15 +11,15 @@
 |---|---:|---:|---:|
 | AIBAST observed repository downloads | 37,713 | +1,214 observed - partial | +11,230 observed - partial |
 | Git clones | 33,979 | +1,214 observed | +11,212 observed |
-| Clones excluding CI estimate | 33,979 | +1,890 (+5.9%) | +11,950 (+54.2%) |
+| Clones excluding CI estimate | 33,979 | +1,711 (+5.3%) | +11,752 (+52.9%) |
 | AIBAST repository and Pages views | 1,671 | +96 observed | +414 observed |
 | jsDelivr file hits | 537 | +0 observed | +18 observed |
-| Release asset downloads | 3,197 | +477 (+17.5%) | +2,193 (+218.4%) |
-| AIBAST direct agent file downloads | 1,183 | +5 (+0.4%) | +492 (+71.2%) |
+| Release asset downloads | 3,197 | +470 (+17.2%) | +2,189 (+217.2%) |
+| AIBAST direct agent file downloads | 1,183 | +4 (+0.3%) | +491 (+71.0%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +17 (+17.2%) |
-| AIBAST installer file downloads | 419 | +39 (+10.3%) | +170 (+68.3%) |
-| Unique cloners (14-day window) | 770 | -100 (-11.5%) snapshot change | +34 (+4.6%) snapshot change |
-| Unique visitors (14-day window) | 97 | +6 (+6.6%) snapshot change | +46 (+90.2%) snapshot change |
+| AIBAST installer file downloads | 419 | +33 (+8.5%) | +167 (+66.3%) |
+| Unique cloners (14-day window) | 770 | -68 (-8.1%) snapshot change | +33 (+4.5%) snapshot change |
+| Unique visitors (14-day window) | 97 | +2 (+2.1%) snapshot change | +37 (+61.7%) snapshot change |
 
 ## Community engagement
 
@@ -28,7 +28,7 @@
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
 | GitHub forks | 11 | +2 (+22.2%) | +3 (+37.5%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
-| Open GitHub issues | 17 | +0 (+0.0%) | +0 (+0.0%) |
+| Open GitHub issues | 17 | +1 (+6.2%) | +0 (+0.0%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
 | Workshop usage events | 1,788 | +147 (+9.0%) - partial | +1,560 (+684.2%) - partial |
@@ -74,7 +74,6 @@
 
 **Agent downloads**
 - Meeting Prep: +3 (current 18)
-- Account Intelligence Orchestrator: +1 (current 11)
 - Account Risk Assessment: +1 (current 15)
 
 ## Top monthly movers
