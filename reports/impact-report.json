@@ -9,28 +9,28 @@
   ],
   "coverage": {
     "achievements": {
-      "as_of": "2026-12-03T05:40:02Z",
+      "as_of": "2026-12-04T05:12:07Z",
       "status": "available"
     },
     "agent_acquisitions": {
-      "as_of": "2026-12-03T05:40:02Z",
+      "as_of": "2026-12-04T05:12:07Z",
       "status": "partial"
     },
     "agent_upvotes": {
-      "as_of": "2026-12-03T05:40:02Z",
+      "as_of": "2026-12-04T05:12:07Z",
       "status": "partial"
     },
     "file_downloads": {
-      "as_of": "2026-12-03T05:40:02Z",
+      "as_of": "2026-12-04T05:12:07Z",
       "status": "complete"
     },
     "traffic": {
-      "as_of": "2026-12-03T05:40:02Z",
+      "as_of": "2026-12-04T05:12:07Z",
       "reason": null,
       "status": "live"
     },
     "workshops": {
-      "as_of": "2026-12-03T05:40:02Z",
+      "as_of": "2026-12-04T05:12:07Z",
       "status": "partial"
     }
   },
@@ -87,7 +87,7 @@
       "@aibast-agents-library/asset-maintenance-forecast": {
         "acquisitions": 0,
         "display_name": "Asset Maintenance Forecast Agent",
-        "downloads": 19,
+        "downloads": 20,
         "upvotes": 0
       },
       "@aibast-agents-library/benefits-enrollment-assistant": {
@@ -624,7 +624,7 @@
         "source": "downloads",
         "status": "available",
         "unit": "count",
-        "value": 37713
+        "value": 37986
       },
       {
         "daily_fields": [
@@ -641,7 +641,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 33979
+        "value": 34250
       },
       {
         "id": "clones_excluding_ci",
@@ -655,7 +655,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 33979
+        "value": 34250
       },
       {
         "daily_fields": [
@@ -672,7 +672,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 1671
+        "value": 1702
       },
       {
         "daily_fields": [
@@ -703,7 +703,7 @@
         "source": "releases",
         "status": "available",
         "unit": "count",
-        "value": 3197
+        "value": 3199
       },
       {
         "id": "agent_file_downloads",
@@ -717,7 +717,7 @@
         "source": "file_metrics",
         "status": "available",
         "unit": "count",
-        "value": 1183
+        "value": 1184
       },
       {
         "id": "skill_downloads",
@@ -745,7 +745,7 @@
         "source": "file_metrics",
         "status": "available",
         "unit": "count",
-        "value": 419
+        "value": 420
       },
       {
         "id": "clone_uniques_14d",
@@ -759,7 +759,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 770
+        "value": 763
       },
       {
         "id": "view_uniques_14d",
@@ -773,7 +773,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 97
+        "value": 96
       },
       {
         "id": "stars",
@@ -829,7 +829,7 @@
         "source": "repo",
         "status": "available",
         "unit": "count",
-        "value": 17
+        "value": 16
       },
       {
         "id": "agent_upvotes",
@@ -872,7 +872,7 @@
         "source": "workshops",
         "status": "partial",
         "unit": "count",
-        "value": 1788
+        "value": 1784
       },
       {
         "id": "workshop_views_14d",
@@ -885,9 +885,9 @@
         ],
         "section": "Community engagement",
         "source": "workshop_views",
-        "status": "available",
+        "status": "unavailable",
         "unit": "count",
-        "value": 4
+        "value": null
       },
       {
         "id": "workshop_file_downloads",
@@ -1653,8 +1653,8 @@
         "display_name": "M&A Target Sourcing Agent",
         "feedback_reports": 0,
         "file_downloads": 3,
-        "usage_events": 25,
-        "views_14d": 4
+        "usage_events": 21,
+        "views_14d": null
       },
       "maintenance-scheduling": {
         "achievement_completions": 0,
@@ -2113,7 +2113,7 @@
       }
     }
   },
-  "generated_at": "2026-12-03T05:40:02Z",
+  "generated_at": "2026-12-04T05:12:07Z",
   "links": {
     "email": "https://microsoft.github.io/aibast-agents-library/reports/impact-report-email.txt",
     "html": "https://microsoft.github.io/aibast-agents-library/reports/impact-report.html",
@@ -2202,10 +2202,10 @@
         "agent_file_downloads": {
           "baseline": 692,
           "calculation": "snapshot_change",
-          "change": 491,
-          "change_percent": 71.0,
+          "change": 492,
+          "change_percent": 71.1,
           "status": "available",
-          "value": 1183
+          "value": 1184
         },
         "agent_upvotes": {
           "baseline": null,
@@ -2226,26 +2226,26 @@
         "cdn_hits": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 18,
+          "change": 12,
           "change_percent": null,
           "status": "available",
-          "value": 18
+          "value": 12
         },
         "clone_uniques_14d": {
           "baseline": 737,
           "calculation": "snapshot_change",
-          "change": 33,
-          "change_percent": 4.5,
+          "change": 26,
+          "change_percent": 3.5,
           "status": "available",
-          "value": 770
+          "value": 763
         },
         "clones_excluding_ci": {
           "baseline": 22227,
           "calculation": "snapshot_change",
-          "change": 11752,
-          "change_percent": 52.9,
+          "change": 12023,
+          "change_percent": 54.1,
           "status": "available",
-          "value": 33979
+          "value": 34250
         },
         "forks": {
           "baseline": 8,
@@ -2258,18 +2258,18 @@
         "git_clones": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 11212,
+          "change": 10717,
           "change_percent": null,
           "status": "available",
-          "value": 11212
+          "value": 10717
         },
         "installer_downloads": {
           "baseline": 252,
           "calculation": "snapshot_change",
-          "change": 167,
-          "change_percent": 66.3,
+          "change": 168,
+          "change_percent": 66.7,
           "status": "available",
-          "value": 419
+          "value": 420
         },
         "observed_files": {
           "baseline": 9756,
@@ -2282,26 +2282,26 @@
         "open_issues": {
           "baseline": 17,
           "calculation": "snapshot_change",
-          "change": 0,
-          "change_percent": 0.0,
+          "change": -1,
+          "change_percent": -5.9,
           "status": "available",
-          "value": 17
+          "value": 16
         },
         "page_views": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 414,
+          "change": 428,
           "change_percent": null,
           "status": "available",
-          "value": 414
+          "value": 428
         },
         "release_downloads": {
           "baseline": 1008,
           "calculation": "snapshot_change",
-          "change": 2189,
-          "change_percent": 217.2,
+          "change": 2191,
+          "change_percent": 217.4,
           "status": "available",
-          "value": 3197
+          "value": 3199
         },
         "skill_downloads": {
           "baseline": 99,
@@ -2338,10 +2338,10 @@
         "total_downloads": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 11230,
+          "change": 10729,
           "change_percent": null,
           "status": "partial",
-          "value": 11230
+          "value": 10729
         },
         "tracked_files": {
           "baseline": 9756,
@@ -2370,10 +2370,10 @@
         "view_uniques_14d": {
           "baseline": 60,
           "calculation": "snapshot_change",
-          "change": 37,
-          "change_percent": 61.7,
+          "change": 36,
+          "change_percent": 60.0,
           "status": "available",
-          "value": 97
+          "value": 96
         },
         "watchers": {
           "baseline": 0,
@@ -2410,18 +2410,18 @@
         "workshop_usage_events": {
           "baseline": 228,
           "calculation": "snapshot_change",
-          "change": 1560,
-          "change_percent": 684.2,
+          "change": 1556,
+          "change_percent": 682.5,
           "status": "partial",
-          "value": 1788
+          "value": 1784
         },
         "workshop_views_14d": {
-          "baseline": 4,
+          "baseline": null,
           "calculation": "snapshot_change",
-          "change": 0,
-          "change_percent": 0.0,
-          "status": "available",
-          "value": 4
+          "change": null,
+          "change_percent": null,
+          "status": "current_unavailable",
+          "value": null
         },
         "workshops": {
           "baseline": 69,
@@ -2461,9 +2461,9 @@
           },
           {
             "change": 8,
-            "current": 17,
-            "id": "@aibast-agents-library/care-gap-closure",
-            "label": "Care Gap Closure Agent"
+            "current": 20,
+            "id": "@aibast-agents-library/asset-maintenance-forecast",
+            "label": "Asset Maintenance Forecast Agent"
           }
         ],
         "agent_upvotes": [],
@@ -2488,21 +2488,21 @@
             "label": "Field Service Dispatch Agent"
           },
           {
-            "change": 25,
-            "current": 25,
-            "id": "ma-target-sourcing",
-            "label": "M&A Target Sourcing Agent"
-          },
-          {
             "change": 24,
             "current": 42,
             "id": "ask-hr",
             "label": "Ask HR Agent"
+          },
+          {
+            "change": 24,
+            "current": 24,
+            "id": "inventory-visibility",
+            "label": "Inventory Visibility Agent"
           }
         ]
       },
       "name": "Monthly",
-      "observed_days": 30.0,
+      "observed_days": 31.0,
       "status": "complete"
     },
     "week": {
@@ -2584,10 +2584,10 @@
         "agent_file_downloads": {
           "baseline": 1179,
           "calculation": "snapshot_change",
-          "change": 4,
-          "change_percent": 0.3,
+          "change": 5,
+          "change_percent": 0.4,
           "status": "available",
-          "value": 1183
+          "value": 1184
         },
         "agent_upvotes": {
           "baseline": null,
@@ -2616,18 +2616,18 @@
         "clone_uniques_14d": {
           "baseline": 838,
           "calculation": "snapshot_change",
-          "change": -68,
-          "change_percent": -8.1,
+          "change": -75,
+          "change_percent": -8.9,
           "status": "available",
-          "value": 770
+          "value": 763
         },
         "clones_excluding_ci": {
           "baseline": 32268,
           "calculation": "snapshot_change",
-          "change": 1711,
-          "change_percent": 5.3,
+          "change": 1982,
+          "change_percent": 6.1,
           "status": "available",
-          "value": 33979
+          "value": 34250
         },
         "forks": {
           "baseline": 9,
@@ -2640,18 +2640,18 @@
         "git_clones": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 1214,
+          "change": 1220,
           "change_percent": null,
           "status": "available",
-          "value": 1214
+          "value": 1220
         },
         "installer_downloads": {
           "baseline": 386,
           "calculation": "snapshot_change",
-          "change": 33,
-          "change_percent": 8.5,
+          "change": 34,
+          "change_percent": 8.8,
           "status": "available",
-          "value": 419
+          "value": 420
         },
         "observed_files": {
           "baseline": 13337,
@@ -2664,26 +2664,26 @@
         "open_issues": {
           "baseline": 16,
           "calculation": "snapshot_change",
-          "change": 1,
-          "change_percent": 6.2,
+          "change": 0,
+          "change_percent": 0.0,
           "status": "available",
-          "value": 17
+          "value": 16
         },
         "page_views": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 96,
+          "change": 119,
           "change_percent": null,
           "status": "available",
-          "value": 96
+          "value": 119
         },
         "release_downloads": {
           "baseline": 2727,
           "calculation": "snapshot_change",
-          "change": 470,
-          "change_percent": 17.2,
+          "change": 472,
+          "change_percent": 17.3,
           "status": "available",
-          "value": 3197
+          "value": 3199
         },
         "skill_downloads": {
           "baseline": 116,
@@ -2720,10 +2720,10 @@
         "total_downloads": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 1214,
+          "change": 1220,
           "change_percent": null,
           "status": "partial",
-          "value": 1214
+          "value": 1220
         },
         "tracked_files": {
           "baseline": 13337,
@@ -2752,10 +2752,10 @@
         "view_uniques_14d": {
           "baseline": 95,
           "calculation": "snapshot_change",
-          "change": 2,
-          "change_percent": 2.1,
+          "change": 1,
+          "change_percent": 1.1,
           "status": "available",
-          "value": 97
+          "value": 96
         },
         "watchers": {
           "baseline": 0,
@@ -2792,18 +2792,18 @@
         "workshop_usage_events": {
           "baseline": 1641,
           "calculation": "snapshot_change",
-          "change": 147,
-          "change_percent": 9.0,
+          "change": 143,
+          "change_percent": 8.7,
           "status": "partial",
-          "value": 1788
+          "value": 1784
         },
         "workshop_views_14d": {
-          "baseline": 4,
+          "baseline": null,
           "calculation": "snapshot_change",
-          "change": 0,
-          "change_percent": 0.0,
-          "status": "available",
-          "value": 4
+          "change": null,
+          "change_percent": null,
+          "status": "current_unavailable",
+          "value": null
         },
         "workshops": {
           "baseline": 72,
@@ -2828,6 +2828,12 @@
             "current": 15,
             "id": "@aibast-agents-library/account-risk-assessment",
             "label": "Account Risk Assessment"
+          },
+          {
+            "change": 1,
+            "current": 20,
+            "id": "@aibast-agents-library/asset-maintenance-forecast",
+            "label": "Asset Maintenance Forecast Agent"
           }
         ],
         "agent_upvotes": [],
@@ -2866,27 +2872,27 @@
         ]
       },
       "name": "Weekly",
-      "observed_days": 7.0,
+      "observed_days": 8.0,
       "status": "complete"
     }
   },
   "repo": {
-    "as_of": "2026-12-03T05:40:02Z",
+    "as_of": "2026-12-04T05:12:07Z",
     "carried_forward": false,
     "created_at": "2025-10-17T16:17:53Z",
     "description": "Main repository for AI BAST Specialist Teal AI Agents Library",
     "forks": 11,
     "homepage": null,
     "name": "aibast-agents-library",
-    "open_issues": 17,
+    "open_issues": 16,
     "owner": "microsoft",
-    "pushed_at": "2026-12-03T05:26:48Z",
+    "pushed_at": "2026-12-03T16:29:56Z",
     "site": "https://microsoft.github.io/aibast-agents-library/",
-    "size_kb": 5842325,
+    "size_kb": 5844563,
     "stars": 10,
     "url": "https://github.com/microsoft/aibast-agents-library",
     "watchers": 0
   },
   "schema": "aibast-impact-report/1.0",
-  "subject": "AIBAST weekly and monthly impact report - December 3, 2026"
+  "subject": "AIBAST weekly and monthly impact report - December 4, 2026"
 }
