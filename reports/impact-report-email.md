@@ -2,22 +2,22 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-04T05:12:07Z`
+**Snapshot:** `2026-12-04T05:20:39Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 37,986 | +1,220 observed - partial | +10,729 observed - partial |
+| AIBAST observed repository downloads | 37,990 | +1,220 observed - partial | +10,729 observed - partial |
 | Git clones | 34,250 | +1,220 observed | +10,717 observed |
 | Clones excluding CI estimate | 34,250 | +1,982 (+6.1%) | +12,023 (+54.1%) |
 | AIBAST repository and Pages views | 1,702 | +119 observed | +428 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 3,199 | +472 (+17.3%) | +2,191 (+217.4%) |
+| Release asset downloads | 3,203 | +476 (+17.5%) | +2,195 (+217.8%) |
 | AIBAST direct agent file downloads | 1,184 | +5 (+0.4%) | +492 (+71.1%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +17 (+17.2%) |
-| AIBAST installer file downloads | 420 | +34 (+8.8%) | +168 (+66.7%) |
+| AIBAST installer file downloads | 424 | +38 (+9.8%) | +172 (+68.3%) |
 | Unique cloners (14-day window) | 763 | -75 (-8.9%) snapshot change | +26 (+3.5%) snapshot change |
 | Unique visitors (14-day window) | 96 | +1 (+1.1%) snapshot change | +36 (+60.0%) snapshot change |
 
