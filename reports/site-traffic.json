@@ -1,24 +1,28 @@
 {
   "schema": "aibast-site-traffic/1.0",
-  "as_of": "2026-12-08",
-  "days_collected": 61,
+  "as_of": "2026-12-09",
+  "days_collected": 62,
   "this_week": {
     "days": 7,
-    "page_visits": 114,
+    "page_visits": 118,
     "staging_visits": 0,
-    "active_seconds_per_visit": 63,
+    "active_seconds_per_visit": 58,
     "top_pages": [
-      {
-        "page": "/solutions/_shared/m365-copilot-demo.html",
-        "visits": 27
-      },
       {
         "page": "/start.html",
         "visits": 26
       },
       {
-        "page": "Library home",
+        "page": "/solutions/_shared/m365-copilot-demo.html",
         "visits": 25
+      },
+      {
+        "page": "Library home",
+        "visits": 24
+      },
+      {
+        "page": "/docs/installer.html",
+        "visits": 13
       },
       {
         "page": "/academy.html",
@@ -27,10 +31,6 @@
       {
         "page": "/paths.html",
         "visits": 6
-      },
-      {
-        "page": "/docs/installer.html",
-        "visits": 5
       },
       {
         "page": "/docs/practice/windows.html",
@@ -45,50 +45,46 @@
         "visits": 3
       },
       {
-        "page": "/metrics",
+        "page": "/solutions/ask-hr/quest.html",
         "visits": 2
       }
     ],
     "friction": {
       "DeadClickCount": 9,
-      "QuickbackClick": 22,
+      "QuickbackClick": 21,
       "RageClickCount": 0
     }
   },
   "last_week": {
     "days": 7,
-    "page_visits": 33,
+    "page_visits": 23,
     "staging_visits": 0,
-    "active_seconds_per_visit": 44,
+    "active_seconds_per_visit": 65,
     "top_pages": [
       {
         "page": "Library home",
-        "visits": 13
+        "visits": 9
       },
       {
         "page": "/solutions/_shared/m365-copilot-demo.html",
-        "visits": 10
+        "visits": 7
       },
       {
         "page": "/docs/rapp-guide.html",
-        "visits": 6
+        "visits": 4
       },
       {
         "page": "/paths.html",
         "visits": 2
       },
       {
-        "page": "/docs/installer.html",
-        "visits": 1
-      },
-      {
-        "page": "/solutions/fs-regulatory-compliance/quest.html",
+        "page": "/metrics",
         "visits": 1
       }
     ],
     "friction": {
-      "DeadClickCount": 0,
-      "QuickbackClick": 3,
+      "DeadClickCount": 4,
+      "QuickbackClick": 4,
       "RageClickCount": 0
     }
   }
