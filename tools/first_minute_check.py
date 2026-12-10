@@ -2042,20 +2042,13 @@ def measure_polish(browser, base, blocked):
         values["card_articles"] = not details["employee_errors"]
         details["hero"] = page.evaluate("""() => {
             const box = s => document.querySelector(s).getBoundingClientRect();
-            const preview = box('.preview-box'), search = box('.search-wrap');
-            const intro = box('.intro'), figure = box('.intro-preview');
-            const style = getComputedStyle(document.querySelector('.intro'));
-            const top = intro.top + parseFloat(style.paddingTop);
-            const bottom = intro.bottom - parseFloat(style.paddingBottom);
-            return {gap:search.top - preview.bottom, search_bottom:search.bottom,
-                preview_ratio:preview.width / preview.height,
-                center_offset:Math.abs((figure.top + figure.bottom - top - bottom) / 2)};
+            // Gallery shape (2026-11-15): centered hero, then search; the live demo sits below the grid.
+            const search = box('.search-wrap'), intro = box('.intro');
+            return {gap:search.top - intro.bottom, search_bottom:search.bottom};
         }""")
         hero = details["hero"]
         values["hero_space"] = (
             0 <= hero["gap"] <= 96 and hero["search_bottom"] <= 900
-            and hero["center_offset"] <= 2
-            and abs(hero["preview_ratio"] - 1.6) < .01
         )
         page.screenshot(path=str(shots / "index-1440-first-screen.png"))
         alphas = {}

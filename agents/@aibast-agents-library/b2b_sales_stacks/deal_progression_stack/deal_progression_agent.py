@@ -62,13 +62,13 @@ _REPS = [
 _PIPELINE = [
     # ── Stalled deals (12) ──────────────────────────────────────
     {"id": "OPP-001", "name": "TechCorp Industries",     "account": "TechCorp Industries",     "value": 890_000, "stage": "Proposal",     "days_in_stage": 34, "owner": "Mike Chen",    "last_contact_days": 18, "champion_name": "VP IT - Mark Reynolds",        "champion_status": "Silent",           "blocker": "executive_change", "root_cause": "missing_exec_sponsor"},
-    {"id": "OPP-002", "name": "Global Manufacturing",    "account": "Global Manufacturing",    "value": 720_000, "stage": "Negotiation",  "days_in_stage": 28, "owner": "Lisa Torres",  "last_contact_days": 5,  "champion_name": "Dir. Ops - Rachel Green",      "champion_status": "Active frustrated", "blocker": "legal_review", "root_cause": "missing_exec_sponsor"},
+    {"id": "OPP-002", "name": "Global Manufacturing",    "account": "Global Manufacturing",    "value": 720_000, "stage": "Negotiation",  "days_in_stage": 28, "owner": "Lisa Torres",  "last_contact_days": 5,  "champion_name": "Dir. Ops - Rachel Green",      "champion_status": "Active frustrated", "blocker": "legal_review", "root_cause": "legal_review"},
     {"id": "OPP-003", "name": "Apex Financial",          "account": "Apex Financial Group",    "value": 580_000, "stage": "Discovery",    "days_in_stage": 25, "owner": "James Park",   "last_contact_days": 12, "champion_name": "CTO - David Liu",              "champion_status": "Disengaged",       "blocker": "competitor_eval", "root_cause": "competitor_eval"},
     {"id": "OPP-004", "name": "Metro Healthcare",        "account": "Metro Health Systems",    "value": 400_000, "stage": "Proposal",     "days_in_stage": 22, "owner": "Mike Chen",    "last_contact_days": 9,  "champion_name": "VP Digital - Sandra Patel",    "champion_status": "Active",           "blocker": "budget_hold", "root_cause": "budget_pending"},
     {"id": "OPP-005", "name": "Pinnacle Logistics",      "account": "Pinnacle Logistics Inc.", "value": 320_000, "stage": "Qualification","days_in_stage": 20, "owner": "James Park",   "last_contact_days": 14, "champion_name": "IT Dir - Tom Bradley",         "champion_status": "Silent",           "blocker": "no_champion", "root_cause": "missing_exec_sponsor"},
     {"id": "OPP-006", "name": "Summit Retail Group",     "account": "Summit Retail Group",     "value": 270_000, "stage": "Discovery",    "days_in_stage": 24, "owner": "Sarah Kim",    "last_contact_days": 11, "champion_name": "COO - Angela Morris",          "champion_status": "Lukewarm",         "blocker": "competitor_eval", "root_cause": "competitor_eval"},
     {"id": "OPP-007", "name": "Vanguard Energy",         "account": "Vanguard Energy Corp",    "value": 230_000, "stage": "Proposal",     "days_in_stage": 21, "owner": "Ryan Davis",   "last_contact_days": 16, "champion_name": "VP Eng - Carlos Reyes",        "champion_status": "Silent",           "blocker": "executive_change", "root_cause": "missing_exec_sponsor"},
-    {"id": "OPP-008", "name": "Cascade Media",           "account": "Cascade Media Holdings",  "value": 250_000, "stage": "Negotiation",  "days_in_stage": 18, "owner": "Lisa Torres",  "last_contact_days": 7,  "champion_name": "Dir. Tech - Nina Chow",        "champion_status": "Active",           "blocker": "legal_review", "root_cause": "competitor_eval"},
+    {"id": "OPP-008", "name": "Cascade Media",           "account": "Cascade Media Holdings",  "value": 250_000, "stage": "Negotiation",  "days_in_stage": 18, "owner": "Lisa Torres",  "last_contact_days": 7,  "champion_name": "Dir. Tech - Nina Chow",        "champion_status": "Active",           "blocker": "legal_review", "root_cause": "legal_review"},
     {"id": "OPP-009", "name": "Atlas Construction",      "account": "Atlas Construction Co.",  "value": 180_000, "stage": "Qualification","days_in_stage": 19, "owner": "James Park",   "last_contact_days": 20, "champion_name": "None identified",              "champion_status": "None",             "blocker": "no_champion", "root_cause": "missing_exec_sponsor"},
     {"id": "OPP-010", "name": "Horizon Pharma",          "account": "Horizon Pharmaceuticals", "value": 150_000, "stage": "Discovery",    "days_in_stage": 24, "owner": "Sarah Kim",    "last_contact_days": 13, "champion_name": "VP R&D - Greg Foster",         "champion_status": "Disengaged",       "blocker": "budget_hold", "root_cause": "budget_pending"},
     {"id": "OPP-011", "name": "Sterling Insurance",      "account": "Sterling Insurance Co.",  "value": 130_000, "stage": "Proposal",     "days_in_stage": 20, "owner": "Mike Chen",    "last_contact_days": 15, "champion_name": "CIO - Barbara Wells",          "champion_status": "Lukewarm",         "blocker": "competitor_eval", "root_cause": "competitor_eval"},
@@ -122,7 +122,7 @@ _DEAL_DETAIL = {
         "diagnosis": "Champion went silent 18 days ago, new CFO reviewing all purchases",
         "recommendation": "Re-engage via different stakeholder, prepare CFO business case",
         "plan_steps": ["Research CFO", "Call VP IT for intro", "Send CFO ROI analysis", "VP-to-CFO outreach"],
-        "assigned": "Sarah Kim (TechCorp exec alignment)",
+        "assigned": "Mike Chen (owner), with Sarah Kim supporting the CFO exec alignment",
     },
     "OPP-002": {
         "deal_age_days": 88,
@@ -161,8 +161,17 @@ _TASK_PLAN = [
     {"rep": "Mike Chen", "tasks": 6, "deadline": "This week", "focus": "TechCorp re-engagement and exec introductions"},
     {"rep": "Lisa Torres", "tasks": 4, "deadline": "5 days", "focus": "Global Manufacturing contract fast-track"},
     {"rep": "James Park", "tasks": 8, "deadline": "7 days", "focus": "Apex Financial proof-of-value and competitive positioning"},
-    {"rep": "Sarah Kim", "tasks": 3, "deadline": "10 days", "focus": "TechCorp exec alignment (CFO business case)"},
+    {"rep": "Sarah Kim", "tasks": 3, "deadline": "10 days", "focus": "Supports Mike Chen on TechCorp: CFO business case"},
 ]
+
+def _unassigned_reps_line():
+    planned = {t["rep"] for t in _TASK_PLAN}
+    free = [r for r in _REPS if r["name"] not in planned]
+    if not free:
+        return ""
+    names = ", ".join(f"{r['name']} ({r['capacity'] - r['active_deals']} open slots)" for r in free)
+    return f"Not in this plan: {names}. Free to take the next stalled deal.\n\n"
+
 
 _TARGETS = {
     "avg_close_days": 45,
@@ -304,9 +313,15 @@ def _blocker_summary(stalled):
             "missing_exec_sponsor": "missing exec sponsor",
             "competitor_eval": "competitor eval",
             "budget_pending": "budget pending",
+            "legal_review": "legal review",
         }.get(b, b.replace("_", " "))
         counts[label] = counts.get(label, 0) + 1
     return counts
+
+
+def _cap_first(text):
+    """Capitalize only the first letter, keeping acronyms like AE intact."""
+    return text[:1].upper() + text[1:]
 
 
 def _deals_by_owner(deals):
@@ -550,7 +565,7 @@ class DealProgressionAgent(BasicAgent):
             if detail.get("assigned"):
                 assigned.append(detail["assigned"])
             week2 = "\n".join(f"- {task}" for task in playbook.get("week2", []))
-            resource = detail.get("assigned") or playbook.get("resource", "deal owner").title()
+            resource = detail.get("assigned") or _cap_first(playbook.get("resource", "deal owner"))
             plans.append(
                 f"**{d['name']} — ${d['value']:,} ({d['stage']})**\n\n"
                 f"**Next steps:**\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(steps, 1)) + "\n\n"
@@ -596,7 +611,8 @@ class DealProgressionAgent(BasicAgent):
             if rep_deals:
                 top_blocker = max(
                     sorted(set(d["blocker"] for d in rep_deals)),
-                    key=lambda b: sum(1 for d in rep_deals if d["blocker"] == b),
+                    key=lambda b: (sum(1 for d in rep_deals if d["blocker"] == b),
+                                   sum(d["value"] for d in rep_deals if d["blocker"] == b)),
                 )
                 action = {
                     "executive_change": "Executive introductions",
@@ -638,6 +654,7 @@ class DealProgressionAgent(BasicAgent):
             f"| Rep | Tasks | Deadline | Focus |\n"
             f"|-----|-------|----------|-------|\n"
             f"{table}\n"
+            f"{_unassigned_reps_line()}"
             f"**Proposed Tracking (ready for you to turn on):**\n"
             f"- Daily alerts in Microsoft Teams for overdue tasks\n"
             f"- Stage change notifications\n"

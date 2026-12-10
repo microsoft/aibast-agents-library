@@ -319,7 +319,8 @@ class ResourceUtilizationAgent(BasicAgent):
         target = UTILIZATION_TARGETS["firm_target"]
         gap = round(target - firm_util, 1)
         bench = _bench_consultants()
-        lines.append(f"**Firm utilization:** {firm_util}% (target: {target}%, gap: {gap}pp)")
+        lines.append(f"**Named-sample utilization:** {firm_util}% (target: {target}%, gap: {gap}pp); "
+                     f"firm-wide: {_firm_numbers()['current_pct']}% ({FIRM_PROFILE['billable']} of {FIRM_PROFILE['headcount']} billable)")
         lines.append(f"**Total headcount:** {len(CONSULTANTS)}")
         lines.append(f"**Billable:** {len(CONSULTANTS) - len(bench)}")
         lines.append(f"**Bench:** {len(bench)}")
@@ -383,9 +384,9 @@ class ResourceUtilizationAgent(BasicAgent):
     # ------------------------------------------------------------------
     def _bench_analysis(self, **kwargs) -> str:
         f, n = FIRM_PROFILE, _firm_numbers()
-        senior = f["bench_by_level"][0]
-        lines = [f"Your biggest cost drain is {senior['count']} senior consultants at ${senior['avg_rate_hr']}/hour "
-                 f"average - that's {_k(senior['count'] * senior['monthly_cost_per_head'])} monthly on the bench.\n",
+        top = max(f["bench_by_level"], key=lambda b: b["count"] * b["monthly_cost_per_head"])
+        lines = [f"Your biggest cost drain is the {top['level'].lower()} bench: {top['count']} people at ${top['avg_rate_hr']}/hour "
+                 f"average - that's {_k(top['count'] * top['monthly_cost_per_head'])} monthly on the bench.\n",
                  "## Bench Breakdown by Level\n",
                  "| Level | Count | Avg Rate | Monthly Cost |", "|---|---|---|---|"]
         for b in f["bench_by_level"]:
@@ -396,16 +397,16 @@ class ResourceUtilizationAgent(BasicAgent):
         lines.append(f"- **Skill surplus:** {f['skill_surplus']}")
         lines.append(f"- **Critical gap:** {f['critical_gap']}")
         lines.append(f"- **Upskilling opportunity:** {f['upskilling_opportunity']}")
-        lines.append("\n**Senior Bench Problem:** Cloud architects and transformation leads billing at premium rates "
-                     "sitting idle while pipeline needs exactly these skills.\n")
+        lines.append("\n**Senior Bench Problem:** Senior consultants billing at premium rates are sitting idle "
+                     "while the pipeline still lacks cloud architects.\n")
         lines.append("Source: [Synthetic skills database + market analysis]\n")
         lines.append("**Next step:** Want to see the confirmed project pipeline?\n")
         lines.append("## Bench Analysis (named sample of the bench)\n")
         bench = _bench_consultants()
         monthly_cost = _monthly_bench_cost()
-        lines.append(f"**Bench headcount:** {len(bench)}")
-        lines.append(f"**Monthly bench cost:** ${monthly_cost:,.0f}")
-        lines.append(f"**Annualized bench cost:** ${monthly_cost * 12:,.0f}\n")
+        lines.append(f"**Bench headcount (named sample):** {len(bench)} people; the firm-wide bench is larger")
+        lines.append(f"**Monthly bench cost (this sample only):** ${monthly_cost:,.0f}")
+        lines.append(f"**Annualized bench cost (this sample only):** ${monthly_cost * 12:,.0f}\n")
 
         lines.append("| ID | Name | Level | Rate/Hr | Skills | Monthly Cost |")
         lines.append("|----|------|-------|---------|--------|-------------|")
@@ -475,7 +476,8 @@ class ResourceUtilizationAgent(BasicAgent):
             lines.append("| Consultant | Level | Skills | Recommendation |")
             lines.append("|------------|-------|--------|----------------|")
             for cid, c in unmatched.items():
-                rec = "Upskill to cloud/AI" if c["level"] in ("Mid", "Junior") else "Internal innovation project"
+                rec = ("Internal innovation project" if c["level"] not in ("Mid", "Junior")
+                       else "Upskill to AI" if any("Cloud" in sk for sk in c["skills"]) else "Upskill to cloud/AI")
                 lines.append(f"| {c['name']} | {c['level']} | {', '.join(c['skills'][:2])} | {rec} |")
 
         # Utilization projection

@@ -605,9 +605,12 @@ class InventoryVisibilityAgent(BasicAgent):
             "| Channel | Weight | Allocated Units | Daily Demand Avg | Days Coverage |",
             "|---------|--------|-----------------|------------------|---------------|",
         ]
+        # Channel demand is all-product; scale it to this item using its in-store sell-through.
+        item_store_daily = sum(rates.get(sku_id, 0) for rates in DAILY_SELL_THROUGH.values())
+        item_share = item_store_daily / CHANNEL_DEMAND["in_store"]["daily_units_avg"]
         for channel, units in allocations.items():
             info = CHANNEL_DEMAND[channel]
-            daily = info["daily_units_avg"]
+            daily = round(info["daily_units_avg"] * item_share, 1)
             coverage = round(units / daily, 1) if daily > 0 else 0
             lines.append(
                 f"| {channel.replace('_', ' ').title()} | {info['weight']*100:.0f}% | {units:,} | {daily} | {coverage} |"
@@ -746,7 +749,7 @@ class InventoryVisibilityAgent(BasicAgent):
         lines += [
             "",
             f"- {n} SKU transfers drafted across a 3-day window",
-            f"- Total units moving: {i_units} across {i_routes} routes",
+            f"- Total units moving: {i_units} across {i_routes} routes (truck legs; the table shows each SKU's main lane)",
             f"- Combined revenue recovery: {_money(i_recovery)}",
             f"- Transport investment: {_money(i_transport)}",
             "- Store notifications drafted for release by the planner; none sent",

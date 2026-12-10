@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "deal-progression-pipeline-health",
+  "solution": "deal-progression",
+  "title": "Review pipeline health",
+  "persona": "Sales Director",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Which opportunities need attention in the synthetic pipeline, and what evidence should I review before changing the forecast?",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-deal-progression-pipeline-health",
+    "agent": {
+      "id": "@aibast-agents-library/deal-progression",
+      "name": "Deal Progression Agent"
+    },
+    "question": "Which opportunities need attention in the synthetic pipeline, and what evidence should I review before changing the forecast?",
+    "lookups": [],
+    "answer": "**Needs attention (synthetic dataset):** 12 of 47 deals are stalled, worth $4.2M. Another 7 deals ($4.0M) are at risk.\n\nTop stalled deals:\n- **TechCorp**: $890K, stalled 34 days\n- **Global Manufacturing**: $720K, stalled 28 days\n- **Apex Financial**: $580K, stalled 25 days\n\nRoot causes across the stalled deals: 4 missing executive sponsor, 3 competitor evaluation, 3 budget pending, 2 legal review.\n\n**Evidence to review before changing the forecast:**\n- **Stage history and last activity dates** for each stalled deal, to confirm the stall is real and not a logging gap.\n- **Executive sponsor status**: is there a named sponsor, and have they engaged recently?\n- **Budget and legal status**: is approval pending with a date, or has it gone quiet?\n- **Competitor evaluation details**: is a competitor in the deal, and what is the buyer's timeline?\n- **Customer communications** in the last 2–3 weeks, to separate slow deals from dead ones.\n- **Close date and commit history**: how many times has the close date moved?\n\nThis data is synthetic planning evidence, and the analysis was read-only. Nothing in the CRM or forecast has been changed.\n\nWant me to pull the detailed blocker evidence for TechCorp, Global Manufacturing, and Apex Financial?",
+    "shown": "**Needs attention (synthetic dataset):** 12 of 47 deals are stalled, worth $4.2M. Another 7 deals ($4.0M) are at risk.\n\nTop stalled deals:\n- **TechCorp**: $890K, stalled 34 days\n- **Global Manufacturing**: $720K, stalled 28 days\n- **Apex Financial**: $580K, stalled 25 days\n\nRoot causes across the stalled deals: 4 missing executive sponsor, 3 competitor evaluation, 3 budget pending, 2 legal review.\n\n**Evidence to review before changing the forecast:**\n- **Stage history and last activity dates** for each stalled deal, to confirm the stall is real and not a logging gap.\n- **Executive sponsor status**: is there a named sponsor, and have they engaged recently?\n- **Budget and legal status**: is approval pending with a date, or has it gone quiet?\n- **Competitor evaluation details**: is a competitor in the deal, and what is the buyer's timeline?\n- **Customer communications** in the last 2–3 weeks, to separate slow deals from dead ones.\n- **Close date and commit history**: how many times has the close date moved?\n\nThis data is synthetic planning evidence, and the analysis was read-only. Nothing in the CRM or forecast has been changed.\n\nWant me to pull the detailed blocker evidence for TechCorp, Global Manufacturing, and Apex Financial?",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "deal-progression-pipeline-health.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/db7cb823fe0991fabd393914ffb82fedde59b7b2984b7fcc9eee8fe54eef9ae1.wav",
+          "contentHash": "db7cb823fe0991fabd393914ffb82fedde59b7b2984b7fcc9eee8fe54eef9ae1",
+          "mimeType": "audio/wav",
+          "sizeBytes": 257246,
+          "durationMs": 5358
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "A sales director asks which pipeline deals need attention before changing the forecast.",
+              "startMs": 0,
+              "endMs": 5358
+            }
+          ]
+        }
+      },
+      {
+        "id": "deal-progression-pipeline-health.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/0c00d5805f06f0bdf10a92452fbc5cae5c56587e9562130f02b325b527c1a722.wav",
+          "contentHash": "0c00d5805f06f0bdf10a92452fbc5cae5c56587e9562130f02b325b527c1a722",
+          "mimeType": "audio/wav",
+          "sizeBytes": 339724,
+          "durationMs": 7077
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "Twelve deals worth 4.2 million dollars are stalled, most often for lack of an executive sponsor.",
+              "startMs": 0,
+              "endMs": 7077
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

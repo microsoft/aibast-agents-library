@@ -1,0 +1,44 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "deal-progression-executive-summary",
+  "solution": "deal-progression",
+  "title": "Prepare the leadership summary",
+  "persona": "Sales Director",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Give me a leadership-ready summary of the synthetic pipeline findings and the decisions that still require human review.",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-deal-progression-executive-summary",
+    "agent": {
+      "id": "@aibast-agents-library/deal-progression",
+      "name": "Deal Progression Agent"
+    },
+    "question": "Give me a leadership-ready summary of the synthetic pipeline findings and the decisions that still require human review.",
+    "lookups": [],
+    "answer": "**Pipeline Findings (synthetic data)**\n\n- **Pipeline:** $18M across 47 deals\n- **Stalled:** 12 deals worth $4.2M\n- **Quick wins:** $810K this week\n- **Acceleration opportunity:** $6.8M\n- **Planning targets:** cut stall time from 21 to 10 days, add $2.4M to Q4 commit, and raise pipeline health from 60% to 78%\n\n**Ready for your review**\n\n- **21 drafted actions** for the stalled deals, not yet assigned or sent\n- **Tracking setup** with a 7-day early warning, pending your approval\n- **Q4 commit uplift of $2.4M:** this is a planning target, not a forecast change. Whether to adopt it is your call.\n- **Pricing or customer outreach:** nothing was approved or contacted. Any pricing decision or customer contact needs a human owner.\n\nNothing was written to the CRM, assigned, alerted, or forecast. All names, values, and projections come from the synthetic dataset, so treat them as planning evidence, not real results.",
+    "shown": "**Pipeline Findings (synthetic data)**\n\n- **Pipeline:** $18M across 47 deals\n- **Stalled:** 12 deals worth $4.2M\n- **Quick wins:** $810K this week\n- **Acceleration opportunity:** $6.8M\n- **Planning targets:** cut stall time from 21 to 10 days, add $2.4M to Q4 commit, and raise pipeline health from 60% to 78%\n\n**Ready for your review**\n\n- **21 drafted actions** for the stalled deals, not yet assigned or sent\n- **Tracking setup** with a 7-day early warning, pending your approval\n- **Q4 commit uplift of $2.4M:** this is a planning target, not a forecast change. Whether to adopt it is your call.\n- **Pricing or customer outreach:** nothing was approved or contacted. Any pricing decision or customer contact needs a human owner.\n\nNothing was written to the CRM, assigned, alerted, or forecast. All names, values, and projections come from the synthetic dataset, so treat them as planning evidence, not real results.",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": []
+  }
+}

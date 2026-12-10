@@ -127,7 +127,7 @@ The JSON below preserves every source identifier, name, value, label, signal, as
     "last_contact_days": 5,
     "name": "Global Manufacturing",
     "owner": "Lisa Torres",
-    "root_cause": "missing_exec_sponsor",
+    "root_cause": "legal_review",
     "stage": "Negotiation",
     "value": 720000
   },
@@ -211,7 +211,7 @@ The JSON below preserves every source identifier, name, value, label, signal, as
     "last_contact_days": 7,
     "name": "Cascade Media",
     "owner": "Lisa Torres",
-    "root_cause": "competitor_eval",
+    "root_cause": "legal_review",
     "stage": "Negotiation",
     "value": 250000
   },
@@ -736,7 +736,7 @@ The JSON below preserves every source identifier, name, value, label, signal, as
 ```json
 {
   "OPP-001": {
-    "assigned": "Sarah Kim (TechCorp exec alignment)",
+    "assigned": "Mike Chen (owner), with Sarah Kim supporting the CFO exec alignment",
     "deal_age_days": 96,
     "diagnosis": "Champion went silent 18 days ago, new CFO reviewing all purchases",
     "plan_steps": [
@@ -891,7 +891,7 @@ The JSON below preserves every source identifier, name, value, label, signal, as
   },
   {
     "deadline": "10 days",
-    "focus": "TechCorp exec alignment (CFO business case)",
+    "focus": "Supports Mike Chen on TechCorp: CFO business case",
     "rep": "Sarah Kim",
     "tasks": 3
   }
