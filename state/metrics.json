@@ -1,17 +1,17 @@
 {
  "schema": "aibast-metrics/1.0",
- "generated_at": "2026-12-09T05:30:49Z",
+ "generated_at": "2026-12-10T05:13:36Z",
  "repo": {
   "stars": 10,
   "forks": 11,
   "watchers": 0,
-  "open_issues": 17,
-  "size_kb": 5853063,
+  "open_issues": 18,
+  "size_kb": 5842736,
   "created_at": "2025-10-17T16:17:53Z",
-  "pushed_at": "2026-12-09T05:22:59Z",
+  "pushed_at": "2026-12-09T08:58:44Z",
   "description": "Main repository for AI BAST Specialist Teal AI Agents Library",
   "homepage": null,
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "carried_forward": false,
   "owner": "microsoft",
   "name": "aibast-agents-library",
@@ -19,27 +19,27 @@
   "site": "https://microsoft.github.io/aibast-agents-library/"
  },
  "totals": {
-  "downloads": 39891,
-  "clones": 35705,
+  "downloads": 40005,
+  "clones": 35807,
   "cdn_hits": 537,
-  "release_downloads": 3649,
-  "agent_file_downloads": 1348,
+  "release_downloads": 3661,
+  "agent_file_downloads": 1349,
   "installer_downloads": 448,
   "skill_downloads": 116,
   "cowork_plugin_downloads": 950,
-  "copilot_solution_downloads": 981,
+  "copilot_solution_downloads": 992,
   "agent_upvotes": null,
   "agent_acquisitions": null,
-  "clones_excluding_ci_estimate": 35705,
+  "clones_excluding_ci_estimate": 35807,
   "ci_clone_estimate": 0,
-  "page_views": 1761,
-  "clone_uniques_14d": 700,
-  "view_uniques_14d": 82,
-  "clone_uniques_daily_sum": 5357,
-  "view_uniques_daily_sum": 566,
-  "days_tracked": 125,
+  "page_views": 1766,
+  "clone_uniques_14d": 687,
+  "view_uniques_14d": 80,
+  "clone_uniques_daily_sum": 5380,
+  "view_uniques_daily_sum": 571,
+  "days_tracked": 126,
   "tracking_since": "2026-07-26",
-  "global_agent_distribution_fetch_events": 1348,
+  "global_agent_distribution_fetch_events": 1349,
   "agents": 95,
   "stacks": 73,
   "solutions": 72,
@@ -50,13 +50,6 @@
   "total_kb": 2631.7
  },
  "daily": [
-  {
-   "date": "2026-08-30",
-   "clones": 119,
-   "clone_uniques": 21,
-   "views": 5,
-   "cdn": 0
-  },
   {
    "date": "2026-08-31",
    "clones": 24,
@@ -679,6 +672,13 @@
    "clone_uniques": 53,
    "views": 3,
    "cdn": 0
+  },
+  {
+   "date": "2026-12-08",
+   "clones": 102,
+   "clone_uniques": 23,
+   "views": 5,
+   "cdn": 0
   }
  ],
  "traffic": {
@@ -686,8 +686,8 @@
    {
     "path": "/microsoft/aibast-agents-library",
     "title": "Overview",
-    "count": 31,
-    "uniques": 26
+    "count": 28,
+    "uniques": 23
    },
    {
     "path": "/microsoft/aibast-agents-library/commits/main",
@@ -714,8 +714,8 @@
     "uniques": 2
    },
    {
-    "path": "/microsoft/aibast-agents-library/discussions/categories/show-and-tell",
-    "title": "/discussions/categories/show-and-tell",
+    "path": "/microsoft/aibast-agents-library/discussions/categories/polls",
+    "title": "/discussions/categories/polls",
     "count": 4,
     "uniques": 4
    },
@@ -738,8 +738,8 @@
     "uniques": 3
    },
    {
-    "path": "/microsoft/aibast-agents-library/discussions/categories/polls",
-    "title": "/discussions/categories/polls",
+    "path": "/microsoft/aibast-agents-library/discussions/categories/q-a",
+    "title": "/discussions/categories/q-a",
     "count": 3,
     "uniques": 3
    }
@@ -747,17 +747,17 @@
   "referrers": [
    {
     "referrer": "github.com",
-    "count": 47,
-    "uniques": 28
-   },
-   {
-    "referrer": "Bing",
-    "count": 3,
-    "uniques": 3
+    "count": 42,
+    "uniques": 26
    },
    {
     "referrer": "Google",
     "count": 3,
+    "uniques": 2
+   },
+   {
+    "referrer": "Bing",
+    "count": 2,
     "uniques": 2
    },
    {
@@ -766,23 +766,23 @@
     "uniques": 1
    }
   ],
-  "clones_14d": 3616,
-  "views_14d": 233,
+  "clones_14d": 3539,
+  "views_14d": 214,
   "live": true,
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "unavailable_reason": null,
   "carried_forward": false
  },
  "cdn": {
-  "total_hits": 1495,
+  "total_hits": 1498,
   "bandwidth": 408352,
   "rank": null,
-  "agent_hits": 1348,
+  "agent_hits": 1349,
   "installer_hits": 448,
   "files": [
    {
     "file": "/registry.json",
-    "hits": 919,
+    "hits": 922,
     "agent": null,
     "workshop": null,
     "kind": "catalog"
@@ -1061,19 +1061,19 @@
     "kind": "agent"
    }
   ],
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "carried_forward": false
  },
  "releases": {
   "available": true,
-  "total_downloads": 3649,
+  "total_downloads": 3661,
   "count": 6,
   "releases": [
    {
     "tag": "solution-bundles",
     "name": "AIBAST Solution Source Bundles",
     "published_at": "2026-10-25T00:19:39Z",
-    "downloads": 2526,
+    "downloads": 2537,
     "assets": [
      {
       "name": "account-intelligence-copilot-studio-solution.zip",
@@ -1182,7 +1182,7 @@
      },
      {
       "name": "building-permit-processing-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 58162
      },
      {
@@ -1212,7 +1212,7 @@
      },
      {
       "name": "care-gap-closure-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 26302
      },
      {
@@ -1362,7 +1362,7 @@
      },
      {
       "name": "deal-progression-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 27890
      },
      {
@@ -1497,7 +1497,7 @@
      },
      {
       "name": "fs-customer-onboarding-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 36746
      },
      {
@@ -1572,7 +1572,7 @@
      },
      {
       "name": "license-renewal-expansion-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 36501
      },
      {
@@ -1617,7 +1617,7 @@
      },
      {
       "name": "ma-target-sourcing-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 45570
      },
      {
@@ -1707,7 +1707,7 @@
      },
      {
       "name": "payments-operations-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 60466
      },
      {
@@ -1722,7 +1722,7 @@
      },
      {
       "name": "permit-license-management-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 19430
      },
      {
@@ -1767,7 +1767,7 @@
      },
      {
       "name": "portfolio-rebalancing-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 39023
      },
      {
@@ -1872,7 +1872,7 @@
      },
      {
       "name": "proposal-generation-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 28699
      },
      {
@@ -2037,7 +2037,7 @@
      },
      {
       "name": "supply-chain-disruption-alert-copilot-studio-solution.zip",
-      "downloads": 13,
+      "downloads": 14,
       "size": 32706
      },
      {
@@ -2203,7 +2203,7 @@
     "tag": "agent-downloads",
     "name": "AIBAST Agent Downloads",
     "published_at": "2026-08-12T19:44:15Z",
-    "downloads": 928,
+    "downloads": 929,
     "assets": [
      {
       "name": "account_intelligence_orchestrator__a21f50d0b417_agent.py",
@@ -2237,7 +2237,7 @@
      },
      {
       "name": "activity_gap__e78373cf5e31_agent.py",
-      "downloads": 9,
+      "downloads": 10,
       "size": 18389
      },
      {
@@ -2975,7 +2975,7 @@
     "assets": []
    }
   ],
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "carried_forward": false
  },
  "leaderboards": {
@@ -3985,7 +3985,7 @@
     "path": "agents/@aibast-agents-library/b2b_sales_stacks/deal_progression_stack",
     "agents": 11,
     "lines": 4636,
-    "downloads": 150
+    "downloads": 151
    },
    {
     "name": "building_permit_processing",
@@ -4154,7 +4154,7 @@
    {
     "name": "b2b_sales",
     "agents": 23,
-    "downloads": 361,
+    "downloads": 362,
     "lines": 10753
    },
    {
@@ -4234,7 +4234,7 @@
    {
     "name": "b2b_sales",
     "agents": 23,
-    "downloads": 361,
+    "downloads": 362,
     "stacks": 5
    },
    {
@@ -4384,7 +4384,7 @@
   {
    "name": "@aibast-agents-library/activity-gap",
    "display_name": "Activity Gap Analyzer",
-   "downloads": 15,
+   "downloads": 16,
    "upvotes": 0,
    "acquisitions": 0,
    "upvote_discussion_url": "https://github.com/microsoft/aibast-agents-library/discussions/29",
@@ -5554,7 +5554,7 @@
  ],
  "agent_discussion_coverage": {
   "status": "partial",
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "pages": 2,
   "discussions_scanned": 144,
   "diagnostics": {
@@ -5581,7 +5581,7 @@
  },
  "agent_upvote_coverage": {
   "status": "partial",
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "pages": 2,
   "discussions_scanned": 144,
   "discussions": 72,
@@ -5598,7 +5598,7 @@
  },
  "agent_acquisition_coverage": {
   "status": "partial",
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "pages": 2,
   "discussions_scanned": 144,
   "discussions": 72,
@@ -5616,12 +5616,12 @@
  "file_metrics": {
   "schema": "aibast-file-metrics/1.0",
   "source_status": "complete",
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "carried_forward": false,
   "totals": {
    "files": 13337,
    "observed_files": 13337,
-   "downloads": 1478,
+   "downloads": 1481,
    "by_kind": {
     "agent": {
      "files": 95,
@@ -5656,7 +5656,7 @@
     "catalog": {
      "files": 6,
      "observed_files": 6,
-     "downloads": 922
+     "downloads": 925
     },
     "code": {
      "files": 424,
@@ -28148,7 +28148,7 @@
     "kind": "catalog",
     "agent_name": null,
     "workshop_slug": null,
-    "downloads": 919,
+    "downloads": 922,
     "status": "observed"
    },
    {
@@ -113786,7 +113786,7 @@
    "mixed_windows": true,
    "views": {
     "status": "live popular-path response",
-    "as_of": "2026-12-09T05:30:49Z",
+    "as_of": "2026-12-10T05:13:36Z",
     "censored": true,
     "diagnostics": {
      "duplicate_rows": 0,
@@ -113800,7 +113800,7 @@
    },
    "downloads": {
     "status": "complete paginated jsDelivr file response",
-    "as_of": "2026-12-09T05:30:49Z",
+    "as_of": "2026-12-10T05:13:36Z",
     "pages": 1,
     "pagination": "complete",
     "diagnostics": {
@@ -113813,7 +113813,7 @@
    },
    "feedback": {
     "status": "workshop-feedback label + body marker union",
-    "as_of": "2026-12-09T05:30:49Z",
+    "as_of": "2026-12-10T05:13:36Z",
     "issues_scanned": 0,
     "pages": 3,
     "diagnostics": {
@@ -113825,7 +113825,7 @@
    },
    "agent_upvotes": {
     "status": "partial",
-    "as_of": "2026-12-09T05:30:49Z",
+    "as_of": "2026-12-10T05:13:36Z",
     "scope": "Native upvotes on each primary agent's canonical rating Discussion. This preference signal is separate from usage_events and acquisition Discussions."
    }
   },
@@ -113861,7 +113861,7 @@
     "url": "https://microsoft.github.io/aibast-agents-library/registry.json"
    }
   ],
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "carried_forward": false
  },
  "solution_packages": {
@@ -113869,7 +113869,7 @@
   "scope": "GitHub-recorded downloads of <slug>-cowork-plugin.zip and <slug>-copilot-studio-solution.zip on the rolling solution-bundles release. Counted from the day the packages were first published there.",
   "totals": {
    "cowork_plugin": 950,
-   "copilot_solution": 981
+   "copilot_solution": 992
   },
   "by_solution": {
    "account-intelligence": {
@@ -113902,7 +113902,7 @@
    },
    "building-permit-processing": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "campaign-delivery-optimizer": {
     "cowork_plugin": 13,
@@ -113910,7 +113910,7 @@
    },
    "care-gap-closure": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "cart-abandonment-recovery": {
     "cowork_plugin": 13,
@@ -113950,7 +113950,7 @@
    },
    "deal-progression": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "emission-tracking": {
     "cowork_plugin": 13,
@@ -113986,7 +113986,7 @@
    },
    "fs-customer-onboarding": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "fs-regulatory-compliance": {
     "cowork_plugin": 13,
@@ -114006,7 +114006,7 @@
    },
    "license-renewal-expansion": {
     "cowork_plugin": 14,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "live-event-launch-planner": {
     "cowork_plugin": 13,
@@ -114018,7 +114018,7 @@
    },
    "ma-target-sourcing": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "maintenance-scheduling": {
     "cowork_plugin": 15,
@@ -114042,11 +114042,11 @@
    },
    "payments-operations": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "permit-license-management": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "personalized-marketing": {
     "cowork_plugin": 13,
@@ -114058,7 +114058,7 @@
    },
    "portfolio-rebalancing": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "prior-authorization": {
     "cowork_plugin": 13,
@@ -114086,7 +114086,7 @@
    },
    "proposal-generation": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "public-correspondence-response": {
     "cowork_plugin": 14,
@@ -114130,7 +114130,7 @@
    },
    "supply-chain-disruption-alert": {
     "cowork_plugin": 13,
-    "copilot_solution": 13
+    "copilot_solution": 14
    },
    "tiered-huddle-board": {
     "cowork_plugin": 13,
@@ -114165,7 +114165,7 @@
  "achievements": {
   "schema": "aibast-achievements/2.0",
   "status": "available",
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "carried_forward": false,
   "caveat": "Verified achievement points are server-scored from opt-in public GitHub progress claims. Each explicitly claimed achievement has a fixed value: started 5, local-proof 15, draft-builder 20, preview-proven 25, workshop-completed 35, and hard-mode-completed 50, for at most 150 points per workshop. Re-syncing unions achievement IDs without duplicating points. Profiles are public by explicit submission consent. GitHub verification confirms authenticated issue authorship and canonical claim format only; achievement completion remains self-reported and is not independently proven. Verified public achievements remain separate from local self-paced state, repository stars, agent upvotes, downloads, and workshop usage events.",
   "totals": {
@@ -115860,7 +115860,7 @@
  "workshop_certification": {
   "schema": "aibast-workshop-certification/1.0",
   "status": "available",
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "carried_forward": false,
   "totals": {
    "cohort_submissions": 0,
@@ -116615,7 +116615,7 @@
  "ecosystem": {
   "schema": "aibast-ecosystem-metrics/1.0",
   "status": "available",
-  "as_of": "2026-12-09T05:30:49Z",
+  "as_of": "2026-12-10T05:13:36Z",
   "sources": {
    "aibast": {
     "status": "available",
@@ -116627,8 +116627,8 @@
    }
   },
   "totals": {
-   "aibast_direct_agent_fetches": 1348,
-   "combined_agent_distribution_fetch_events": 1348,
+   "aibast_direct_agent_fetches": 1349,
+   "combined_agent_distribution_fetch_events": 1349,
    "distribution_entries": 95,
    "logical_agents": 95,
    "overlap_agents": 0
@@ -116955,6 +116955,16 @@
     "combined_distribution_fetch_events": 17
    },
    {
+    "logical_name": "@aibast-agents-library/activity-gap",
+    "display_name": "Activity Gap Analyzer",
+    "publisher": "@aibast-agents-library",
+    "channels": [
+     "aibast"
+    ],
+    "aibast_direct_agent_fetches": 16,
+    "combined_distribution_fetch_events": 16
+   },
+   {
     "logical_name": "@aibast-agents-library/cross-selling",
     "display_name": "Cross Selling Opportunities Agent",
     "publisher": "@aibast-agents-library",
@@ -117017,16 +117027,6 @@
    {
     "logical_name": "@aibast-agents-library/action-prioritization",
     "display_name": "Action Prioritization",
-    "publisher": "@aibast-agents-library",
-    "channels": [
-     "aibast"
-    ],
-    "aibast_direct_agent_fetches": 15,
-    "combined_distribution_fetch_events": 15
-   },
-   {
-    "logical_name": "@aibast-agents-library/activity-gap",
-    "display_name": "Activity Gap Analyzer",
     "publisher": "@aibast-agents-library",
     "channels": [
      "aibast"

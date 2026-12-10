@@ -1,25 +1,25 @@
-**Subject:** AIBAST weekly and monthly impact report - December 9, 2026
+**Subject:** AIBAST weekly and monthly impact report - December 10, 2026
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-09T05:30:49Z`
+**Snapshot:** `2026-12-10T05:13:36Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 39,891 | +1,455 observed - partial | +9,356 observed - partial |
-| Git clones | 35,705 | +1,455 observed | +9,344 observed |
-| Clones excluding CI estimate | 35,705 | +1,973 (+5.8%) | +10,227 (+40.1%) |
-| AIBAST repository and Pages views | 1,761 | +59 observed | +435 observed |
+| AIBAST observed repository downloads | 40,005 | +1,091 observed - partial | +9,147 observed - partial |
+| Git clones | 35,807 | +1,091 observed | +9,135 observed |
+| Clones excluding CI estimate | 35,807 | +2,075 (+6.2%) | +9,824 (+37.8%) |
+| AIBAST repository and Pages views | 1,766 | +48 observed | +436 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 3,649 | +465 (+14.6%) | +3,008 (+469.3%) |
-| AIBAST direct agent file downloads | 1,348 | +166 (+14.0%) | +655 (+94.5%) |
+| Release asset downloads | 3,661 | +473 (+14.8%) | +3,011 (+463.2%) |
+| AIBAST direct agent file downloads | 1,349 | +167 (+14.1%) | +656 (+94.7%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
-| AIBAST installer file downloads | 448 | +37 (+9.0%) | +191 (+74.3%) |
-| Unique cloners (14-day window) | 700 | -78 (-10.0%) snapshot change | -26 (-3.6%) snapshot change |
-| Unique visitors (14-day window) | 82 | -16 (-16.3%) snapshot change | +10 (+13.9%) snapshot change |
+| AIBAST installer file downloads | 448 | +33 (+8.0%) | +181 (+67.8%) |
+| Unique cloners (14-day window) | 687 | -91 (-11.7%) snapshot change | -22 (-3.1%) snapshot change |
+| Unique visitors (14-day window) | 80 | -18 (-18.4%) snapshot change | +8 (+11.1%) snapshot change |
 
 ## Community engagement
 
@@ -28,13 +28,13 @@
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
 | GitHub forks | 11 | +1 (+10.0%) | +2 (+22.2%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
-| Open GitHub issues | 17 | +0 (+0.0%) | +1 (+6.2%) |
+| Open GitHub issues | 18 | +1 (+5.9%) | +2 (+12.5%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 1,856 | +72 (+4.0%) - partial | +1,350 (+266.8%) - partial |
+| Workshop usage events | 1,856 | +72 (+4.0%) - partial | +1,277 (+220.6%) - partial |
 | Workshop views (14-day top paths) | Unavailable | Unavailable | Unavailable |
 | Workshop file downloads | 517 | +0 (+0.0%) | +290 (+127.8%) |
-| Workshop bundle downloads | 1,339 | +72 (+5.7%) | +1,063 (+385.1%) |
+| Workshop bundle downloads | 1,339 | +72 (+5.7%) | +990 (+283.7%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -55,10 +55,10 @@
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| Tracked repository files | 13,337 | +0 (+0.0%) | +442 (+3.4%) |
-| Files covered by download observations | 13,337 | +0 (+0.0%) | +442 (+3.4%) |
+| Tracked repository files | 13,337 | +0 (+0.0%) | +367 (+2.8%) |
+| Files covered by download observations | 13,337 | +0 (+0.0%) | +367 (+2.8%) |
 | Catalog agents | 95 | +0 (+0.0%) | +1 (+1.1%) |
-| Tracked SKILL.md files | 618 | +0 (+0.0%) | +13 (+2.1%) |
+| Tracked SKILL.md files | 618 | +0 (+0.0%) | +12 (+2.0%) |
 | Canonical workshops | 72 | +0 (+0.0%) | +0 (+0.0%) |
 | Deployable stacks | 73 | +0 (+0.0%) | +0 (+0.0%) |
 | Industry verticals | 13 | +0 (+0.0%) | +0 (+0.0%) |
@@ -82,11 +82,11 @@
 ## Top monthly movers
 
 **Workshop usage**
-- Deal Progression Agent: +52 (current 86)
-- Account Intelligence Agent: +42 (current 101)
-- Field Service Dispatch Agent: +33 (current 40)
-- Ask HR Agent: +21 (current 43)
-- Inventory Visibility Agent: +21 (current 25)
+- Deal Progression Agent: +51 (current 86)
+- Account Intelligence Agent: +41 (current 101)
+- Field Service Dispatch Agent: +32 (current 40)
+- Ask HR Agent: +20 (current 43)
+- Inventory Visibility Agent: +20 (current 25)
 
 **Agent downloads**
 - Account Intelligence Agent: +14 (current 32)
