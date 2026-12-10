@@ -2,7 +2,7 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-10T05:24:26Z`
+**Snapshot:** `2026-12-10T05:31:25Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
@@ -14,10 +14,10 @@
 | Clones excluding CI estimate | 35,807 | +2,075 (+6.2%) | +9,824 (+37.8%) |
 | AIBAST repository and Pages views | 1,766 | +48 observed | +436 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 3,665 | +477 (+15.0%) | +3,015 (+463.8%) |
-| AIBAST direct agent file downloads | 1,349 | +167 (+14.1%) | +656 (+94.7%) |
+| Release asset downloads | 3,665 | +477 (+15.0%) | +3,006 (+456.1%) |
+| AIBAST direct agent file downloads | 1,349 | +167 (+14.1%) | +655 (+94.4%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
-| AIBAST installer file downloads | 452 | +37 (+8.9%) | +185 (+69.3%) |
+| AIBAST installer file downloads | 452 | +37 (+8.9%) | +179 (+65.6%) |
 | Unique cloners (14-day window) | 687 | -91 (-11.7%) snapshot change | -22 (-3.1%) snapshot change |
 | Unique visitors (14-day window) | 80 | -18 (-18.4%) snapshot change | +8 (+11.1%) snapshot change |
 
@@ -31,10 +31,10 @@
 | Open GitHub issues | 18 | +1 (+5.9%) | +2 (+12.5%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 1,856 | +72 (+4.0%) - partial | +1,277 (+220.6%) - partial |
+| Workshop usage events | 1,856 | +72 (+4.0%) - partial | +1,205 (+185.1%) - partial |
 | Workshop views (14-day top paths) | Unavailable | Unavailable | Unavailable |
 | Workshop file downloads | 517 | +0 (+0.0%) | +290 (+127.8%) |
-| Workshop bundle downloads | 1,339 | +72 (+5.7%) | +990 (+283.7%) |
+| Workshop bundle downloads | 1,339 | +72 (+5.7%) | +918 (+218.1%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -82,14 +82,14 @@
 ## Top monthly movers
 
 **Workshop usage**
-- Deal Progression Agent: +51 (current 86)
-- Account Intelligence Agent: +41 (current 101)
-- Field Service Dispatch Agent: +32 (current 40)
-- Ask HR Agent: +20 (current 43)
-- Inventory Visibility Agent: +20 (current 25)
+- Deal Progression Agent: +50 (current 86)
+- Account Intelligence Agent: +40 (current 101)
+- Field Service Dispatch Agent: +31 (current 40)
+- Ask HR Agent: +18 (current 43)
+- Inventory Visibility Agent: +18 (current 25)
 
 **Agent downloads**
-- Account Intelligence Agent: +14 (current 32)
+- Account Intelligence Agent: +13 (current 32)
 - Ask HR Agent: +12 (current 24)
 - Building Permit Processing Agent: +12 (current 27)
 - Clinical Notes Summarizer Agent: +11 (current 18)
