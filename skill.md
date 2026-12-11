@@ -15,16 +15,54 @@ The brainstem teaches you the Microsoft AI stack one layer at a time:
 | Tier | Metaphor | What it does |
 |------|----------|-------------|
 | **Brainstem** | Survival basics | Local agent server -- soul, tools, conversation |
-| **Spinal Cord** | Cloud body | Deploy to Azure -- always-on, persistent storage |
+| **Hippocampus** (also called the Spinal Cord) | Cloud body | Deploy to Azure -- always-on, persistent memory |
 | **Nervous System** | Enterprise reach | Copilot Studio -- Teams, M365 Copilot |
 
 Each tier builds on the last. Start with Tier 1. Layer up when the user is ready.
 
+**Recommended start: VS Code with GitHub Copilot.** Not required, but it's the best way to explore the AI frontier. Paste the prompt in [docs/vscode-install-prompt.md](docs/vscode-install-prompt.md) into GitHub Copilot Chat in VS Code (agent mode): Copilot runs the one-liner, waits for `http://localhost:7071/health`, opens the Brainstem in VS Code's built-in browser and gives a short guided tour. The one-liner in Tier 1 below is a fully supported alternative that needs no VS Code.
+
 ## Instructions for Copilot
 
-Execute these steps autonomously. Only pause and ask the user when marked with .
+Execute these steps autonomously. Only pause and ask the user when a step says **Ask the user**; everything else you do yourself. Never ask for passwords, tokens or sign-in codes: sign-ins happen in the person's own browser.
+
+### Which tier to run
+
+The person's prompt usually names one tier ("do Tier 2 for me"). Do only that tier, then stop and offer the next one.
+
+- **Tier 1 (The Brainstem):** start at Step 1.
+- **Tier 2 (The Hippocampus):** first check `curl -s http://localhost:7071/health`. If it does not answer, tell the person Tier 1 comes first and offer to do it. Then start at Step 6.
+- **Tier 3 (The Nervous System):** first check `cat ~/.config/brainstem/state.json`. If it is missing, tell the person Tier 2 comes first and offer to do it. Then start at Step 12.
+- No tier named: do Tier 1.
 
 After completing each tier, tell the user what they just learned and offer the next tier. Do not proceed to the next tier unless the user asks.
+
+---
+
+## Library guide: questions about a solution
+
+People who browse the library ask the same questions before they use a solution. When the Brainstem is running with the AIBAST workshop agent (`AIBASTWorkshopAgent`), answer them from the library's own files. Keep answers short and plain.
+
+**First ask what they need:** background on the idea, or getting it ready to show.
+
+**When they describe a need**, call the workshop agent with `operation: "find"`.
+- One solution fits: name it and continue.
+- Several fit (for example "procurement"): list each with its name, industry and one line, and ask which one they want. This is a question, not an error.
+- None fits: offer the closest few and ask for a few more words.
+
+**When they ask about a solution**, call `operation: "about"` and answer from what it returns:
+1. **Is it real?** Say whether it came from the catalog or the field, and give its test and Copilot Studio Preview results.
+2. **Can I demo it, and how?** The workshop link, Easy mode ("Give me <solution> using Easy Mode and test it"), the demo video if one is published, and the one-pager.
+3. **Who uses it, and what results?** Give only published customer proof. If none is published, say plainly that none is published yet. Never present the one-pager's sample outcomes as customer results.
+4. **Who do I talk to?** The library request form and the weekly office hours on the library site. Do not give people's names.
+5. **Where do I get the assets?** Request the one-pager or video through the library request form.
+
+**When nothing fits their industry**, adapt the closest solution with `operation: "adapt"` (the solution and their industry), explaining each step as you go:
+1. **Closest and why.** The first call returns the closest solution, why it is closest, and its words, roles, systems and sample prompts. Tell the person which solution is closest and why.
+2. **Preview, then ask.** Draft the changes for their industry (roles, terms, systems, sample data) and call again with `replacements` as a JSON list of `{from, to, kind, why}`. This preview writes nothing. List each change with its reason, say which ones do not apply, and ask the person to confirm.
+3. **Confirm, then summarize.** Only after they say yes, call again with the same `replacements` and `confirm: true`. This writes the adapted copy on their computer only. Give them the change summary it returns.
+- The original solution and its tests are never edited. Sample data stays synthetic: no real people, patients, customers or companies.
+- Library solutions use Copilot Studio, Microsoft 365, Power Platform and Dynamics 365. Keep those products in the adapted copy.
 
 ---
 
@@ -131,6 +169,16 @@ curl -s -X POST http://localhost:7071/chat \
  -d '{"user_input": "Hello! What can you do?"}' | python3 -m json.tool
 ```
 
+### Step 4b: Show it inside VS Code (when you are running in VS Code)
+
+Put the Brainstem's folder in the Explorer so the person sees their AI as files they own, then open the Brainstem beside this chat:
+
+```bash
+code --add ~/.brainstem/src/rapp_brainstem   # Windows: code --add %USERPROFILE%\.brainstem\src\rapp_brainstem
+```
+
+Then run the VS Code command **Simple Browser: Show** with `http://localhost:7071` (or use your open-browser tool). Say in one sentence what they are looking at: `soul.md` is its personality, every `*_agent.py` in `agents/` is a skill, and the page in the middle is their Brainstem.
+
 ### Step 5: Tier 1 Complete
 
 Tell the user:
@@ -169,7 +217,7 @@ STATE
 
 ---
 
-## Tier 2: The Spinal Cord
+## Tier 2: The Hippocampus (Spinal Cord)
 
 *The spinal cord connects your brainstem to the rest of your body. Deploying to Azure does the same -- your agent is now always-on, reachable from anywhere, with persistent storage and monitoring.*
 
@@ -194,7 +242,7 @@ npm install -g azure-functions-core-tools@4 --unsafe-perm true
 
 ### Step 7: Azure Authentication
 
-Tell the user:
+**Ask the user** (pause until they confirm):
 
 > ** Let's give your brainstem a cloud body.**
 >
@@ -355,7 +403,25 @@ Only run this tier if the user asks to connect to Copilot Studio.
 
 ### Step 12: Import the Power Platform Solution
 
-Tell the user:
+Do the import yourself with the Power Platform CLI when it is available; fall back to the portal steps only when it is not.
+
+```bash
+pac --version 2>/dev/null
+```
+
+**If `pac` is available:**
+
+1. `pac auth list`. If nobody is signed in: **Ask the user** to run `pac auth create --deviceCode` and finish the sign-in in their browser (pause until they confirm). Never type a password or code for them.
+2. `pac env list`, then **Ask the user** which environment to use (suggest a test environment, not production).
+3. Import, nothing else changes:
+   ```bash
+   pac solution import --path ~/.brainstem/src/MSFTAIBASMultiAgentCopilot_1_0_0_5.zip --environment "<ENVIRONMENT_ID>" --publish-changes
+   ```
+4. Read the result to the person in plain words, then continue to Step 13.
+
+**If `pac` is missing**, offer to install it (`dotnet tool install --global Microsoft.PowerApps.CLI.Tool`, or on Windows `winget install Microsoft.PowerAppsCLI`), and if the person prefers not to, use the portal:
+
+**Ask the user** (pause until they confirm):
 
 > ** Let's give your brainstem a nervous system -- connecting it to Teams and M365 Copilot.**
 >
@@ -377,7 +443,7 @@ Read the saved Azure state:
 cat ~/.config/brainstem/state.json
 ```
 
-Tell the user:
+**Ask the user** (pause until they confirm):
 
 > **Now wire the Copilot Studio agent to your Azure Function:**
 >
@@ -391,7 +457,7 @@ Tell the user:
 
 ### Step 14: Publish to Your Organization
 
-Tell the user:
+**Ask the user** (pause until they confirm):
 
 > **Final step -- publish your agent:**
 >
@@ -467,3 +533,21 @@ rm -rf ~/.brainstem ~/.local/bin/brainstem ~/.config/brainstem
 | OpenAI deploy fails | Try different region: `eastus2` or `swedencentral` |
 | Functions list empty after deploy | `az functionapp restart --name $FUNC_NAME -g $RESOURCE_GROUP` |
 | Copilot Studio connector fails | Verify function key and URL are correct |
+
+### Windows install recovery (for an AI helping someone whose install failed)
+
+The installer prints a rescue prompt and saves it as `brainstem-install-report.txt` on the Desktop.
+Read the facts in it, find the matching row, and walk the user through the fix in PowerShell, one command at a time.
+Then have them re-run the one-liner: `irm https://microsoft.github.io/aibast-agents-library/install.ps1 | iex`
+
+| Symptom in the report | Cause | Fix |
+|---|---|---|
+| "Failed to create virtual environment", every Python tried | The Pythons on the PC cannot build a venv: a broken install, the Python Install Manager or a Store Python without the venv module, or a policy blocking `python.exe` under `AppData` | `winget install --id Python.Python.3.12 --scope user`, then re-run. If winget is blocked: python.org Python 3.12 installer, choose "Install for me only", tick "Add python.exe to PATH" |
+| "Python was not found; run without arguments to install from the Microsoft Store" | Only the Store alias stub exists | Harmless if the installer continues. If it stops: Settings > Apps > Advanced app settings > App execution aliases, turn off `python.exe` and `python3.exe`, then install Python 3.12 as above |
+| "You cancelled the installation" during Git | Git for Windows asked for administrator approval and it was declined or impossible | Newer installers fall back to portable Git automatically. Otherwise download MinGit (64-bit zip) from github.com/git-for-windows/git/releases, unzip to `%LOCALAPPDATA%\Programs\MinGit`, add its `cmd` folder to the user PATH, open a new PowerShell |
+| "winget not found" | App Installer missing or blocked | Install "App Installer" from the Microsoft Store, or install Python 3.12 and Git manually as above |
+| SSL, certificate or proxy errors from pip, git or winget | Corporate proxy or TLS inspection | Set `$env:HTTPS_PROXY` to the company proxy; for pip add `--trusted-host pypi.org --trusted-host files.pythonhosted.org` only if IT approves; for git `git config --global http.sslBackend schannel` uses the Windows certificate store |
+| "running scripts is disabled" or Constrained Language Mode | Managed-device policy | Run from Windows PowerShell with `-ExecutionPolicy Bypass -Command "irm … \| iex"`; if Constrained Language Mode is enforced, the device owner (IT) must allow it |
+| Install finished but the browser shows nothing | Server still starting or port 7071 busy | Wait a minute, open http://localhost:7071; if the port is busy set `PORT=7072` in `~/.brainstem/src/rapp_brainstem/.env` |
+
+Never ask the user for passwords, tokens or the GitHub sign-in code; the sign-in happens in their own browser.

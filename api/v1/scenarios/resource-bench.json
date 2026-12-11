@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "resource-bench",
+  "solution": "resource-utilization",
+  "title": "Understand the bench",
+  "persona": "Finance Director",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Show me who is on the bench, the skills we are carrying, and the cost exposure we need to address.",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-resource-bench",
+    "agent": {
+      "id": "@aibast-agents-library/resource-utilization",
+      "name": "Resource Utilization Agent"
+    },
+    "question": "Show me who is on the bench, the skills we are carrying, and the cost exposure we need to address.",
+    "lookups": [],
+    "answer": "**Bench snapshot** (the tool's figures are synthetic demo data, and some don't reconcile, so treat them as directional)\n\n**Who's on the bench**\n- Firm-wide: about 56 people (12 senior, 28 mid-level, 16 junior/analyst).\n- Named sample of 5:\n\n| Name | Level | Rate/hr | Skills | Monthly cost |\n|---|---|---|---|---|\n| Chen Wei | Senior | $295 | AI/ML, Python | $22K |\n| Robert Garcia | Mid | $195 | ERP, D365 | $14K |\n| Sarah Kim | Mid | $185 | Cloud Architecture, AWS | $14K |\n| David Okafor | Mid | $175 | Data Analytics, Power BI | $14K |\n| James Wright | Junior | $125 | Business Analysis, Requirements | $10K |\n\n**Skills we're carrying**\n- Surplus: data analytics (8 analysts on the bench, a market that's oversaturated).\n- Gap: 5 cloud architects needed for the pipeline, and Sarah Kim is the only cloud architect in the named sample.\n- Upskilling: 8 people finishing cloud certifications this month.\n\n**Cost exposure**\n- Bench cost: about $840K/month firm-wide, or roughly $10M annualized.\n- Biggest driver: mid-level consultants, about $392K/month.\n- Senior consultants add about $264K/month while cloud architect demand goes unmet.\n\n**Caveats**\n- The cost figures don't reconcile. The rate-times-hours math gives roughly double the stated per-person monthly costs, so please verify against payroll before acting on them.\n- The sample's bench costs sum to $74K/month, not the firm-wide $840K.\n\n**Next steps:** I can check the confirmed pipeline for cloud architect demand, or run the workforce plan for the 5-architect gap (upskilling vs. hiring ROI).",
+    "shown": "**Bench snapshot** (the tool's figures are synthetic demo data, and some don't reconcile, so treat them as directional)\n\n**Who's on the bench**\n- Firm-wide: about 56 people (12 senior, 28 mid-level, 16 junior/analyst).\n- Named sample of 5:\n\n| Name | Level | Rate/hr | Skills | Monthly cost |\n|---|---|---|---|---|\n| Chen Wei | Senior | $295 | AI/ML, Python | $22K |\n| Robert Garcia | Mid | $195 | ERP, D365 | $14K |\n| Sarah Kim | Mid | $185 | Cloud Architecture, AWS | $14K |\n| David Okafor | Mid | $175 | Data Analytics, Power BI | $14K |\n| James Wright | Junior | $125 | Business Analysis, Requirements | $10K |\n\n**Skills we're carrying**\n- Surplus: data analytics (8 analysts on the bench, a market that's oversaturated).\n- Gap: 5 cloud architects needed for the pipeline, and Sarah Kim is the only cloud architect in the named sample.\n- Upskilling: 8 people finishing cloud certifications this month.\n\n**Cost exposure**\n- Bench cost: about $840K/month firm-wide, or roughly $10M annualized.\n- Biggest driver: mid-level consultants, about $392K/month.\n- Senior consultants add about $264K/month while cloud architect demand goes unmet.\n\n**Caveats**\n- The cost figures don't reconcile. The rate-times-hours math gives roughly double the stated per-person monthly costs, so please verify against payroll before acting on them.\n- The sample's bench costs sum to $74K/month, not the firm-wide $840K.\n\n**Next steps:** I can check the confirmed pipeline for cloud architect demand, or run the workforce plan for the 5-architect gap (upskilling vs. hiring ROI).",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "resource-bench.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/fa25a5e46ddf99355f379e6e0314de44c192d06b32e59d2a07c5f7c9a3d5e7ab.wav",
+          "contentHash": "fa25a5e46ddf99355f379e6e0314de44c192d06b32e59d2a07c5f7c9a3d5e7ab",
+          "mimeType": "audio/wav",
+          "sizeBytes": 201518,
+          "durationMs": 4197
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "A finance director wants the bench, its skills and cost exposure.",
+              "startMs": 0,
+              "endMs": 4197
+            }
+          ]
+        }
+      },
+      {
+        "id": "resource-bench.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/4103570c9f21e4464103b84c0048524c4bc7f3215f400beec74eb6188eeeff12.wav",
+          "contentHash": "4103570c9f21e4464103b84c0048524c4bc7f3215f400beec74eb6188eeeff12",
+          "mimeType": "audio/wav",
+          "sizeBytes": 348640,
+          "durationMs": 7262
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "The bench costs 840 thousand dollars a month, with too many analysts and too few cloud architects.",
+              "startMs": 0,
+              "endMs": 7262
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

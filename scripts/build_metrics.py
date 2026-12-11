@@ -131,6 +131,7 @@ INSTALLER_FILES = {
 # .github/workflows/installer-assets.yml). Asset name -> tracked repository path.
 # GitHub records each asset download, so these are the trustworthy install counts.
 RELEASE_INSTALLER_ASSETS = {
+    "install.sh": "/install.sh",
     "install.ps1": "/install.ps1",
     "community_rapp-install.sh": "/community_rapp/install.sh",
     "community_rapp-install.ps1": "/community_rapp/install.ps1",
@@ -184,6 +185,145 @@ def accumulate_installer_assets(store, current):
         row["all_time"] = (_nonnegative_int(row.get("all_time")) or 0) + delta
         row["last"] = count
     return store
+
+
+# Solution source bundles are assets on the rolling "solution-bundles" release
+# (see .github/workflows/solution-bundle-assets.yml), one <slug>-source.zip per
+# solution. They are not committed, so GitHub's asset counters are the record.
+SOLUTION_BUNDLE_RELEASE_TAG = "solution-bundles"
+SOLUTION_BUNDLE_ASSET_RE = re.compile(r"^([a-z0-9][a-z0-9-]*)-source\.zip$")
+
+
+def solution_bundle_release_assets(releases):
+    """Current GitHub download counters for the solution source bundle assets."""
+    out = {}
+    if not isinstance(releases, dict):
+        return out
+    for release in releases.get("releases") or []:
+        if not isinstance(release, dict):
+            continue
+        if release.get("tag") != SOLUTION_BUNDLE_RELEASE_TAG:
+            continue
+        for asset in release.get("assets") or []:
+            if not isinstance(asset, dict):
+                continue
+            name = asset.get("name")
+            if isinstance(name, str) and SOLUTION_BUNDLE_ASSET_RE.match(name):
+                count = _nonnegative_int(asset.get("downloads"))
+                if count is not None:
+                    out[name] = count
+    return out
+
+
+# Each solution's two ready-made packages (the Cowork plugin and the Copilot
+# Studio solution) ride the same rolling release as <slug>-<kind>.zip, so
+# GitHub's asset counters record their downloads too.
+SOLUTION_PACKAGE_ASSET_RES = {
+    "cowork_plugin": re.compile(r"^([a-z0-9][a-z0-9-]*)-cowork-plugin\.zip$"),
+    "copilot_solution": re.compile(
+        r"^([a-z0-9][a-z0-9-]*)-copilot-studio-solution\.zip$"
+    ),
+}
+
+
+def solution_package_kind(name):
+    """Return (kind, slug) for a solution package asset name, else None."""
+    if not isinstance(name, str):
+        return None
+    for kind, pattern in SOLUTION_PACKAGE_ASSET_RES.items():
+        match = pattern.match(name)
+        if match:
+            return kind, match.group(1)
+    return None
+
+
+def solution_package_release_assets(releases):
+    """Current GitHub download counters for the solution package assets."""
+    out = {}
+    if not isinstance(releases, dict):
+        return out
+    for release in releases.get("releases") or []:
+        if not isinstance(release, dict):
+            continue
+        if release.get("tag") != SOLUTION_BUNDLE_RELEASE_TAG:
+            continue
+        for asset in release.get("assets") or []:
+            if not isinstance(asset, dict):
+                continue
+            name = asset.get("name")
+            if solution_package_kind(name):
+                count = _nonnegative_int(asset.get("downloads"))
+                if count is not None:
+                    out[name] = count
+    return out
+
+
+def solution_package_downloads(releases, hist=None):
+    """Downloads of each solution's Cowork plugin and Copilot Studio solution.
+
+    Uses the accumulated all-time history when available (a replaced asset
+    restarts its counter), else the live counters. Returns ``None`` values
+    when no release read is available, so an unknown is never shown as zero."""
+    kinds = tuple(SOLUTION_PACKAGE_ASSET_RES)
+    if not isinstance(releases, dict) or not releases.get("available"):
+        return {
+            "available": False,
+            "totals": {kind: None for kind in kinds},
+            "by_solution": {},
+        }
+    store = (hist or {}).get("solution_package_assets") or {}
+    if store:
+        counts = {
+            name: _nonnegative_int(row.get("all_time")) or 0
+            for name, row in store.items()
+            if isinstance(row, dict)
+        }
+    else:
+        counts = solution_package_release_assets(releases)
+    totals = {kind: 0 for kind in kinds}
+    by_solution = {}
+    for name in sorted(counts):
+        found = solution_package_kind(name)
+        if not found:
+            continue
+        kind, slug = found
+        row = by_solution.setdefault(slug, {k: 0 for k in kinds})
+        row[kind] += counts[name]
+        totals[kind] += counts[name]
+    return {
+        "available": True,
+        "scope": (
+            "GitHub-recorded downloads of <slug>-cowork-plugin.zip and "
+            "<slug>-copilot-studio-solution.zip on the rolling "
+            f"{SOLUTION_BUNDLE_RELEASE_TAG} release. Counted from the day "
+            "the packages were first published there."
+        ),
+        "totals": totals,
+        "by_solution": by_solution,
+    }
+
+
+def with_release_bundle_downloads(grouped, releases, hist=None):
+    """Add solution-bundle release asset downloads to each workshop's
+    ``bundle_downloads``. Uses the accumulated all-time history when available
+    (an asset is replaced, and its counter restarts, whenever its bundle
+    changes), else the live counters. Without a release read the CDN-derived
+    values are left unchanged. ``grouped`` is mutated and returned."""
+    if not isinstance(releases, dict) or not releases.get("available"):
+        return grouped
+    store = (hist or {}).get("solution_bundle_assets") or {}
+    if store:
+        counts = {
+            name: _nonnegative_int(row.get("all_time")) or 0
+            for name, row in store.items()
+            if isinstance(row, dict)
+        }
+    else:
+        counts = solution_bundle_release_assets(releases)
+    for slug, row in grouped.items():
+        added = counts.get(f"{slug}-source.zip", 0)
+        row["bundle_downloads"] = (row.get("bundle_downloads") or 0) + added
+    return grouped
 
 
 def installer_release_all_time(hist):
@@ -1033,6 +1173,8 @@ def build_workshop_catalog(registry, solution_catalog=None):
             ),
             "quest_url": quest_url,
             "path_rules": rules,
+            "source": (catalog_entry or {}).get("source"),
+            "origin": (catalog_entry or {}).get("origin"),
         })
     return sorted(
         workshops,
@@ -3010,6 +3152,8 @@ def build_workshop_metrics(
             "slug": slug,
             "display_name": workshop["display_name"],
             "quest_url": workshop["quest_url"],
+            "source": workshop.get("source"),
+            "origin": workshop.get("origin"),
             "views_14d": view.get("views_14d"),
             "view_uniques_14d": view.get("view_uniques_14d"),
             "view_observed": bool(view.get("view_observed")),
@@ -3075,13 +3219,28 @@ def build_workshop_metrics(
     row_usage = _sum_available(row["usage_events"] for row in rows)
     if totals["usage_events"] != expected_usage or totals["usage_events"] != row_usage:
         raise ValueError("workshop usage totals do not reconcile")
+    # Field-sourced (from customer AIdeate and RAPP sessions) vs. the original catalog.
+    by_source = {}
+    for row in rows:
+        group = by_source.setdefault(row.get("source") or "unknown", [])
+        group.append(row)
+    by_source = {
+        name: {
+            "solutions": len(group),
+            "usage_events": _sum_available(row["usage_events"] for row in group),
+            "file_downloads": _sum_available(row["file_downloads"] for row in group),
+            "bundle_downloads": _sum_available(row["bundle_downloads"] for row in group),
+        }
+        for name, group in sorted(by_source.items())
+    }
     return {
         "totals": totals,
         "source_totals": source_totals,
+        "by_source": by_source,
         "rows": rows,
         "usage_definition": (
             "usage_events is the sum of counted GitHub popular-path page views, "
-            "jsDelivr workshop file downloads, jsDelivr source-bundle downloads, "
+            "jsDelivr workshop file downloads, source-bundle downloads, "
             "and public workshop feedback reports. It is an event floor, not users "
             "or unique usage. The sources use mixed measurement windows, and one "
             "person or action can create multiple events."
@@ -3100,8 +3259,13 @@ def build_workshop_metrics(
             },
             {
                 "name": "jsDelivr File Stats",
-                "metric": "paginated workshop files under /solutions/<slug>/ and bundles at /exports/<slug>-source.zip",
+                "metric": "paginated workshop files under /solutions/<slug>/ and legacy bundles at /exports/<slug>-source.zip",
                 "url": f"{JSDELIVR}/stats/packages/gh/{OWNER}/{REPO}@main/files?period=year&limit=100&page=1",
+            },
+            {
+                "name": "GitHub Releases API",
+                "metric": f"all-time downloads of <slug>-source.zip assets on the {SOLUTION_BUNDLE_RELEASE_TAG} release, accumulated across asset replacements",
+                "url": f"{GH_API}/repos/{OWNER}/{REPO}/releases?per_page=100",
             },
             {
                 "name": "GitHub Issues API",
@@ -3245,7 +3409,7 @@ def classify(name, is_agent):
     return "asset"
 
 
-def fetch_jsdelivr_file_pages(page_size=100, max_pages=100):
+def fetch_jsdelivr_file_pages(page_size=100, max_pages=100, ref=None):
     """Fetch numbered jsDelivr file pages and detect ignored pagination."""
     rows = []
     pages = 0
@@ -3253,7 +3417,7 @@ def fetch_jsdelivr_file_pages(page_size=100, max_pages=100):
     previous_signature = None
     for page in range(1, max_pages + 1):
         url = (
-            f"{JSDELIVR}/stats/packages/gh/{OWNER}/{REPO}@{REF}/files"
+            f"{JSDELIVR}/stats/packages/gh/{OWNER}/{REPO}@{ref or REF}/files"
             f"?period=year&limit={page_size}&page={page}"
         )
         batch = fetch_json(url)
@@ -3295,7 +3459,85 @@ def fetch_jsdelivr_file_pages(page_size=100, max_pages=100):
     }
 
 
-def fetch_jsdelivr(by_file, agents, workshop_slugs=()):
+BRAINSTEM_SERVER = ROOT / "rapp_brainstem" / "brainstem.py"
+BRAINSTEM_CHAT = ROOT / "rapp_brainstem" / "index.html"
+_RAR_PIN = re.compile(r'^\+?RAR_REVISION = "([0-9a-f]{40})"$', re.M)
+# The slim snapshot the chat's jsDelivr mirror serves (tools/agents_cdn.py).
+_RAR_CDN_PIN = re.compile(r"^\+?\s*const RAR_CDN_COMMIT = '([0-9a-f]{40})';$", re.M)
+
+
+def brainstem_catalog_pins(root=ROOT):
+    """Every AIBAST commit the Brainstem chat catalog has been pinned to.
+
+    The chat downloads agents from jsDelivr at its pinned commit, and jsDelivr
+    keeps per-version stats, so each pin ever shipped is read, not only the
+    current one. Older pins pointed at the public RAR and simply return no
+    AIBAST hits.
+    """
+    pins = []
+    try:
+        current = _RAR_PIN.search(BRAINSTEM_SERVER.read_text(encoding="utf-8"))
+        if current:
+            pins.append(current.group(1))
+    except OSError:
+        pass
+    try:
+        result = subprocess.run(
+            ["git", "log", "-p", "--format=", "-G", "^RAR_REVISION = ",
+             "--", "rapp_brainstem/brainstem.py"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode == 0:
+            pins.extend(_RAR_PIN.findall(result.stdout))
+    except OSError:
+        pass
+    # Since the repository outgrew jsDelivr's 50 MB limit, the chat's mirror
+    # serves a slim snapshot commit; its hits are counted the same way.
+    try:
+        current = _RAR_CDN_PIN.search(BRAINSTEM_CHAT.read_text(encoding="utf-8"))
+        if current:
+            pins.append(current.group(1))
+    except OSError:
+        pass
+    try:
+        result = subprocess.run(
+            ["git", "log", "-p", "--format=", "-G", "const RAR_CDN_COMMIT = ",
+             "--", "rapp_brainstem/index.html"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode == 0:
+            pins.extend(_RAR_CDN_PIN.findall(result.stdout))
+    except OSError:
+        pass
+    return [pin for pin in dict.fromkeys(pins) if pin != REF]
+
+
+def merge_jsdelivr_file_rows(*row_sets):
+    """Sum per-file hits (total and per day) across jsDelivr versions."""
+    merged = {}
+    for rows in row_sets:
+        for row in rows:
+            name = row.get("name")
+            if not name:
+                continue
+            hits = row.get("hits") or {}
+            target = merged.setdefault(
+                name, {"name": name, "hits": {"total": 0, "dates": {}}}
+            )
+            target["hits"]["total"] += hits.get("total") or 0
+            for day, count in (hits.get("dates") or {}).items():
+                dates = target["hits"]["dates"]
+                dates[day] = dates.get(day, 0) + (count or 0)
+    return list(merged.values())
+
+
+def fetch_jsdelivr(by_file, agents, workshop_slugs=(), pins=None):
     """CDN hits: totals, daily series, and per-file download counts."""
     out = {
         "total_hits": 0,
@@ -3324,6 +3566,22 @@ def fetch_jsdelivr(by_file, agents, workshop_slugs=()):
         out["daily"] = [{"date": d, "count": c} for d, c in sorted(dates.items()) if c]
 
     fetched = fetch_jsdelivr_file_pages()
+    # Brainstem chat installs: the same files fetched at the chat's pinned commits.
+    pin_rows = []
+    out["brainstem_chat_hits"] = 0
+    for pin in (brainstem_catalog_pins() if pins is None else pins):
+        pinned = fetch_jsdelivr_file_pages(ref=pin)
+        if not pinned["available"]:
+            # Pins from before the switch name commits jsDelivr never served.
+            continue
+        fetched["complete"] = fetched["complete"] and pinned["complete"]
+        pin_rows.append(pinned["files"])
+        out["brainstem_chat_hits"] += sum(
+            (row.get("hits") or {}).get("total") or 0 for row in pinned["files"]
+        )
+    if pin_rows:
+        fetched["files"] = merge_jsdelivr_file_rows(fetched["files"], *pin_rows)
+        out["total_hits"] += out["brainstem_chat_hits"]
     grouped = group_workshop_downloads(
         fetched["files"],
         workshop_slugs,
@@ -3362,7 +3620,15 @@ def fetch_jsdelivr(by_file, agents, workshop_slugs=()):
 
 # ------------------------------------------------------------------ history
 
-def merge_history(traffic, jsd, history=HISTORY, run_at=None, installer_assets=None):
+def merge_history(
+    traffic,
+    jsd,
+    history=HISTORY,
+    run_at=None,
+    installer_assets=None,
+    bundle_assets=None,
+    package_assets=None,
+):
     """Accumulate rolling-window daily rows so totals survive the 14-day cutoff.
 
     Also remembers the last successful traffic read. The Actions GITHUB_TOKEN is
@@ -3407,6 +3673,14 @@ def merge_history(traffic, jsd, history=HISTORY, run_at=None, installer_assets=N
     if installer_assets:
         accumulate_installer_assets(
             hist.setdefault("installer_assets", {}), installer_assets
+        )
+    if bundle_assets:
+        accumulate_installer_assets(
+            hist.setdefault("solution_bundle_assets", {}), bundle_assets
+        )
+    if package_assets:
+        accumulate_installer_assets(
+            hist.setdefault("solution_package_assets", {}), package_assets
         )
 
     last = hist.setdefault("last_known", {})
@@ -3620,6 +3894,8 @@ REMOTE_TOTAL_FIELDS = (
     "agent_file_downloads",
     "installer_downloads",
     "skill_downloads",
+    "cowork_plugin_downloads",
+    "copilot_solution_downloads",
     "agent_upvotes",
     "agent_acquisitions",
     "clones_excluding_ci_estimate",
@@ -4003,6 +4279,10 @@ def main():
         )
         daily = prior.get("daily", []) if prior else []
         prior_totals = prior.get("totals") or {}
+        solution_packages = (
+            (prior or {}).get("solution_packages")
+            or solution_package_downloads(None)
+        )
         remote_totals = {
             field: prior_totals.get(field) if prior else None
             for field in REMOTE_TOTAL_FIELDS
@@ -4173,6 +4453,8 @@ def main():
             history,
             run_at=generated_at,
             installer_assets=installer_release_assets(releases),
+            bundle_assets=solution_bundle_release_assets(releases),
+            package_assets=solution_package_release_assets(releases),
         )
         traffic_live = bool(traffic_raw.get("clones"))
         traffic_error = traffic_raw.get("_error")
@@ -4296,8 +4578,12 @@ def main():
         workshops = build_workshop_metrics(
             workshop_catalog,
             path_metrics=path_metrics,
-            download_counts=workshop_downloads_from_file_metrics(
-                file_metrics, workshop_slugs
+            download_counts=with_release_bundle_downloads(
+                workshop_downloads_from_file_metrics(
+                    file_metrics, workshop_slugs
+                ),
+                releases,
+                load_json(history, {}),
             ),
             feedback_counts=workshop_feedback.get("counts", {}),
             agent_upvotes=agent_upvotes["counts"],
@@ -4307,6 +4593,9 @@ def main():
         workshops["carried_forward"] = False
 
         release_dl = releases.get("total_downloads") or 0
+        solution_packages = solution_package_downloads(
+            releases, load_json(history, {})
+        )
         file_kind_totals = file_metrics["totals"]["by_kind"]
         agent_hits = (
             sum((agent.get("downloads") or 0) for agent in agents.values())
@@ -4340,6 +4629,8 @@ def main():
             "agent_file_downloads": agent_hits,
             "installer_downloads": installer_hits,
             "skill_downloads": skill_hits,
+            "cowork_plugin_downloads": solution_packages["totals"]["cowork_plugin"],
+            "copilot_solution_downloads": solution_packages["totals"]["copilot_solution"],
             "agent_upvotes": agent_upvotes["total"],
             "agent_acquisitions": agent_acquisitions["total"],
             "clones_excluding_ci_estimate": clones_excl_ci,
@@ -4394,6 +4685,10 @@ def main():
             ]["combined_agent_distribution_fetch_events"],
             "agents": stats.get("total_agents", len(agents)),
             "stacks": stats.get("total_stacks", 0),
+            # The solutions the catalog page renders (one card per name in
+            # solutions/catalog.json). The stack total can be larger: it also
+            # counts a stack the catalog does not show.
+            "solutions": stats.get("advertised_solutions", 0),
             "verticals": stats.get("total_verticals", 0),
             "publishers": stats.get("publishers", 0),
             "categories": stats.get("categories", 0),
@@ -4411,6 +4706,7 @@ def main():
         "agent_acquisition_coverage": agent_acquisition_coverage,
         "file_metrics": file_metrics,
         "workshops": workshops,
+        "solution_packages": solution_packages,
         "achievements": achievements,
         "workshop_certification": workshop_certification,
         "ecosystem": ecosystem,

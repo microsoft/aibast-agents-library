@@ -43,21 +43,19 @@ All exact names, dates, counts, values, scores, percentages, pricing, ARR, margi
 | --- | --- |
 | Customer field guide | `solutions/deal-progression/field-guide.html` |
 | Evidence report | `solutions/deal-progression/evidence-report.html` |
-| Brainstem Easy Mode skill | `skills/aibast-easy-mode-brainstem/SKILL.md` |
-| Copilot-only Easy Mode skill | `skills/aibast-easy-mode-copilot/SKILL.md` |
-| Personless Easy-mode guide | `solutions/deal-progression/EASY-MODE-PERSONLESS.md` |
-| Copilot-only Easy-mode comparison | `solutions/deal-progression/EASY-MODE-COPILOT-CHAT.md` |
+| AIBAST Easy Mode skill | `skills/aibast-easy-mode/SKILL.md` |
+| Easy Mode guide | `solutions/deal-progression/EASY-MODE.md` |
 | Guided Easy/Manual quest | `solutions/deal-progression/quest.html` |
 | Literal browser tutorial | `solutions/deal-progression/manual-tutorial.html` |
 | Raw export manifest | `solutions/deal-progression/export-manifest.json` |
-| Source bundle | `solutions/deal-progression/exports/deal-progression-source.zip` |
+| Source bundle | [`deal-progression-source.zip`](https://github.com/microsoft/aibast-agents-library/releases/download/solution-bundles/deal-progression-source.zip) (release asset) |
 | Manual evidence | `solutions/deal-progression/evals/manual-build-evidence.json` |
 | Manual browserfilm | `solutions/deal-progression/screenshots/manual/browserfilm.json` |
 | Copilot Studio solution ZIP | `solutions/deal-progression/exports/deal-progression-copilot-studio-solution.zip` |
 | Copilot Studio deployment settings | `solutions/deal-progression/exports/deal-progression-deployment-settings.json` |
 | Copilot Studio export metadata | `solutions/deal-progression/exports/deal-progression-solution-export.json` |
 
-**Scaffold status:** 109 resources ready; 0 pending. Manual evidence and referenced screenshots passed scaffold validation.
+**Scaffold status:** 116 resources ready; 0 pending. Manual evidence and referenced screenshots passed scaffold validation.
 
 The journey uses synthetic inputs and qualitative proof. It is not a customer
 KPI, live-system result, production-readiness claim, or publication approval.

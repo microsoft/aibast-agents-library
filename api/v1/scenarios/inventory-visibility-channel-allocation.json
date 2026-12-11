@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "inventory-visibility-channel-allocation",
+  "solution": "inventory-visibility",
+  "title": "Compare channel allocation",
+  "persona": "Category Manager",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "As Category Manager, compare the channel planning scenario without reserving any stock.",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-inventory-visibility-channel-allocation",
+    "agent": {
+      "id": "@aibast-agents-library/inventory-visibility",
+      "name": "Inventory Visibility Agent"
+    },
+    "question": "As Category Manager, compare the channel planning scenario without reserving any stock.",
+    "lookups": [],
+    "answer": "Here's the channel allocation scenario for SKU-2001 (Alpine Pro Winter Jacket). This was a read-only model: nothing was reserved, transferred, or allocated.\n\n**Baseline split of 1,190 units**\n\n| Channel | Weight | Units | Daily Demand | Days Coverage |\n|---|---|---|---|---|\n| In Store | 45% | 536 | 20.0 | 26.8 |\n| Online Ship | 30% | 357 | 13.4 | 26.6 |\n| BOPIS | 15% | 178 | 6.8 | 26.2 |\n| Marketplace | 10% | 119 | 4.5 | 26.4 |\n\n**Scenario options to compare**\n\n- **In-store weighting:** Shift more units to flagship and mall stores, which carry the highest demand.\n- **Online buffer:** Hold about three days of extra e-commerce cover.\n- **BOPIS buffer:** Keep a pickup buffer without reserving units.\n- **Marketplace cap:** Limit marketplace share to reduce conflict with other channels.\n\nCoverage is nearly even across channels (about 26 days each), so the split mainly matters if demand shifts. Verify quantities in the system of record before acting. If you want, I can run the transfer plan next to see the cost and timing of moving stock toward the channel mix you prefer.",
+    "shown": "Here's the channel allocation scenario for SKU-2001 (Alpine Pro Winter Jacket). This was a read-only model: nothing was reserved, transferred, or allocated.\n\n**Baseline split of 1,190 units**\n\n| Channel | Weight | Units | Daily Demand | Days Coverage |\n|---|---|---|---|---|\n| In Store | 45% | 536 | 20.0 | 26.8 |\n| Online Ship | 30% | 357 | 13.4 | 26.6 |\n| BOPIS | 15% | 178 | 6.8 | 26.2 |\n| Marketplace | 10% | 119 | 4.5 | 26.4 |\n\n**Scenario options to compare**\n\n- **In-store weighting:** Shift more units to flagship and mall stores, which carry the highest demand.\n- **Online buffer:** Hold about three days of extra e-commerce cover.\n- **BOPIS buffer:** Keep a pickup buffer without reserving units.\n- **Marketplace cap:** Limit marketplace share to reduce conflict with other channels.\n\nCoverage is nearly even across channels (about 26 days each), so the split mainly matters if demand shifts. Verify quantities in the system of record before acting. If you want, I can run the transfer plan next to see the cost and timing of moving stock toward the channel mix you prefer.",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "inventory-visibility-channel-allocation.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/b6b4fbe46bf95e6a485d1e7f52f35ae4993357086e82cebd933d3309f58e74d6.wav",
+          "contentHash": "b6b4fbe46bf95e6a485d1e7f52f35ae4993357086e82cebd933d3309f58e74d6",
+          "mimeType": "audio/wav",
+          "sizeBytes": 248330,
+          "durationMs": 5173
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "A category manager wants the channel plan compared, without reserving stock.",
+              "startMs": 0,
+              "endMs": 5173
+            }
+          ]
+        }
+      },
+      {
+        "id": "inventory-visibility-channel-allocation.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/c34b30c449509d10f65222bcc89ca1d328fd86d2fe322c638ed453b2c8a1658c.wav",
+          "contentHash": "c34b30c449509d10f65222bcc89ca1d328fd86d2fe322c638ed453b2c8a1658c",
+          "mimeType": "audio/wav",
+          "sizeBytes": 279538,
+          "durationMs": 5823
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "Units split across four channels give each under two days of coverage. No stock is reserved.",
+              "startMs": 0,
+              "endMs": 5823
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

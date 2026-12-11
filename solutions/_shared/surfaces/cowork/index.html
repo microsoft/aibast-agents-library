@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-us" data-aibast-surface="cowork" data-mode="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview</title>
+<!-- Cowork demo frame. surface.js fills every part marked data-aibast; this page holds layout only. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; color: #242424;
+    font: 14px/1.45 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; }
+  svg { display: block; }
+  .app { display: grid; grid-template-columns: 52px 1fr; height: 100%; }
+  .rail { border-right: 1px solid #ebebeb; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 16px 0; color: #616161; }
+  .rail .me { margin-top: auto; width: 26px; height: 26px; border-radius: 50%; background: #c7d7ea; color: #1f3b5c; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+  .rail .on { background: #f0f0f0; border-radius: 50%; padding: 4px; margin: -4px; color: #242424; }
+  .body { display: grid; grid-template-columns: 1fr 0; min-width: 0; height: 100%; }
+  [data-mode="chat"] .body { grid-template-columns: 1fr 380px; }
+  .center { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+  .bar { height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 24px; font-size: 14px; font-weight: 600; }
+  .bar .sp { flex: 1; }
+  .bar .ic { color: #616161; font-weight: 400; }
+  .bar .ok { color: #107c41; }
+  [data-mode="home"] .bar [data-aibast~="task-title"] { visibility: hidden; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 24px 262px; }
+  .col { width: 100%; max-width: 760px; margin: 0 auto; }
+  /* home */
+  .home { padding-top: 9vh; }
+  .list button:nth-child(n+4) { display: none; }   /* three like the product; every step stays in the player's step list */
+  [data-mode="chat"] .home { display: none; }
+  .home h1 { font-size: 24px; font-weight: 400; margin: 0 0 22px 20px; }
+  .box { border: 1px solid #d6d6d6; border-radius: 22px; padding: 16px 18px 12px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .box .ph { color: #707070; min-height: 22px; overflow-wrap: anywhere; }
+  .tools { display: flex; align-items: center; gap: 14px; margin-top: 12px; color: #616161; font-size: 13px; }
+  .tools .sp { flex: 1; }
+  .tools b { font-weight: 400; color: #242424; }
+  .round { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; }
+  .stop { background: #f0f0f0; } .stop i { width: 11px; height: 11px; background: #242424; border-radius: 2px; display: block; }
+  .send { background: #f5f5f5; color: #a0a0a0; }
+  [data-mode="home"] .stop { display: none; }
+  .sect { display: flex; justify-content: space-between; margin: 34px 0 10px; font-size: 12px; font-weight: 600; }
+  .sect span:last-child { font-weight: 400; color: #616161; }
+  .list { border: 1px solid #e3e3e3; border-radius: 10px; overflow: hidden; }
+  .list button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; font-size: 13px; font-weight: 600; border-top: 1px solid #ececec; }
+  .list button:first-child { border-top: 0; }
+  .list button:hover { background: #fafafa; }
+  .list .chip { margin-left: auto; flex-shrink: 0; font-weight: 400; font-size: 12px; border: 1px solid #d6d6d6; border-radius: 6px; padding: 2px 9px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1px solid #e3e3e3; border-radius: 10px; padding: 46px 14px 14px; font-size: 13px; min-height: 92px; position: relative; }
+  .card::before { content: ""; position: absolute; left: 14px; top: 14px; width: 24px; height: 22px; border-radius: 4px; background: #f6e3dc; }
+  .list button::before { content: ""; flex-shrink: 0; width: 14px; height: 14px; border: 1.4px solid #707070; border-radius: 50%; }
+  /* chat */
+  .chat { display: none; padding-top: 18px; }
+  [data-mode="chat"] .chat { display: block; }
+  .when { display: flex; align-items: center; gap: 12px; color: #707070; font-size: 12px; margin-bottom: 14px; }
+  .when::before, .when::after { content: ""; flex: 1; height: 1px; background: #e3e3e3; }
+  .ask { margin-left: auto; max-width: 72%; background: #f4f4f4; border-radius: 10px; padding: 14px 16px; overflow-wrap: anywhere; }
+  .work { margin: 40px 0 0; font-size: 13px; }
+  .work .head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .trail { list-style: none; margin: 0; padding: 0; }
+  .trail li { display: flex; align-items: center; gap: 10px; padding: 4px 0; color: #616161; }
+  .trail li::before { content: ""; width: 14px; height: 14px; border: 1.3px solid #9a9a9a; border-radius: 3px; flex-shrink: 0; }
+  .trail li.now { color: #242424; }
+  .trail li.ok:not(.sub)::before { border-color: #107c41; background: #107c41 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/10px no-repeat; }
+  .trail li.sub { padding-left: 24px; font-size: 12px; }
+  .trail li.sub::before { width: 1px; height: 14px; border: 0; background: #d0d0d0; border-radius: 0; }
+  .status { display: flex; align-items: center; gap: 8px; margin-top: 22px; color: #424242; font-size: 13px; }
+  .status i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #c7c7c7; border-top-color: #424242; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .answer { margin-top: 20px; overflow-wrap: anywhere; }
+  .answer p { margin: 0 0 10px; } .answer ul, .answer ol { margin: 0 0 10px; padding-left: 22px; } .answer li { margin: 2px 0; }
+  .answer h3 { font-size: 15px; margin: 14px 0 6px; }
+  .dock { position: absolute; left: 52px; right: 0; bottom: 0; padding: 28px 24px 128px; pointer-events: none; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 28px); }  /* solid under the composer: the answer scrolls behind, never shows through */
+  [data-mode="chat"] .dock { right: 380px; }
+  [data-mode="home"] .dock { display: none; }
+  .dock .box { pointer-events: auto; max-width: 760px; margin: 0 auto; }
+  /* workspace */
+  .ws { border-left: 1px solid #ebebeb; overflow: hidden auto; padding: 0 20px; font-size: 13px; min-width: 0; }
+  [data-mode="home"] .ws { display: none; }
+  .ws .bar { padding: 0; }
+  .ws h2 { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; margin: 22px 0 12px; }
+  .count { font-weight: 400; font-size: 12px; border: 1px solid #d0d0d0; border-radius: 6px; padding: 0 7px; color: #424242; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: flex; gap: 10px; padding: 6px 0; color: #616161; }
+  .steps li::before { content: ""; flex-shrink: 0; margin-top: 2px; width: 13px; height: 13px; border-radius: 50%; border: 1.3px solid #c7c7c7; }
+  .steps li.now { color: #242424; font-weight: 600; }
+  .steps li.now::before { border-color: #c7c7c7; border-top-color: #424242; animation: spin 1s linear infinite; }
+  .steps li.done { color: #242424; }
+  .steps li.done::before { border: 0; background: #107c41 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/11px no-repeat; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { border: 1px solid #d6d6d6; border-radius: 6px; padding: 3px 9px; font-size: 12px; white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .pill:empty { display: none; }
+</style>
+<script src="../surface.js" defer></script>
+</head>
+<body data-player-room>
+<div class="app">
+  <nav class="rail" aria-label="Cowork">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M8 4v12"/></svg>
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5v7M6.5 10h7"/></svg>
+    <svg class="on" width="26" height="26" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 6h3M4 10h3M4 14h3M9 6h7M9 10h7M9 14h7"/></svg>
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8a5 5 0 0 1 9-2l1 1M15 12a5 5 0 0 1-9 2l-1-1M15 4v3h-3M5 16v-3h3"/></svg>
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c2 2 2 11 0 13M10 3.5c-2 2-2 11 0 13"/></svg>
+    <span class="me" aria-hidden="true">AE</span>
+  </nav>
+  <div class="body">
+    <section class="center">
+      <div class="bar"><span data-aibast="task-title">Cowork</span><span class="sp"></span>
+        <svg class="ok" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2.5l6 2.5v4.5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8V5z"/><path d="M7.3 10l2 2 3.5-3.8"/></svg>
+        <span class="ic" aria-hidden="true">&middot;&middot;&middot;</span></div>
+      <div class="scroll" data-aibast="scroll">
+        <div class="col home">
+          <h1 data-aibast="greeting">What can I do for you?</h1>
+          <div class="box" data-aibast="composer home-composer"><div class="ph" data-aibast="placeholder">Start a task...</div>
+            <div class="tools"><span aria-hidden="true">+</span><span class="sp"></span><span>Auto <b>Medium</b> &#8964;</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 15c3-1 4-9 7-9s0 7 2 7 2-3 3-4M4 17.5h12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="7.5" y="3" width="5" height="9" rx="2.5"/><path d="M5 10a5 5 0 0 0 10 0M10 15v2.5"/></svg></div></div>
+          <div class="sect"><span>Up next</span><span>Show more</span></div>
+          <div class="list" data-aibast="suggestions"><button type="button">Sample task</button></div>
+          <div class="sect"><span>Try these next</span><span>Show more</span></div>
+          <div class="cards" data-aibast="cards"></div>
+        </div>
+        <div class="col chat">
+          <div data-aibast="turn turn-q"><div class="when">Just now</div><div class="ask" data-aibast="question"></div></div>
+          <div data-aibast="turn turn-a">
+            <div class="work"><div class="head"><span data-aibast="work-label">Working on it</span> <span aria-hidden="true">&#8964;</span></div>
+              <ul class="trail" data-aibast="trail"></ul></div>
+            <div class="status" data-aibast="thinking"><i></i><span>Piecing this together</span></div>
+            <div class="answer" data-aibast="answer"><p></p><ul><li></li></ul><ol><li></li></ol><h3></h3><strong></strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="ws" aria-label="Workspace">
+      <div class="bar">Workspace<span class="sp"></span><span class="ic" aria-hidden="true">&#10005;</span></div>
+      <h2>Steps <span class="count" data-aibast="plan-count">0 / 0</span></h2>
+      <ol class="steps" data-aibast="plan"></ol>
+      <h2>Plugins <span aria-hidden="true">&#8964;</span></h2>
+      <div class="chips" data-aibast="plugins"></div>
+    </aside>
+  </div>
+</div>
+<div class="dock"><div class="box" data-aibast="chat-composer"><div class="ph" data-aibast="chat-placeholder">Working on it. What's next?</div>
+  <div class="tools"><span aria-hidden="true">+</span><span class="sp"></span><span>Auto <b>Medium</b> &#8964;</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 15c3-1 4-9 7-9s0 7 2 7 2-3 3-4M4 17.5h12"/></svg>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="7.5" y="3" width="5" height="9" rx="2.5"/><path d="M5 10a5 5 0 0 0 10 0M10 15v2.5"/></svg>
+    <span class="round stop" aria-label="Stop"><i></i></span><span class="round send" aria-hidden="true">&#8629;</span></div></div></div>
+</body>
+</html>

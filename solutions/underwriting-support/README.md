@@ -35,21 +35,19 @@ Upload the two Markdown files in `manual/knowledge/`, then upload one `SKILL.md`
 | --- | --- |
 | Customer field guide | `solutions/underwriting-support/field-guide.html` |
 | Evidence report | `solutions/underwriting-support/evidence-report.html` |
-| Brainstem Easy Mode skill | `skills/aibast-easy-mode-brainstem/SKILL.md` |
-| Copilot-only Easy Mode skill | `skills/aibast-easy-mode-copilot/SKILL.md` |
-| Personless Easy-mode guide | `solutions/underwriting-support/EASY-MODE-PERSONLESS.md` |
-| Copilot-only Easy-mode comparison | `solutions/underwriting-support/EASY-MODE-COPILOT-CHAT.md` |
+| AIBAST Easy Mode skill | `skills/aibast-easy-mode/SKILL.md` |
+| Easy Mode guide | `solutions/underwriting-support/EASY-MODE.md` |
 | Guided Easy/Manual quest | `solutions/underwriting-support/quest.html` |
 | Literal browser tutorial | `solutions/underwriting-support/manual-tutorial.html` |
 | Raw export manifest | `solutions/underwriting-support/export-manifest.json` |
-| Source bundle | `solutions/underwriting-support/exports/underwriting-support-source.zip` |
+| Source bundle | [`underwriting-support-source.zip`](https://github.com/microsoft/aibast-agents-library/releases/download/solution-bundles/underwriting-support-source.zip) (release asset) |
 | Manual evidence | `solutions/underwriting-support/evals/manual-build-evidence.json` |
 | Manual browserfilm | `solutions/underwriting-support/screenshots/manual/browserfilm.json` |
 | Copilot Studio solution ZIP | `solutions/underwriting-support/exports/underwriting-support-copilot-studio-solution.zip` |
 | Copilot Studio deployment settings | `solutions/underwriting-support/exports/underwriting-support-deployment-settings.json` |
 | Copilot Studio export metadata | `solutions/underwriting-support/exports/underwriting-support-solution-export.json` |
 
-**Scaffold status:** 90 resources ready; 0 pending. Manual evidence and referenced screenshots passed scaffold validation.
+**Scaffold status:** 140 resources ready; 0 pending. Manual evidence and referenced screenshots passed scaffold validation.
 
 The journey uses synthetic inputs and qualitative proof. It is not a customer
 KPI, live-system result, production-readiness claim, or publication approval.

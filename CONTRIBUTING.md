@@ -2,6 +2,8 @@
 
 > ⚠️ **IMPORTANT:** This is an experimental project managed by a v-team from the Artificial Intelligence Business Applications Specialist Team (AIBAST), not an officially supported Microsoft product. Agent templates are starting points that must be customized before production use. AI-generated output may contain errors or unsupported patterns — human review remains important.
 
+Working with AI agents in parallel? Follow [docs/MULTI-AGENT-DEVELOPMENT.md](docs/MULTI-AGENT-DEVELOPMENT.md).
+
 ## Quick Version
 
 ```
@@ -133,3 +135,12 @@ This validates your manifest and ensures the registry builds cleanly.
 - [ ] `python build_registry.py` passes with no errors
 - [ ] No secrets, API keys, or customer data in code
 - [ ] `requires_env` lists all needed environment variables
+
+## Release Process
+
+Changes reach production through the staging ring: pull request into
+`staging` on the staging fork, automated gates, then one human-merged promotion
+pull request to `main`. Kernel files under `rapp_brainstem/` and the installers
+are vendored from the Grail and are not edited here. See
+[docs/RELEASE-PROCESS.md](docs/RELEASE-PROCESS.md) and the release ledger in
+[docs/RELEASES.md](docs/RELEASES.md).

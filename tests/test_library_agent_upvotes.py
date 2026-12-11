@@ -1,3 +1,4 @@
+import html
 import json
 import re
 import shutil
@@ -6,7 +7,77 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-LIBRARY = ROOT / "library.html"
+LIBRARY = ROOT / "index.html"
+FORM_SOLUTION_CHOICES = set(
+    """
+Account Intelligence Agent
+Deal Progression Agent
+Proposal Generation Agent
+Sales Qualification Agent
+Win Loss Analysis Agent
+Cart Abandonment Recovery Agent
+Customer Loyalty and Rewards Agent
+Omnichannel Engagement Agent
+Personalized Shopping Agent
+Cross Selling Opportunities Agent
+Customer Escalations Agent
+Discount Finder Agent
+Procurement Agent
+Asset Maintenance Forecast Agent
+Emissions Tracking Agent
+Field Service Dispatch Agent
+Grid Outage Response Agent
+Permit Management Agent
+Regulatory Reporting Agent
+Claims Processing Agent
+Customer Onboarding Agent
+Customer Sentiment and Churn Prediction Agent
+Financial Advisor Agent
+Fraud Detection and Alert Agent
+Loan Origination Assistant
+Portfolio Rebalancing Agent
+Regulatory Compliance Agent
+Underwriting Support Agent
+Wealth Insights Generator Agent
+Care Gap Closure Agent
+Clinical Notes Summarizer Agent
+Patient Intake and Scheduling Agent
+Prior Authorization Agent
+Ask HR Agent
+Inventory Rebalancing Agent
+Maintenance Scheduling Agent
+Order Status Communications Agent
+Product Line Optimization Agent
+Supply Risk Monitoring Agent
+Client Health Score Agent
+Contract Risk Review Agent
+Resource Utilization Agent
+Time and Entry Billing Agent
+Inventory Visibility Agent
+Personalized Marketing Agent
+Retail Store Associate Copilot
+Returns and Complaints Resolution Agent
+Supply Chain Disruption Alert Agent
+Building Permit Processing Agent
+Utility Billing and Assistance Agent
+License Renewal and Expansion Agent
+Product Feedback Synthesizer Agent
+Build Materials Compliance Agent
+Order Entry Validation Agent
+M&A Target Sourcing Agent
+Solution Design Review Agent
+Reporting Package Validation Agent
+Public Correspondence Agent
+Engineering Standards Agent
+Field Permit to Work Agent
+Payments Operations Agent
+Supplier Claim Engagement Agent
+Benefits Enrollment Agent
+Warranty and Registration Agent
+Staffing Territory Planning Agent
+Briefing Pack Builder Agent
+""".strip().splitlines()
+)
 
 
 def library_text():
@@ -32,18 +103,24 @@ const stubElement = {
 };
 globalThis.document = {
   addEventListener() {},
-  getElementById() { return stubElement; },
-  documentElement: { getAttribute() { return "light"; }, setAttribute() {} },
+  getElementById(id) { return id === "aibast-clarity-consent" ? null : stubElement; },
+  body: {},
+  documentElement: {
+    getAttribute() { return "light"; }, setAttribute() {}, style: {setProperty() {}}
+  },
   activeElement: { tagName: "BODY", dataset: {} }
 };
+globalThis.ResizeObserver = class { observe() {} disconnect() {} };
+globalThis.MutationObserver = class { observe() {} disconnect() {} };
 globalThis.window = {
   isSecureContext: false,
+  addEventListener() {},
   open(...args) { globalThis.openArgs = args; }
 };
 globalThis.location = {
   hash: "",
   search: "",
-  pathname: "/library.html",
+  pathname: "/index.html",
   hostname: __HOSTNAME__
 };
 globalThis.history = { replaceState() {} };
@@ -52,7 +129,9 @@ globalThis.navigator = {};
 """
     result = subprocess.run(
         ["node"],
-        input=harness.replace("__HOSTNAME__", json.dumps(hostname)) + script + "\n" + probe,
+        input=harness.replace("__HOSTNAME__", json.dumps(hostname))
+        + (ROOT / "solutions/_shared/solution-journey.js").read_text(encoding="utf-8")
+        + script + "\n" + probe,
         capture_output=True,
         text=True,
         check=False,
@@ -73,18 +152,20 @@ def test_library_scripts_parse_with_node():
     assert result.returncode == 0, result.stderr
 
 
-def test_toolbar_only_links_agent_library_and_industry_workshops():
+def test_toolbar_links_library_academy_and_industry_workshops():
     text = library_text()
     nav = text[
         text.index('<nav class="nav" aria-label="Primary navigation">'):
         text.index("</nav>", text.index('<nav class="nav" aria-label="Primary navigation">'))
     ]
 
-    assert nav.count("<a ") == 2
+    assert nav.count("<a ") == 4
     assert ">Agent Library</a>" in nav
+    assert 'href="start.html">Get an agent running</a>' in nav
+    assert 'href="academy.html">Academy</a>' in nav
     assert (
-        'href="library.html?view=solutions#workshops">'
-        "Industry Workshops</a>"
+        'href="index.html?view=solutions#workshops">'
+        "Workshops</a>"
     ) in nav
     for removed in (
         "Workshop settings",
@@ -95,7 +176,8 @@ def test_toolbar_only_links_agent_library_and_industry_workshops():
         "toggle-theme",
     ):
         assert removed not in nav
-    assert '<div class="results-head" id="workshops">' in text
+    assert '<section id="workshops" hidden aria-labelledby="workshops-title">' in text
+    assert '<h2 id="workshops-title">Workshops</h2>' in text
 
 
 def test_catalog_selector_only_shows_solutions_and_first_party():
@@ -108,15 +190,76 @@ def test_catalog_selector_only_shows_solutions_and_first_party():
         )
     ]
 
-    assert tabs.count('data-action="view"') == 2
+    assert tabs.count('data-action="view"') == 3
     assert 'data-view="solutions">Industry solutions</button>' in tabs
     assert 'data-view="first-party">Microsoft first-party</button>' in tabs
+    assert 'data-view="partners">Partner solutions</button>' in tabs
     assert "Multi-agent stacks" not in tabs
     assert "Building blocks" not in tabs
     assert (
-        '["solutions", "first-party"].includes(params.get("view"))'
+        '["solutions", "first-party", "partners"].includes(params.get("view"))'
         in text
     )
+
+
+def test_industry_groups_restore_filter_and_publish_shareable_deep_links():
+    result = run_library_node(
+        """
+state.advertisedSolutions = new Set(["financial", "healthcare"]);
+state.agents = [
+  {
+    name: "financial",
+    display_name: "Financial Agent",
+    category: "financial_services",
+    _catalog_kind: "solution",
+    _solution: {}
+  },
+  {
+    name: "healthcare",
+    display_name: "Healthcare Agent",
+    category: "healthcare",
+    _catalog_kind: "solution",
+    _solution: {}
+  }
+];
+location.search = "?industry=Financial%20Services";
+restoreState();
+const fromLabel = state.industry;
+const filteredNames = filteredAgents().map(row => row.agent.name);
+location.search = "?industry=financial_services";
+restoreState();
+const fromInternalKey = state.industry;
+location.search = "?industry=not-a-real-industry";
+restoreState();
+const invalid = state.industry;
+state.industry = "financial_services";
+location.search = "";
+location.hash = "#library";
+let replaced = "";
+history.replaceState = (_state, _title, url) => { replaced = url; };
+syncURL();
+console.log(JSON.stringify({
+  fromLabel,
+  fromInternalKey,
+  invalid,
+  filteredNames,
+  replaced,
+  deepLink: industryDeepLink("financial_services")
+}));
+"""
+    )
+
+    assert result == {
+        "fromLabel": "financial_services",
+        "fromInternalKey": "financial_services",
+        "invalid": "",
+        "filteredNames": ["financial"],
+        "replaced": "/index.html?industry=financial-services#library",
+        "deepLink": "?industry=financial-services#library",
+    }
+    text = library_text()
+    assert 'class="industry-share-link"' in text
+    assert "Share this industry</a>" in text
 
 
 def test_example_prompts_open_direct_or_inherited_interactive_demo():
@@ -166,19 +309,20 @@ console.log(JSON.stringify({
 def test_metrics_load_is_optional_and_builds_canonical_signal_map():
     text = library_text()
     assert (
-        "const [registry, metrics, catalog, exportInventory, architectureLevel2] = await Promise.all(["
+        "const [registry, metrics, catalog, exportInventory, demoIndex, demoScenarios] = await Promise.all(["
         in text
     )
-    assert "state/metrics.json${stamp}" in text
-    assert "${SITE}state/metrics.json${stamp}" in text
-    assert "solutions/catalog.json${stamp}" in text
-    assert "state/copilot_studio_solution_exports.json${stamp}" in text
-    assert "state/architecture_level2.json${stamp}" in text
+    assert 'getJSON(["state/metrics.json", `${SITE}state/metrics.json`])' in text
+    assert 'getJSON(["solutions/catalog.json", `${SITE}solutions/catalog.json`])' in text
+    assert '"state/copilot_studio_solution_exports.json",' in text
+    assert 'getJSON(["state/architecture_level2.json"' in text
+    assert "${stamp}" not in text
+    assert "raw.githubusercontent.com/${OWNER}/${REPO}/main`" not in text
     assert (
         "state.agentSignals = buildAgentSignalMap(metrics, state.agents);"
         in text
     )
-    assert 'if (!registry || !catalog)' in text
+    assert 'if (!registry || !catalog || !demoIndex || !demoScenarios)' in text
     assert 'if (!metrics)' not in text
     assert 'if (!exportInventory)' not in text
 
@@ -269,13 +413,128 @@ console.log(JSON.stringify({
     }
 
 
-def test_card_shows_only_workshop_and_agent_actions():
+def test_featured_demo_follows_api_order_and_industry_not_search_sort():
+    result = run_library_node(
+        """
+const elements = {};
+let previewLoads = 0;
+document.getElementById = id => elements[id] ||= {
+  getAttribute() { return this.value || "demo.html?scenario=first&embed=1"; },
+  set src(value) { this.value = value; previewLoads++; },
+  get src() { return this.value; }
+};
+location.href = "https://example.test/library/index.html";
+state.agents = [
+  {name:"second", category:"healthcare", _catalog_kind:"solution",
+   _solution:{advertised_name:"Second", sample_prompts:[{demo_url:"demo.html?scenario=second"}]}},
+  {name:"first", category:"financial_services", _catalog_kind:"solution",
+   _solution:{advertised_name:"First", sample_prompts:[{demo_url:"demo.html?scenario=first"}]}},
+  {name:"no-demo", category:"financial_services", _catalog_kind:"solution", _solution:{}}
+];
+state.solutions = [
+  {slug:"no-demo", agent:state.agents[2]},
+  {slug:"first", name:"First", demo:"demo.html?scenario=first", agent:state.agents[1]},
+  {slug:"second", name:"Second", demo:"demo.html?scenario=second", agent:state.agents[0]}
+];
+state.query = "unrelated search";
+state.sort = "name";
+renderFeaturedDemo();
+const defaultDemo = elements["watch-demo"].href;
+state.industry = "healthcare";
+renderFeaturedDemo();
+renderFeaturedDemo();
+console.log(JSON.stringify({defaultDemo, industryDemo:elements["watch-demo"].href,
+  preview:elements["featured-demo"].src, caption:elements["featured-caption"].textContent,
+  previewLoads}));
+"""
+    )
+    assert result == {
+        "defaultDemo": "demo.html?scenario=first",
+        "industryDemo": "demo.html?scenario=second",
+        "preview": "https://example.test/library/demo.html?scenario=second&embed=1",
+        "caption": "Now showing: Second",
+        "previewLoads": 1,
+    }
+
+
+def test_demo_buttons_use_the_published_demo_not_an_unrecorded_sample_prompt():
+    result = run_library_node(
+        """
+state.solutionByAgent = new Map([["@aibast-agents-library/example", {demo:"demo.html?scenario=recorded"}]]);
+console.log(JSON.stringify([
+  firstDemo({name:"@aibast-agents-library/example",
+    _solution:{sample_prompts:[{demo_url:"demo.html?scenario=unrecorded"}]}}),
+  firstDemo({name:"@aibast-agents-library/not-published",
+    _solution:{sample_prompts:[{demo_url:"demo.html?scenario=unrecorded"}]}})
+]));
+"""
+    )
+    assert result == ["demo.html?scenario=recorded", ""]
+
+
+def test_every_api_slug_is_reachable_from_the_shared_setup_and_card_list_without_a_browser():
+    search = json.loads((ROOT / "api/v1/search.json").read_text(encoding="utf-8"))
+    agents = json.loads((ROOT / "registry.json").read_text(encoding="utf-8"))["agents"]
+    demos = json.loads((ROOT / "solutions/_shared/demo-scenarios.json").read_text(encoding="utf-8"))
+    result = run_library_node(
+        f"const search = {json.dumps(search)};\nstate.agents = {json.dumps(agents)};\n"
+        f"const demos = {json.dumps(demos)};\n"
+        """
+state.solutions = window.AibastJourney.solutionList(search, state.agents, demos);
+state.solutionByAgent = new Map(state.solutions.map(solution => [solution.agent.name, solution]));
+state.advertisedSolutions = new Set(state.solutionByAgent.keys());
+const elements = {};
+document.getElementById = id => elements[id] ||= {};
+renderStats();
+console.log(JSON.stringify({counts:elements.stats.textContent,
+  solutions:state.solutions.map(solution => ({
+    slug:solution.slug, id:solution.agent.name, demo:firstDemo(solution.agent),
+    watch:agentCard(solution.agent).includes('>Watch demo</a>'),
+    cardHasDemo:!solution.demo || agentCard(solution.agent).includes(`href="${solution.demo}"`),
+    recorded:solution.recorded,
+    badge:agentCard(solution.agent).includes(`>${solution.recorded} demos</span>`)
+  }))}));
+"""
+    )
+    expected = []
+    for item in search["solutions"]:
+        doc = json.loads((ROOT / item["doc"]).read_text(encoding="utf-8"))
+        recorded = sum(s["recorded"] for s in doc["try"]["scenarios"])
+        expected.append({
+            "slug": doc["slug"], "id": doc["id"], "demo": item["demo"] or "",
+            "watch": bool(item["demo"]), "cardHasDemo": True,
+            "recorded": recorded, "badge": bool(recorded),
+        })
+    assert result["solutions"] == expected
+    assert len({item["slug"] for item in result["solutions"]}) == len(search["solutions"])
+    assert f"{sum(item['recorded'] for item in expected)} recorded demos" in result["counts"]
+    for page in ("start.html", "index.html"):
+        assert "window.AibastJourney.solutionList(" in (ROOT / page).read_text(encoding="utf-8")
+
+
+def test_card_shows_demo_and_details_with_workshop_and_signals_inside_details():
     text = library_text()
     card = text[text.index("function agentCard"):text.index("function stackCard")]
     detail = text[text.index("function openAgent"):text.index("function openStack")]
 
-    assert ">View workshop</a>" in card
-    assert ">View agent</button>" in card
+    assert ">Watch demo</a>" in card
+    assert ">Details</button>" in card
+    assert ">View workshop</a>" not in card
+    assert ">Open workshop</a>" in detail
+    assert 'class="badge stage-badge"' not in card
+    assert 'class="badge stage-badge"' in detail
+    assert "Demo proven" not in card and "Demo proven" in detail
+    assert "onepagerRequestBadge(agent)" not in card
+    assert "onepagerRequestBadge(agent)" in detail
+    for card_start, card_end, detail_start, detail_end in (
+        ("function firstPartyCard", "function partnerName", "function openFirstParty", "function openPartnerAgent"),
+        ("function partnerAgentCard", "function render()", "function openPartnerAgent", "function openModal"),
+    ):
+        other_card = text[text.index(card_start):text.index(card_end)]
+        other_detail = text[text.index(detail_start):text.index(detail_end)]
+        assert ">Details</button>" in other_card
+        assert 'class="badge ' not in other_card
+        assert 'class="badge ' in other_detail
     assert "${agentUpvoteControl(agent)}" not in card
     assert "${agentDownloadCount(agent)}" not in card
     assert "${agentUpvoteControl(agent)}" in detail
@@ -317,6 +576,120 @@ console.log(JSON.stringify({unavailable, available, downloads}));
     assert ">12</span>" in result["available"]
     assert 'disabled aria-disabled="true"' not in result["available"]
     assert "↓ 142" in result["downloads"]
+
+
+def test_available_field_assets_open_the_solution_prefilled_request_form():
+    result = run_library_node(
+        """
+const agent = {
+  name: "@aibast-agents-library/ai-customer-assistant",
+  display_name: "Customer Escalations Agent",
+  _solution: {}
+};
+const aliased = {
+  name: "@aibast-agents-library/win-loss-analysis",
+  display_name: "Win/Loss Analysis Agent",
+  _solution: {}
+};
+const careGap = {
+  name: "@aibast-agents-library/care-gap-closure",
+  display_name: "Care Gap Closure Agent",
+  _solution: {}
+};
+const formUrl = requestFormUrl(agent);
+console.log(JSON.stringify({
+  formUrl,
+  aliasedUrl: requestFormUrl(aliased),
+  careGapUrl: requestFormUrl(careGap),
+  onePager: fieldAssetRow("One-pager", "Customer Escalations one-pager.pdf", true, formUrl),
+  demo: fieldAssetRow("Demo video", "Customer Escalations demo.mp4", true, formUrl),
+  unavailable: fieldAssetRow("Demo video", "", false, formUrl)
+}));
+"""
+    )
+
+    form_prefix = (
+        "https://forms.cloud.microsoft/Pages/ResponsePage.aspx"
+        "?id=v4j5cvGGr0GRqy180BHbR7RNABRLLw9Eq-9okV_7Z-"
+        "hUOEY3QjQ3V1RJUk43OEs4WEkzTDZQUVdNMC4u"
+        "&r2c6c3672a0d9465d8f24e5caf6f21619="
+    )
+    assert result["formUrl"] == form_prefix + "%22Customer%20Escalations%20Agent%22"
+    assert result["aliasedUrl"] == form_prefix + "%22Win%20Loss%20Analysis%20Agent%22"
+    assert result["careGapUrl"] == form_prefix + "%22Care%20Gap%20Closure%20Agent%22"
+
+    for key in ("onePager", "demo"):
+        row = result[key]
+        assert f'href="{result["formUrl"]}"' in html.unescape(row)
+        assert 'target="_blank"' in row
+        assert 'rel="noopener"' in row
+        assert 'data-action="stop"' in row
+        assert 'class="asset asset-request-link"' in row
+        assert "Open the access request form" in row
+
+    assert "Customer Escalations one-pager.pdf" in result["onePager"]
+    assert "Customer Escalations demo.mp4" in result["demo"]
+    assert 'href="' not in result["unavailable"]
+    assert 'class="asset"' in result["unavailable"]
+    assert "Not listed" in result["unavailable"]
+
+    text = library_text()
+    detail = text[text.index("function openAgent(name)"):text.index("function openStack")]
+    assert detail.count("fieldAssetRow(") == 2
+    assert "const formUrl = requestFormUrl(agent);" in detail
+
+
+def test_every_library_solution_maps_to_an_exact_microsoft_forms_choice():
+    registry = json.loads((ROOT / "registry.json").read_text(encoding="utf-8"))
+    agents = [
+        {
+            "name": agent["name"],
+            "display_name": agent["display_name"],
+            "_solution": agent.get("_solution") or {},
+        }
+        for agent in registry["agents"]
+        if agent.get("_catalog_kind") == "solution"
+    ]
+    result = run_library_node(
+        "const agents = "
+        + json.dumps(agents)
+        + ";\nconsole.log(JSON.stringify(agents.map(requestFormSolutionName)));"
+    )
+
+    assert len(result) == 73
+    assert len(set(result)) == len(result)
+    # Solutions the live form does not list yet fall back to "My use case is not listed" (next test).
+    assert FORM_SOLUTION_CHOICES <= set(result)
+
+
+def test_library_form_choices_match_the_live_form_list():
+    result = run_library_node("console.log(JSON.stringify([...REQUEST_FORM_SOLUTION_CHOICES]));")
+    assert len(result) == len(set(result))
+    assert set(result) == FORM_SOLUTION_CHOICES
+
+
+def test_solution_missing_from_the_form_still_gets_a_working_request_link():
+    result = run_library_node(
+        """
+const listed = {name: "@aibast-agents-library/care-gap-closure", display_name: "Care Gap Closure Agent", _solution: {}};
+const unlisted = {name: "@aibast-agents-library/brand-new", display_name: "Brand New Agent", _solution: {}};
+console.log(JSON.stringify({listed: requestFormUrl(listed), unlisted: requestFormUrl(unlisted)}));
+"""
+    )
+    prefix = (
+        "https://forms.cloud.microsoft/Pages/ResponsePage.aspx"
+        "?id=v4j5cvGGr0GRqy180BHbR7RNABRLLw9Eq-9okV_7Z-"
+        "hUOEY3QjQ3V1RJUk43OEs4WEkzTDZQUVdNMC4u"
+        "&r2c6c3672a0d9465d8f24e5caf6f21619="
+    )
+    assert result["listed"] == prefix + "%22Care%20Gap%20Closure%20Agent%22"
+    assert result["unlisted"] == (
+        prefix
+        + "%22My%20use%20case%20is%20not%20listed%22"
+        + "&r26600cd251ab4f4dafd8a474cf4f1ee4="
+        + "%22Requesting%20the%20one-pager%20and%20demo%20video%20for%20Brand%20New%20Agent"
+        + "%20(listed%20on%20the%20AIBAST%20Agents%20Library%20site).%22"
+    )
 
 
 def test_library_supports_top_downloaded_sort():
@@ -379,12 +752,16 @@ console.log(JSON.stringify({direct, renamed, solution}));
         },
         "solution": {
             "zip": (
-                "solutions/account-intelligence/exports/"
+                "https://github.com/microsoft/aibast-agents-library/releases/download/solution-bundles/"
                 "account-intelligence-copilot-studio-solution.zip"
             ),
             "settings": (
                 "solutions/account-intelligence/exports/"
                 "account-intelligence-deployment-settings.json"
+            ),
+            "cowork": (
+                "https://github.com/microsoft/aibast-agents-library/releases/download/solution-bundles/"
+                "account-intelligence-cowork-plugin.zip"
             ),
         },
     }

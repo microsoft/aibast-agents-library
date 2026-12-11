@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "deal-progression-stalled-deals",
+  "solution": "deal-progression",
+  "title": "Diagnose stalled deals",
+  "persona": "Account Executive",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "What blocker evidence explains the loss of momentum on our two largest stalled synthetic deals?",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-deal-progression-stalled-deals",
+    "agent": {
+      "id": "@aibast-agents-library/deal-progression",
+      "name": "Deal Progression Agent"
+    },
+    "question": "What blocker evidence explains the loss of momentum on our two largest stalled synthetic deals?",
+    "lookups": [],
+    "answer": "The two largest stalled deals are blocked by different things:\n\n**TechCorp Industries ($890K, Proposal stage)**\n- **Blocker: executive change.** A new CFO is reviewing all purchases.\n- **Champion:** VP IT Mark Reynolds has gone silent, with last contact 18 days ago.\n- **Timing:** Stalled 34 days against a 16-day benchmark (2.1x). Deal age is 96 days.\n\n**Global Manufacturing ($720K, Negotiation stage)**\n- **Blocker: legal review** is holding up the contract.\n- **Champion:** Dir. Ops Rachel Green is still active but frustrated, with last contact 5 days ago.\n- **Timing:** Stalled 28 days against a 12-day benchmark (2.3x). Deal age is 88 days.\n\nBoth deals are well past your 45-day average close time. TechCorp needs a new route to the CFO and a business case. Global Manufacturing needs a legal fast-track, such as a pre-approved template or a concession.\n\nThese are synthetic planning figures, and this analysis was read-only. I can draft action plans for both deals if you want them.",
+    "shown": "The two largest stalled deals are blocked by different things:\n\n**TechCorp Industries ($890K, Proposal stage)**\n- **Blocker: executive change.** A new CFO is reviewing all purchases.\n- **Champion:** VP IT Mark Reynolds has gone silent, with last contact 18 days ago.\n- **Timing:** Stalled 34 days against a 16-day benchmark (2.1x). Deal age is 96 days.\n\n**Global Manufacturing ($720K, Negotiation stage)**\n- **Blocker: legal review** is holding up the contract.\n- **Champion:** Dir. Ops Rachel Green is still active but frustrated, with last contact 5 days ago.\n- **Timing:** Stalled 28 days against a 12-day benchmark (2.3x). Deal age is 88 days.\n\nBoth deals are well past your 45-day average close time. TechCorp needs a new route to the CFO and a business case. Global Manufacturing needs a legal fast-track, such as a pre-approved template or a concession.\n\nThese are synthetic planning figures, and this analysis was read-only. I can draft action plans for both deals if you want them.",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "deal-progression-stalled-deals.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/4ffa3f95b42b2d44dfcc6e03a58c0892f9f43099bf45757d8b6974d1c747ca6a.wav",
+          "contentHash": "4ffa3f95b42b2d44dfcc6e03a58c0892f9f43099bf45757d8b6974d1c747ca6a",
+          "mimeType": "audio/wav",
+          "sizeBytes": 266164,
+          "durationMs": 5544
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "An account executive asks what explains the stall on the two largest deals.",
+              "startMs": 0,
+              "endMs": 5544
+            }
+          ]
+        }
+      },
+      {
+        "id": "deal-progression-stalled-deals.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/8967e34f9325d44c7fd0e003a31c6b533814c9f3b253685f39c22ddf993f5345.wav",
+          "contentHash": "8967e34f9325d44c7fd0e003a31c6b533814c9f3b253685f39c22ddf993f5345",
+          "mimeType": "audio/wav",
+          "sizeBytes": 288454,
+          "durationMs": 6009
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "On the larger deal, the champion went quiet after a new finance chief began reviewing purchases.",
+              "startMs": 0,
+              "endMs": 6009
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

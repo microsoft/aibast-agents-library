@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "resource-capacity",
+  "solution": "resource-utilization",
+  "title": "Compare capacity with demand",
+  "persona": "Resource Manager",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "What capacity is coming free, and how does it line up with the opportunities expected over the next quarter?",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-resource-capacity",
+    "agent": {
+      "id": "@aibast-agents-library/resource-utilization",
+      "name": "Resource Utilization Agent"
+    },
+    "question": "What capacity is coming free, and how does it line up with the opportunities expected over the next quarter?",
+    "lookups": [],
+    "answer": "**Capacity freeing up (next 90 days):** four senior-heavy roll-offs, plus 5 people already on the bench.\n\n| Consultant | Skills | Frees up | Best pipeline match | Fit |\n|---|---|---|---|---|\n| Lisa Tanaka (Senior) | Cybersecurity, Identity | Apr 10 | Government Cyber Assessment (Senior Cyber, 90%) | Strong |\n| Amanda Foster (Mid) | UX, Research | May 1 | None. No pipeline role needs UX. | Gap |\n| Michael Chen (Senior) | Data Eng, Databricks | May 15 | Retail Analytics (Data Eng, Mid, 60%) | Partial, overqualified |\n| Elena Vasquez (Senior) | Cloud Architecture, Azure | Jun 30 | FinanceHub Migration (Senior Cloud, 85%) | Skill fit, but timing is late |\n\n**Key points:**\n- **Cybersecurity is covered.** Lisa's April 10 release lines up with the April 1 start.\n- **Cloud is the timing risk.** FinanceHub starts April 1, but Elena isn't free until June 30. Bench staff with cloud skills would need to cover April through June.\n- **Amanda's capacity has no matching demand.** Either find UX work or redeploy her to Healthcare's analytics or business analysis roles.\n- **The pipeline lists 9 roles, but the summary says 12.** I can't reconcile the difference from this data, so verify the count before committing headcount.\n- **Probabilities are planning estimates, not signed work.** Don't staff against them until contracts are confirmed.\n\nI can check bench skills against these roles next if you want to see who can cover the gaps.",
+    "shown": "**Capacity freeing up (next 90 days):** four senior-heavy roll-offs, plus 5 people already on the bench.\n\n| Consultant | Skills | Frees up | Best pipeline match | Fit |\n|---|---|---|---|---|\n| Lisa Tanaka (Senior) | Cybersecurity, Identity | Apr 10 | Government Cyber Assessment (Senior Cyber, 90%) | Strong |\n| Amanda Foster (Mid) | UX, Research | May 1 | None. No pipeline role needs UX. | Gap |\n| Michael Chen (Senior) | Data Eng, Databricks | May 15 | Retail Analytics (Data Eng, Mid, 60%) | Partial, overqualified |\n| Elena Vasquez (Senior) | Cloud Architecture, Azure | Jun 30 | FinanceHub Migration (Senior Cloud, 85%) | Skill fit, but timing is late |\n\n**Key points:**\n- **Cybersecurity is covered.** Lisa's April 10 release lines up with the April 1 start.\n- **Cloud is the timing risk.** FinanceHub starts April 1, but Elena isn't free until June 30. Bench staff with cloud skills would need to cover April through June.\n- **Amanda's capacity has no matching demand.** Either find UX work or redeploy her to Healthcare's analytics or business analysis roles.\n- **The pipeline lists 9 roles, but the summary says 12.** I can't reconcile the difference from this data, so verify the count before committing headcount.\n- **Probabilities are planning estimates, not signed work.** Don't staff against them until contracts are confirmed.\n\nI can check bench skills against these roles next if you want to see who can cover the gaps.",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "resource-capacity.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/03da753600372e9796a8cbe3c853214bcbcceab4b7120378e3352b3bffd9fed5.wav",
+          "contentHash": "03da753600372e9796a8cbe3c853214bcbcceab4b7120378e3352b3bffd9fed5",
+          "mimeType": "audio/wav",
+          "sizeBytes": 257246,
+          "durationMs": 5358
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "A resource manager asks what capacity frees up and how it fits upcoming work.",
+              "startMs": 0,
+              "endMs": 5358
+            }
+          ]
+        }
+      },
+      {
+        "id": "resource-capacity.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/a31c116534356028a7392f52e759315f18aa7aca971f57924367f160c0ca6976.wav",
+          "contentHash": "a31c116534356028a7392f52e759315f18aa7aca971f57924367f160c0ca6976",
+          "mimeType": "audio/wav",
+          "sizeBytes": 373160,
+          "durationMs": 7773
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "Four senior and mid-level people free up next quarter, and two are strong fits for likely projects.",
+              "startMs": 0,
+              "endMs": 7773
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

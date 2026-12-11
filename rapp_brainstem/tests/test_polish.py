@@ -159,7 +159,7 @@ def test_get_help_opens_privacy_scrubbed_public_draft_without_prompt_or_submissi
     assert "fullTranscript.slice(-16)" in helper
     assert "content: String(turn.content || '').slice(0, 2000)" in helper
     assert "prompt(" not in helper
-    assert "GitHub issue draft opened with privacy-scrubbed diagnostics" in helper
+    assert "Help form opened with the details filled in (nothing private)" in helper
 
 
 def test_unauthenticated_health_clears_stale_connected_hint():
@@ -672,3 +672,16 @@ def test_soul_reloads_when_file_changes(tmp_path, monkeypatch):
 
     soul.write_text("second soul with a different size", encoding="utf-8")
     assert bs.load_soul() == "second soul with a different size"
+
+
+def test_chat_catalog_is_the_pinned_aibast_registry_served_by_jsdelivr_first():
+    index = open(os.path.join(bs._BASE_DIR, "index.html"), encoding="utf-8").read()
+    browser = index[index.index("const RAR_REVISION"):index.index("let rarRegistry")]
+    assert f"const RAR_REVISION = '{bs.RAR_REVISION}';" in browser
+    assert "cdn.jsdelivr.net/gh/microsoft/aibast-agents-library@${RAR_CDN_COMMIT}" in browser
+    assert re.search(r"const RAR_CDN_COMMIT = '[0-9a-f]{40}';", browser)
+    assert "raw.githubusercontent.com/microsoft/aibast-agents-library/${RAR_REVISION}" in browser
+    assert "kody-w/RAR" not in browser
+    # jsDelivr is tried first (it counts downloads) and '@' scope folders are encoded for it.
+    assert browser.index("RAR_MIRROR}/${cdnPath}") < browser.index("RAR_BASE}/${path}")
+    assert "map(encodeURIComponent)" in browser

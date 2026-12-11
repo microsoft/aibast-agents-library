@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "resource-staffing",
+  "solution": "resource-utilization",
+  "title": "Match people to pipeline",
+  "persona": "Resource Manager",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Which available consultants fit the strongest pipeline needs, and who still needs another path?",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-resource-staffing",
+    "agent": {
+      "id": "@aibast-agents-library/resource-utilization",
+      "name": "Resource Utilization Agent"
+    },
+    "question": "Which available consultants fit the strongest pipeline needs, and who still needs another path?",
+    "lookups": [],
+    "answer": "**Strongest matches (named sample, all pending resource-manager confirmation):**\n- **David Okafor** (Mid, Data Analytics) → Healthcare Digital Transformation, 75%, starts Apr 15\n- **James Wright** (Junior, Business Analysis) → Healthcare Digital Transformation, 75%, starts Apr 15\n- **Chen Wei** (Senior, AI/ML) → Retail Analytics Platform, 60%, starts May 1\n\nDeploying these three would save about $46K/month in bench cost.\n\n**Still need another path:**\n- **Sarah Kim** (Mid, Cloud/AWS): no current match. Suggested path is upskilling to AI, or documenting reusable Terraform patterns while she waits.\n- **Robert Garcia** (Mid, ERP/D365): no current match. Suggested path is a 4-week D365 integration accelerator ($3,200), aimed at FinanceHub's integration work.\n- **Five cloud architects** (the skill gap): the workforce plan proposes a shadow model, pairing them with senior architects now and moving them to architect rates after certification.\n\n**Caveats:** The tool's figures are synthetic. Its own totals conflict (it reports both 23 and 30 deployable consultants), and the 580% ROI and \"pre-approved\" client shadowing aren't validated. Treat these as directional until checked against your actual pipeline and HR data.",
+    "shown": "**Strongest matches (named sample, all pending resource-manager confirmation):**\n- **David Okafor** (Mid, Data Analytics) → Healthcare Digital Transformation, 75%, starts Apr 15\n- **James Wright** (Junior, Business Analysis) → Healthcare Digital Transformation, 75%, starts Apr 15\n- **Chen Wei** (Senior, AI/ML) → Retail Analytics Platform, 60%, starts May 1\n\nDeploying these three would save about $46K/month in bench cost.\n\n**Still need another path:**\n- **Sarah Kim** (Mid, Cloud/AWS): no current match. Suggested path is upskilling to AI, or documenting reusable Terraform patterns while she waits.\n- **Robert Garcia** (Mid, ERP/D365): no current match. Suggested path is a 4-week D365 integration accelerator ($3,200), aimed at FinanceHub's integration work.\n- **Five cloud architects** (the skill gap): the workforce plan proposes a shadow model, pairing them with senior architects now and moving them to architect rates after certification.\n\n**Caveats:** The tool's figures are synthetic. Its own totals conflict (it reports both 23 and 30 deployable consultants), and the 580% ROI and \"pre-approved\" client shadowing aren't validated. Treat these as directional until checked against your actual pipeline and HR data.",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "resource-staffing.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/4cbc61846a4990dc4942d1bafd0985cc4a3191f6c85125f4ed1ecdf6667e4970.wav",
+          "contentHash": "4cbc61846a4990dc4942d1bafd0985cc4a3191f6c85125f4ed1ecdf6667e4970",
+          "mimeType": "audio/wav",
+          "sizeBytes": 277308,
+          "durationMs": 5776
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "The resource manager asks which consultants fit the pipeline, and who needs another path.",
+              "startMs": 0,
+              "endMs": 5776
+            }
+          ]
+        }
+      },
+      {
+        "id": "resource-staffing.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/f8e0eab5b02e470bcc9500e119cdfcb22e4a217800a5720f41091b1ac8bb39a6.wav",
+          "contentHash": "f8e0eab5b02e470bcc9500e119cdfcb22e4a217800a5720f41091b1ac8bb39a6",
+          "mimeType": "audio/wav",
+          "sizeBytes": 297370,
+          "durationMs": 6194
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "Three consultants match current opportunities, saving about 46 thousand dollars a month in bench cost.",
+              "startMs": 0,
+              "endMs": 6194
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

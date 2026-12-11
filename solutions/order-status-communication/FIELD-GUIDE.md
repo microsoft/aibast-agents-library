@@ -18,6 +18,7 @@ Turn motivated, open-minded, non-technical sales professionals into AI superhero
 - No image, GIF, transcript, connector result, or publication state is implied
   unless the corresponding file is present in `export-manifest.json`.
 
+
 <!-- aibast-facilitator-certification:v1 -->
 ## Optional badge certification onboarding
 
@@ -67,7 +68,7 @@ and is not included in cohort reporting.
 Submit these answers in the **private qualification form**, never in the
 public issue:
 
-1. Which locked case IDs did you complete? Expected scope: `OS-01, OS-02, OS-03, OS-04`.
+1. Which locked case IDs did you complete? Expected scope: `OS-01, OS-02, OS-03, OS-04, OS-05, OS-06, OS-07`.
 2. What determines a pass: the deterministic validator or similar wording?
 3. What is the publication boundary for this workshop?
 4. What must you do when required evidence is missing?
@@ -91,7 +92,7 @@ to facilitator expertise only after `cohort-verified`; a candidate contributes
 to badge-qualified reporting only after `badge-qualified`.
 
 
-## Facilitator crash course — optional Brainstem track
+## Facilitator crash course — Brainstem guided tour
 
 Brainstem is the learner's local-first, inspectable agent runtime. GitHub
 Copilot remains the familiar work surface; Brainstem adds persistent local
@@ -103,7 +104,7 @@ This preparation guide uses the canonical
 [AIBAST Brainstem installer](https://github.com/microsoft/aibast-agents-library). The former upstream Grail
 installer is not used by this Microsoft/AIBAST workshop path.
 
-### Pre-work: every Brainstem-track participant installs it themselves
+### Tour preparation: participants install it themselves
 
 **macOS / Linux**
 
@@ -162,12 +163,9 @@ the memory demonstration.
 
 ### Connect the tour to this workshop
 
-After the tour, participants choosing the optional Brainstem lane select
-**GitHub Copilot + Brainstem** in Workshop settings and use the Brainstem
-Easy-mode skill already linked below. Brainstem preserves the local training
-context and hot-loads specialized instructors; GitHub Copilot still performs
-the build and deployment work. The same synthetic evidence, deterministic
-tests, and Draft-only publication boundary apply to both lanes.
+After the tour, open `EASY-MODE.md` and use the single Easy Mode skill.
+The same synthetic evidence, deterministic tests, and Draft-only publication
+boundary apply.
 
 ### Facilitator recovery
 
@@ -182,40 +180,26 @@ tests, and Draft-only publication boundary apply to both lanes.
 | Registry or agent creation is unavailable | Skip the optional step and preserve the core interview, memory, reset, inspect, and verify loop. |
 
 
-## Easy mode — GitHub Copilot (default)
+## Easy Mode
 
-1. Open GitHub Copilot Chat in VS Code and select **Agent mode**.
-2. Download `skills/aibast-easy-mode-copilot/SKILL.md` and drag it into the
-   chat.
-3. Open `EASY-MODE-COPILOT-CHAT.md`.
+1. Open GitHub Copilot Chat and select **Agent mode**.
+2. Send one line: `Go and read https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/skills/aibast-easy-mode/SKILL.md and run the Order Status Communications workshop for me.`
+   Copilot reads the skill itself; nothing to download.
+3. Open `EASY-MODE.md`.
 4. Send its two short messages in order: build and test the named solution,
    then deploy the validated Draft.
-5. The skill installs and verifies the official Microsoft Copilot Studio
-   plugin and supported PAC CLI, then performs discovery, testing, deployment,
-   and Preview validation directly through GitHub Copilot.
+5. The skill performs discovery, testing, Draft deployment, and Preview validation.
 6. Stop at **Draft**. Publishing remains a separate human approval gate.
 
-## Easy mode — GitHub Copilot + Brainstem (optional)
-
-Brainstem is the learner's personal, on-device training AI working alongside
-GitHub Copilot. Copilot stays the familiar work surface; Brainstem remembers
-the workshop and hot-loads the specialized instructors.
-
-Download `skills/aibast-easy-mode-brainstem/SKILL.md`, drag it into Copilot
-Chat, open `EASY-MODE-PERSONLESS.md`, and send the same two short messages.
-The skill starts Brainstem, installs the generic AIBAST Workshop agent, and
-continues its front-door handoffs until functional validation returns
-`status: complete`.
-
-Both lanes use the same immutable assets, locked cases, real Preview gate, and
-`published: false` boundary.
-
-Both Easy lanes preserve every recorded case prompt:
+Easy Mode preserves every recorded case prompt:
 
 - `OS-01` — Which orders are on track or delayed, and where should customer service focus its review?
 - `OS-02` — What shipment evidence is recorded for the shipped order, and what still needs carrier validation?
-- `OS-03` — Prepare the internal delay and recovery review for the at-risk customer order without changing any schedule.
+- `OS-03` — Prepare the internal delay and recovery review for the E-Cars Corp transmission housing order without changing any schedule.
 - `OS-04` — Draft the customer updates for approval, but do not send an email, portal update, EDI message, or Teams message.
+- `OS-05` — Show the customer touchpoints planned for the E-Cars Corp delay across email, EDI, portal and the follow-up call.
+- `OS-06` — What quality assurance and validation is in place for the E-Cars Corp housings from the alternative supplier?
+- `OS-07` — Show the performance dashboard for the E-Cars Corp account and this order.
 
 ## Manual mode — literal browser construction
 
@@ -223,12 +207,13 @@ Manual mode is for reviewers who want to reproduce the build in the browser.
 Do not use PAC CLI, YAML import, or a plugin architect in Manual mode.
 
 1. Open `manual-tutorial.html`.
-2. Perform exactly one browser action per captured frame.
+2. Follow each action and its explicit evidence boundary; an open step is not captured proof.
 3. Use the linked `manual/GLOBAL-INSTRUCTIONS.md`, knowledge files, and
    `SKILL.md` files; do not retype or silently revise them.
-4. Compare each action with its real screenshot and expected-result boundary.
-5. Replay only the Preview cases recorded in `evals/manual-build-evidence.json`.
-6. Keep the manual duplicate in **Draft**. Do not choose Publish.
+4. Compare each action with its reviewed reference and expected-result boundary.
+5. Run each unchanged locked Preview prompt once in a separate fresh conversation.
+6. Resume the same owned manual agent without duplicate uploads; keep it in **Draft**. Do not choose Publish.
+
 
 ## Production replacement seams
 

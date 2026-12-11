@@ -26,6 +26,35 @@ YELLOW='\033[1;33m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
+# When the install still fails, after the real error: one line for any AI. skill.md carries
+# the recovery steps, so the prompt stays short and holds nothing personal.
+SKILL_URL="https://microsoft.github.io/aibast-agents-library/skill.md"
+show_rescue_prompt() {
+    local prompt="Get $SKILL_URL and install the Brainstem for me to get me started."
+    local copied=""
+    if command -v pbcopy >/dev/null 2>&1; then printf '%s' "$prompt" | pbcopy 2>/dev/null && copied=1
+    elif command -v wl-copy >/dev/null 2>&1; then printf '%s' "$prompt" | wl-copy 2>/dev/null && copied=1
+    elif command -v xclip >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ]; then printf '%s' "$prompt" | xclip -selection clipboard 2>/dev/null && copied=1
+    fi
+    local bar="  +--------------------------------------------------------------------------+"
+    echo ""
+    echo -e "${CYAN}${bar}${NC}"
+    echo -e "${CYAN}  | Paste this into your favorite AI (Copilot, ChatGPT, Claude...):${NC}"
+    echo -e "${CYAN}  |${NC}"
+    echo -e "${CYAN}  |${NC}   $prompt"
+    echo -e "${CYAN}  |${NC}"
+    [ -n "$copied" ] && echo -e "${CYAN}  | (already copied to your clipboard: just paste)${NC}"
+    echo -e "${CYAN}${bar}${NC}"
+    # Microsoft employees: the Get help form, pre-filled (OS and what was pasted),
+    # so the person only adds the error line and presses Submit. No personal data.
+    local help_os="Linux"
+    case "$(uname -s)" in Darwin) help_os="macOS" ;; esac
+    echo ""
+    echo -e "  Microsoft employee? Get help here (the form is already filled in; paste the error above, press Submit):"
+    echo -e "    ${CYAN}https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR7RNABRLLw9Eq-9okV_7Z-hURVhJVVozNURGOE85SkI4VkFaOVhLTTNLUC4u&r3525bb6b33c446f0afbd09d7fe3edbb1=%22${help_os}%22&r1666f05e33204a8faeb7f08ecfe91529=curl%20-fsSL%20https%3A%2F%2Fmicrosoft.github.io%2Faibast-agents-library%2Finstall.sh%20%7C%20bash${NC}"
+}
+trap 'rc=$?; if [ "$rc" -ne 0 ] && [ "$rc" -ne 130 ]; then show_rescue_prompt; fi' EXIT
+
 run_with_heartbeat() {
     local label="$1"
     shift
@@ -240,7 +269,7 @@ check_for_upgrade() {
 
     # Fetch remote version
     local remote_version
-    remote_version=$(curl -fsSL "$REMOTE_VERSION_URL" 2>/dev/null | tr -d '[:space:]') || true
+    remote_version=$(curl -fsSL --retry 3 --connect-timeout 10 --max-time 20 "$REMOTE_VERSION_URL" 2>/dev/null | tr -d '[:space:]') || true
 
     if [[ -z "$remote_version" ]]; then
         echo -e "  ${YELLOW}⚠${NC} Could not check remote version — upgrading anyway"
@@ -445,7 +474,7 @@ install_brainstem() {
             # Strip leading 'v' for comparison (v0.6.0 → 0.6.0)
             TARGET_VER="${PIN_VERSION#v}"
         else
-            TARGET_VER=$(curl -sf "$REMOTE_VERSION_URL" 2>/dev/null || echo "0.0.0")
+            TARGET_VER=$(curl -sf --retry 3 --connect-timeout 10 --max-time 20 "$REMOTE_VERSION_URL" 2>/dev/null || echo "0.0.0")
         fi
 
         echo "  Local:  v${LOCAL_VER}"
@@ -501,10 +530,19 @@ install_brainstem() {
                 fi
             else
                 local update_ok=false
+                local src_before src_after
+                src_before=$(git rev-parse HEAD 2>/dev/null || true)
                 if git fetch --filter=blob:none --quiet origin "$REPO_REF" 2>/dev/null \
                     && git reset --hard --quiet FETCH_HEAD 2>/dev/null; then
                     update_ok=true
                     echo -e "  ${GREEN}✓${NC} Framework updated"
+                    # The version string may not have moved even though the code did;
+                    # remember it so a running Brainstem gets restarted on the new code.
+                    src_after=$(git rev-parse HEAD 2>/dev/null || true)
+                    if [ -n "$src_before" ] && [ -n "$src_after" ] && [ "$src_before" != "$src_after" ]; then
+                        SOURCE_UPDATED=true
+                        echo -e "  ${GREEN}✓${NC} Picked up the latest Brainstem changes"
+                    fi
                 fi
                 if [[ "$update_ok" != true ]] && ! brainstem_source_ready "$BRAINSTEM_HOME/src"; then
                     if repair_brainstem_source "$BRAINSTEM_HOME/src"; then
@@ -815,10 +853,21 @@ create_env() {
 launch_brainstem() {
     export PATH="$BRAINSTEM_BIN:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-    # Always pull latest code before launching
+    # Always pull latest code before launching. Remember whether the code
+    # actually changed: the version number stays the same between kernel
+    # releases, so a fix that lands without a version bump would otherwise
+    # sit on disk while the old server kept running.
+    SOURCE_UPDATED="${SOURCE_UPDATED:-false}"
     if [ -d "$BRAINSTEM_HOME/src/.git" ]; then
         cd "$BRAINSTEM_HOME/src"
+        local src_before src_after
+        src_before=$(git rev-parse HEAD 2>/dev/null || true)
         git pull --quiet 2>/dev/null || true
+        src_after=$(git rev-parse HEAD 2>/dev/null || true)
+        if [ -n "$src_before" ] && [ -n "$src_after" ] && [ "$src_before" != "$src_after" ]; then
+            SOURCE_UPDATED=true
+            echo -e "  ${GREEN}✓${NC} Picked up the latest Brainstem changes"
+        fi
     fi
 
     local venv_python="$VENV_DIR/bin/python"
@@ -993,42 +1042,159 @@ with open(sys.argv[2], 'w') as f: json.dump(out, f)
 
     cd "$BRAINSTEM_HOME/src/rapp_brainstem"
 
-    # Kill any existing brainstem on port 7071 before starting
-    local existing_pid
-    existing_pid=$(lsof -ti:7071 2>/dev/null | head -1)
-    if [ -n "$existing_pid" ]; then
-        local existing_cmd=""
-        existing_cmd=$(ps -p "$existing_pid" -o command= 2>/dev/null) || true
-        if [[ "$existing_cmd" == *"brainstem.py"* || "$existing_cmd" == *"$BRAINSTEM_HOME"* ]]; then
-            echo -e "  ${YELLOW}⚠${NC} Stopping existing Brainstem server (PID $existing_pid)..."
-            kill "$existing_pid" 2>/dev/null
-            sleep 1
+    # A Brainstem that already answers on port 7071 is a success, not a conflict:
+    # the one-liner is the only thing people are asked to run, so running it a
+    # second time must simply hand them their Brainstem. Only a code change
+    # (a new version, or new commits pulled above) restarts it; only a stranger on the port is an error, said in plain words
+    # BEFORE any server output, so a failure never lands under a green banner.
+    local installed_version running_version
+    installed_version=$(cat "$BRAINSTEM_HOME/src/rapp_brainstem/VERSION" 2>/dev/null | tr -d '[:space:]')
+    running_version=$(curl -sf --max-time 2 "http://localhost:7071/health" 2>/dev/null \
+        | "$venv_python" -c 'import sys, json; print(json.load(sys.stdin).get("version", ""))' 2>/dev/null) || running_version=""
+
+    if [ -n "$running_version" ] && [ "$running_version" == "$installed_version" ] && [[ "$SOURCE_UPDATED" != true ]]; then
+        echo -e "  ${GREEN}✓${NC} Your Brainstem is already running (v${running_version})"
+        if [[ "$(uname -s)" == "Darwin" ]] && command -v open >/dev/null 2>&1; then
+            open "http://localhost:7071" 2>/dev/null || true
+        elif { [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; } && command -v xdg-open >/dev/null 2>&1; then
+            xdg-open "http://localhost:7071" 2>/dev/null || true
+        fi
+        echo ""
+        echo -e "  Open ${CYAN}http://localhost:7071${NC} to chat."
+        echo -e "  Next time, just type: ${CYAN}brainstem${NC}"
+        echo ""
+        return 0
+    fi
+
+    local existing_pids existing_pid existing_cmd
+    existing_pids=$(lsof -ti:7071 2>/dev/null | sort -u)
+    if [ -n "$existing_pids" ]; then
+        if [ -n "$running_version" ] && [ "$running_version" == "$installed_version" ]; then
+            echo -e "  ${YELLOW}⚠${NC} Restarting your Brainstem to pick up the latest changes (v${installed_version})..."
+        elif [ -n "$running_version" ]; then
+            echo -e "  ${YELLOW}⚠${NC} Restarting your Brainstem to switch to v${installed_version} (was v${running_version})..."
         else
-            echo -e "  ${RED}✗${NC} Port 7071 is already used by another process (PID $existing_pid)."
-            echo "    Stop that process or set PORT in $BRAINSTEM_HOME/src/rapp_brainstem/.env, then rerun."
+            for existing_pid in $existing_pids; do
+                existing_cmd=$(ps -p "$existing_pid" -o command= 2>/dev/null) || existing_cmd=""
+                if [[ "$existing_cmd" != *"brainstem.py"* && "$existing_cmd" != *"$BRAINSTEM_HOME"* ]]; then
+                    echo -e "  ${RED}✗${NC} Something else on this computer is already using port 7071, so the Brainstem cannot start."
+                    echo "    Close that program and run the installer again."
+                    echo "    (Advanced: set PORT in $BRAINSTEM_HOME/src/rapp_brainstem/.env to use a different port.)"
+                    exit 1
+                fi
+            done
+            echo -e "  ${YELLOW}⚠${NC} Restarting your Brainstem..."
+        fi
+        # shellcheck disable=SC2086
+        kill $existing_pids 2>/dev/null || true
+        # Wait for the port to actually free up; a supervisor may respawn the old
+        # server, and a fixed one-second sleep used to let the launch below fail
+        # with "Address already in use" after everything else said success.
+        local waited=0
+        while [ -n "$(lsof -ti:7071 2>/dev/null)" ] && [ "$waited" -lt 10 ]; do
+            sleep 1; waited=$((waited + 1))
+            [ "$waited" -eq 5 ] && kill -9 $existing_pids 2>/dev/null || true
+        done
+        if [ -n "$(lsof -ti:7071 2>/dev/null)" ]; then
+            echo -e "  ${RED}✗${NC} The old Brainstem would not stop, so the new one cannot start."
+            echo "    Restart your computer and run the installer again."
             exit 1
         fi
     fi
 
-    # Open the browser once the server actually answers (#14) — a fixed delay
-    # races cold startups (token exchange, dep installs) and lands the user on
-    # a dead-port error page. Poll /health, then open; after 60s open anyway so
-    # the user still gets the tab (with the URL bar filled in) on a slow start.
-    (
-        for _ in $(seq 1 60); do
-            if curl -sf -o /dev/null --max-time 1 "http://localhost:7071/health" 2>/dev/null; then
-                break
-            fi
-            sleep 1
-        done
-        open "http://localhost:7071" 2>/dev/null || xdg-open "http://localhost:7071" 2>/dev/null || true
-    ) &
+    # Detect whether a GUI browser can plausibly be opened. macOS always has
+    # `open`; Linux/BSD need both a display server and `xdg-open`. SSH sessions,
+    # headless boxes, and containers land here as false.
+    local gui_available=false
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        command -v open >/dev/null 2>&1 && gui_available=true
+    elif [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then
+        command -v xdg-open >/dev/null 2>&1 && gui_available=true
+    fi
+
+    if [[ "$gui_available" == true ]]; then
+        # Open the browser once the server actually answers (#14) — a fixed delay
+        # races cold startups (token exchange, dep installs) and lands the user on
+        # a dead-port error page. Poll /health, then open; after 60s open anyway so
+        # the user still gets the tab (with the URL bar filled in) on a slow start.
+        (
+            for _ in $(seq 1 60); do
+                if curl -sf -o /dev/null --max-time 1 "http://localhost:7071/health" 2>/dev/null; then
+                    break
+                fi
+                sleep 1
+            done
+            open "http://localhost:7071" 2>/dev/null || xdg-open "http://localhost:7071" 2>/dev/null || true
+        ) &
+    fi
 
     # Final dep safety net — if somehow we got here without deps, fix it
     if ! "$venv_python" -c "import flask, flask_cors, requests, dotenv" 2>/dev/null; then
         echo -e "  ${YELLOW}⚠${NC} Fixing missing dependencies..."
         "$VENV_DIR/bin/pip" install -r "$BRAINSTEM_HOME/src/rapp_brainstem/requirements.txt" --quiet 2>/dev/null || \
             "$VENV_DIR/bin/pip" install -r "$BRAINSTEM_HOME/src/rapp_brainstem/requirements.txt"
+    fi
+
+    # Mouse-first terminal fallback: when no GUI browser is available (SSH,
+    # headless, containers) but the terminal is real and interactive, offer a
+    # clickable/scrollable chat UI instead of a raw log dump. This is strictly
+    # additive — any terminal that can't satisfy every check below (old
+    # machines, dumb terminals, CI, a pinned source tree without tui.py, a
+    # partial/failed `textual` install, or an abnormal TUI exit) falls straight
+    # through to the unchanged raw-shell path below, which remains the
+    # permanent backward-compatible fallback and is NEVER `exec`'d away until
+    # the TUI has already exited cleanly.
+    #
+    # Use the same "usable controlling terminal" test as the raw-shell fallback
+    # below (not a bare `[ -t 0 ]`) so `curl | bash` sessions — where stdin is
+    # necessarily a pipe — still qualify when a real terminal is attached via
+    # /dev/tty (the exact case the raw fallback already handles at line ~1075).
+    local has_usable_tty=false
+    if [ -t 0 ] && [ -t 1 ]; then
+        has_usable_tty=true
+    elif [ -t 1 ] && ( : </dev/tty ) 2>/dev/null; then
+        has_usable_tty=true
+    fi
+
+    if [[ "$gui_available" != true ]] && [[ "$has_usable_tty" == true ]] \
+        && [[ "${TERM:-dumb}" != "dumb" ]] \
+        && [ -f "$BRAINSTEM_HOME/src/rapp_brainstem/tui.py" ]; then
+        local tui_ready=false
+        if "$venv_python" -c "import textual" >/dev/null 2>&1; then
+            tui_ready=true
+        else
+            # Bounded, best-effort install — an offline/captive-network machine
+            # must not hang here; a 30s timeout falls through to the raw path.
+            if command -v timeout >/dev/null 2>&1; then
+                timeout 30 "$VENV_DIR/bin/pip" install --quiet textual >/dev/null 2>&1
+            else
+                "$VENV_DIR/bin/pip" install --quiet textual >/dev/null 2>&1
+            fi
+            "$venv_python" -c "import textual" >/dev/null 2>&1 && tui_ready=true
+        fi
+
+        if [[ "$tui_ready" == true ]]; then
+            echo -e "  ${CYAN}No GUI browser detected — launching the mouse-first terminal UI...${NC}"
+            export BRAINSTEM_VENV_PYTHON="$venv_python"
+            local tui_status=0
+            if [ -t 0 ]; then
+                "$venv_python" tui.py || tui_status=$?
+            else
+                "$venv_python" tui.py </dev/tty || tui_status=$?
+            fi
+            # Exit code 0 means the user quit the TUI on purpose — that's a
+            # complete, successful launch; don't fall through to a second
+            # server. Anything else (crash, failed import at runtime, a
+            # terminal that reports a tty but can't actually render) falls
+            # through to the unchanged raw-shell path below, which is exactly
+            # the point of a fail-open compatibility fallback.
+            if [ "$tui_status" -eq 0 ]; then
+                return 0
+            fi
+            echo -e "  ${YELLOW}⚠${NC} Mouse terminal UI exited unexpectedly (status $tui_status) — falling back to plain output"
+        else
+            echo -e "  ${YELLOW}⚠${NC} Mouse terminal UI unavailable — falling back to plain output"
+        fi
     fi
 
     # Use exec to replace shell — but only if stdin is a terminal.
@@ -1114,6 +1280,9 @@ main() {
     echo ""
     echo "═══════════════════════════════════════════════════"
     echo -e "  ${GREEN}✓ RAPP Brainstem v${installed_version} installed!${NC}"
+    # Installed: from here on a non-zero exit (e.g. the server stopped later) is not an
+    # install failure, so the AI rescue line must not appear.
+    trap - EXIT
     echo "═══════════════════════════════════════════════════"
     echo ""
 

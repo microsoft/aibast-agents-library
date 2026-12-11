@@ -10,6 +10,7 @@ import re
 import shutil
 import struct
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
@@ -21,11 +22,24 @@ try:
     from tools import scaffold_solution_journey as scaffold
 except ModuleNotFoundError:
     import scaffold_solution_journey as scaffold
+try:
+    from tools import build_solution_export
+except ModuleNotFoundError:
+    import build_solution_export
+try:
+    from tools.clarity_tag import strip_tag_bytes
+    from tools.design_tokens import strip_block_bytes as strip_design_block_bytes
+    from tools.library_api_paths import strip_navigation_bytes
+except ModuleNotFoundError:
+    from clarity_tag import strip_tag_bytes
+    from design_tokens import strip_block_bytes as strip_design_block_bytes
+    from library_api_paths import strip_navigation_bytes
 
 
 ROOT = Path(__file__).resolve().parent.parent
+SOLUTION_BUNDLE_RELEASE_TAG = "solution-bundles"
 SCHEMA = "aibast-workshop-course-rollout-audit/1.0"
-EXPECTED_WORKSHOPS = 51
+EXPECTED_WORKSHOPS = 72
 VISUAL_SCHEMA = "aibast-visual-checkpoints/1.0"
 BROWSERFILM_SCHEMA = "rapp-browserfilm/1.0"
 RAW_SUFFIXES = {".md", ".json", ".py"}
@@ -348,11 +362,7 @@ def check_common_html(
     if "clawpilot" in lowered:
         failures.add(f"{label}: contains stale Clawpilot branding")
     raw_link_failures(label, parser, failures)
-    scripts = [
-        tag.text
-        for tag in parser.find("script")
-        if not tag.attrs.get("src") and tag.text.strip()
-    ]
+    scripts = inline_script_sources(parser)
     metrics.setdefault("inline_scripts", 0)
     metrics["inline_scripts"] += len(scripts)
     if not scripts:
@@ -361,6 +371,7 @@ def check_common_html(
         error = checker.check(script)
         if error:
             failures.add(f"{label}: inline script {index}: {error}")
+    check_generated_surface_contract(label, text, parser, failures)
 
 
 def has_href(parser: DocumentParser, needle: str) -> bool:
@@ -368,6 +379,475 @@ def has_href(parser: DocumentParser, needle: str) -> bool:
         needle.lower() in (tag.attrs.get("href") or "").lower()
         for tag in parser.find("a")
     )
+
+
+def inline_script_sources(parser: DocumentParser) -> list[str]:
+    return [
+        "".join(tag.text_parts)
+        for tag in parser.find("script")
+        if not tag.attrs.get("src") and "".join(tag.text_parts).strip()
+    ]
+
+
+def script_source(parser: DocumentParser) -> str:
+    return "\n".join(inline_script_sources(parser))
+
+
+def style_source(parser: DocumentParser) -> str:
+    return "\n".join(
+        "".join(tag.text_parts)
+        for tag in parser.find("style")
+        if "".join(tag.text_parts).strip()
+    )
+
+
+def _masked_javascript(source: str) -> str:
+    masked = list(source)
+    index = 0
+    state = "code"
+    while index < len(source):
+        char = source[index]
+        next_char = source[index + 1] if index + 1 < len(source) else ""
+        if state == "code":
+            if char == "'" or char == '"':
+                state = char
+                masked[index] = " "
+            elif char == "`":
+                state = "`"
+                masked[index] = " "
+            elif char == "/" and next_char == "/":
+                state = "line-comment"
+                masked[index] = masked[index + 1] = " "
+                index += 1
+            elif char == "/" and next_char == "*":
+                state = "block-comment"
+                masked[index] = masked[index + 1] = " "
+                index += 1
+        elif state in {"'", '"', "`"}:
+            if char == "\\":
+                masked[index] = " "
+                if index + 1 < len(source):
+                    masked[index + 1] = " "
+                    index += 1
+            elif char == state:
+                masked[index] = " "
+                state = "code"
+            elif char != "\n":
+                masked[index] = " "
+        elif state == "line-comment":
+            if char == "\n":
+                state = "code"
+            else:
+                masked[index] = " "
+        elif state == "block-comment":
+            if char == "*" and next_char == "/":
+                masked[index] = masked[index + 1] = " "
+                index += 1
+                state = "code"
+            elif char != "\n":
+                masked[index] = " "
+        index += 1
+    return "".join(masked)
+
+
+def _matching_brace(masked: str, opening: int) -> int | None:
+    depth = 0
+    for index in range(opening, len(masked)):
+        if masked[index] == "{":
+            depth += 1
+        elif masked[index] == "}":
+            depth -= 1
+            if depth == 0:
+                return index
+    return None
+
+
+def _brace_spans(masked: str) -> list[tuple[int, int]]:
+    stack: list[int] = []
+    spans: list[tuple[int, int]] = []
+    for index, char in enumerate(masked):
+        if char == "{":
+            stack.append(index)
+        elif char == "}" and stack:
+            spans.append((stack.pop(), index))
+    return spans
+
+
+def _lexical_scope(
+    spans: list[tuple[int, int]],
+    position: int,
+    source_length: int,
+) -> tuple[int, int]:
+    containing = [
+        span for span in spans if span[0] < position < span[1]
+    ]
+    return min(containing, key=lambda span: span[1] - span[0]) if containing else (
+        0,
+        source_length,
+    )
+
+
+def javascript_function_source(
+    source: str,
+    name_pattern: str,
+) -> str:
+    match = re.search(
+        rf"function\s+{name_pattern}\s*\([^)]*\)\s*\{{",
+        source,
+        re.IGNORECASE,
+    )
+    if not match:
+        return ""
+    masked = _masked_javascript(source)
+    opening = masked.find("{", match.start())
+    closing = _matching_brace(masked, opening)
+    return source[match.start() : closing + 1] if closing is not None else ""
+
+
+def unguarded_storage_calls(source: str) -> list[str]:
+    masked = _masked_javascript(source)
+    brace_spans = _brace_spans(masked)
+    guarded: list[tuple[int, int]] = []
+    for match in re.finditer(r"\btry\s*\{", masked):
+        opening = masked.find("{", match.start())
+        closing = _matching_brace(masked, opening)
+        if closing is None:
+            continue
+        if not re.match(r"\s*catch\b", masked[closing + 1 :]):
+            continue
+        guarded.append((opening, closing))
+
+    aliases = []
+    for declaration in re.finditer(
+        r"\b(?:const|let|var)\s+localStorage\s*=\s*([^;]+);",
+        masked,
+    ):
+        right_hand_side = re.sub(r"\s+", "", declaration.group(1))
+        aliases.append(
+            {
+                "position": declaration.start(),
+                "scope": _lexical_scope(
+                    brace_spans,
+                    declaration.start(),
+                    len(masked),
+                ),
+                "safe": right_hand_side == "globalThis.aibastWorkshopStorage",
+            }
+        )
+
+    failures = []
+    for match in re.finditer(
+        r"(?:(?P<qualifier>\b(?:window|globalThis)\s*\.\s*)?"
+        r"\blocalStorage)\s*\.\s*"
+        r"(getItem|setItem|removeItem|clear)\s*\(",
+        masked,
+    ):
+        if match.group("qualifier") is None:
+            bindings = [
+                alias
+                for alias in aliases
+                if alias["position"] < match.start()
+                and alias["scope"][0] < match.start() < alias["scope"][1]
+            ]
+            if bindings:
+                binding = min(
+                    bindings,
+                    key=lambda alias: (
+                        alias["scope"][1] - alias["scope"][0],
+                        -alias["position"],
+                    ),
+                )
+                if binding["safe"]:
+                    continue
+        if not any(start < match.start() < end for start, end in guarded):
+            line = source.count("\n", 0, match.start()) + 1
+            failures.append(f"{match.group(2)} at inline-script line {line}")
+    return failures
+
+
+def _ancestor_tags(parser: DocumentParser, tag: Tag) -> list[Tag]:
+    ancestors: list[Tag] = []
+    index = parser.tags.index(tag)
+    parent = parser.tags[index].parent
+    while parent is not None:
+        ancestors.append(parser.tags[parent])
+        parent = parser.tags[parent].parent
+    return ancestors
+
+
+def check_generated_surface_contract(
+    label: str,
+    text: str,
+    parser: DocumentParser,
+    failures: Failures,
+) -> None:
+    academy_links = [
+        tag
+        for tag in parser.find("a")
+        if urlparse(tag.attrs.get("href") or "").path.endswith("/academy.html")
+        and "academy" in tag.text.lower()
+    ]
+    if not academy_links:
+        failures.add(f"{label}: missing visible Academy link")
+
+    skip_links = [
+        tag
+        for tag in parser.find("a")
+        if "skip-link" in tag.classes
+        and (tag.attrs.get("href") or "").startswith("#")
+    ]
+    if len(skip_links) != 1:
+        failures.add(f"{label}: expected exactly one skip link")
+    else:
+        target_id = (skip_links[0].attrs.get("href") or "")[1:]
+        targets = [
+            tag for tag in parser.tags if tag.attrs.get("id") == target_id
+        ]
+        if len(targets) != 1:
+            failures.add(f"{label}: skip link target #{target_id} is missing")
+        elif targets[0].attrs.get("tabindex") != "-1":
+            failures.add(
+                f"{label}: skip link target #{target_id} must be programmatically focusable"
+            )
+
+    css = style_source(parser)
+    compact_css = re.sub(r"\s+", "", css.lower())
+    if ".skip-link" not in css:
+        failures.add(f"{label}: skip link has no measurable styling")
+    if "min-width:0" not in compact_css:
+        failures.add(f"{label}: responsive min-width containment is missing")
+    if not (
+        "overflow-wrap:anywhere" in compact_css
+        or "word-break:break-word" in compact_css
+    ):
+        failures.add(f"{label}: responsive long-content wrapping is missing")
+
+    tables = parser.find("table")
+    if tables:
+        table_rule = any(
+            "table" in selector.lower()
+            and "overflow-x:auto" in re.sub(r"\s+", "", body.lower())
+            and (
+                "max-width:100%" in re.sub(r"\s+", "", body.lower())
+                or "width:100%" in re.sub(r"\s+", "", body.lower())
+            )
+            for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+        )
+        wrappers = {
+            "table-scroll",
+            "table-wrap",
+            "table-wrapper",
+            "responsive-table",
+        }
+        wrapped = all(
+            any(ancestor.classes & wrappers for ancestor in _ancestor_tags(parser, table))
+            for table in tables
+        )
+        wrapper_rule = any(
+            f".{class_name}" in css
+            and re.search(
+                rf"\.{re.escape(class_name)}[^{{]*\{{[^}}]*overflow-x\s*:\s*auto",
+                css,
+                re.IGNORECASE,
+            )
+            for class_name in wrappers
+        )
+        if not table_rule and not (wrapped and wrapper_rule):
+            failures.add(f"{label}: tables lack responsive overflow containment")
+
+    unguarded = [
+        f"script {index}: {failure}"
+        for index, source in enumerate(inline_script_sources(parser), start=1)
+        for failure in unguarded_storage_calls(source)
+    ]
+    if unguarded:
+        failures.add(
+            f"{label}: unguarded localStorage access ({'; '.join(unguarded)})"
+        )
+
+
+def check_tab_contract(
+    parser: DocumentParser,
+    failures: Failures,
+) -> None:
+    label = "quest.html"
+    tablists = [
+        tag for tag in parser.tags if (tag.attrs.get("role") or "").lower() == "tablist"
+    ]
+    if len(tablists) != 1:
+        failures.add(f"{label}: expected exactly one mode tablist")
+        return
+    tabs = [
+        tag
+        for tag in parser.descendants(tablists[0])
+        if (tag.attrs.get("role") or "").lower() == "tab"
+    ]
+    if len(tabs) != 2:
+        failures.add(f"{label}: mode tablist must contain exactly two tabs")
+        return
+    selected = [
+        tab for tab in tabs if (tab.attrs.get("aria-selected") or "").lower() == "true"
+    ]
+    if len(selected) != 1:
+        failures.add(f"{label}: exactly one mode tab must be selected")
+    for tab in tabs:
+        expected_tabindex = "0" if tab in selected else "-1"
+        if tab.attrs.get("tabindex") != expected_tabindex:
+            failures.add(
+                f"{label}: tab {tab.attrs.get('id') or tab.text!r} must use "
+                f'tabindex="{expected_tabindex}"'
+            )
+        tab_id = tab.attrs.get("id")
+        panel_id = tab.attrs.get("aria-controls")
+        panels = [
+            candidate
+            for candidate in parser.tags
+            if candidate.attrs.get("id") == panel_id
+        ]
+        if not tab_id or len(panels) != 1:
+            failures.add(
+                f"{label}: tab {tab_id or tab.text!r} has no unique controlled panel"
+            )
+            continue
+        panel = panels[0]
+        if (panel.attrs.get("role") or "").lower() != "tabpanel":
+            failures.add(f"{label}: #{panel_id} is not a tabpanel")
+        if panel.attrs.get("aria-labelledby") != tab_id:
+            failures.add(
+                f"{label}: #{panel_id} is not labelled by #{tab_id}"
+            )
+    source = script_source(parser)
+    for token in ("ArrowLeft", "ArrowRight", "Home", "End"):
+        if token not in source:
+            failures.add(f"{label}: mode tabs lack {token} keyboard behavior")
+    if "preventDefault" not in source or ".focus(" not in source:
+        failures.add(f"{label}: mode tabs lack focus-managed keyboard behavior")
+    if not re.search(r"\btabIndex\b|setAttribute\(\s*['\"]tabindex['\"]", source):
+        failures.add(f"{label}: mode tabs do not maintain roving tabindex")
+
+
+def check_quest_runtime_contract(
+    text: str,
+    parser: DocumentParser,
+    failures: Failures,
+) -> None:
+    label = "quest.html"
+    source = script_source(parser)
+    easy_path = javascript_function_source(source, "currentEasyPath")
+    if not re.search(r"\breturn\s*['\"]easy['\"]\s*;", easy_path):
+        failures.add(
+            f"{label}: achievement path must be the single easy path"
+        )
+    body = easy_path.partition("{")[2].rpartition("}")[0]
+    if easy_path and not re.fullmatch(
+        r"\s*(?:(?:localStorage\.getItem|readWorkshopStorage)"
+        r"\(\s*globalEngineKey\s*\)\s*;\s*)?"
+        r"return\s*['\"]easy['\"]\s*;\s*",
+        body,
+    ):
+        failures.add(f"{label}: legacy saved engine still selects the achievement path")
+    if "data-workshop-engine" in source:
+        failures.add(f"{label}: legacy saved engine still selects the visual path")
+
+    checkpoint_tags = [
+        tag
+        for tag in parser.tags
+        if tag.name == "input" and "data-achievements-path" in tag.attrs
+    ]
+    if not checkpoint_tags:
+        failures.add(f"{label}: no achievement checkpoint path attributes")
+    if any("data-achievements-group" not in tag.attrs for tag in checkpoint_tags):
+        failures.add(f"{label}: achievement checkpoints lack group attributes")
+    for tag in checkpoint_tags:
+        path = tag.attrs.get("data-achievements-path")
+        if path not in {"easy", "shared"}:
+            failures.add(f"{label}: checkpoint has obsolete achievement path {path}")
+        if path == "easy" and not (
+            tag.attrs.get("data-checkpoint") or ""
+        ).startswith("easy-"):
+            failures.add(f"{label}: Easy checkpoint lacks the easy prefix")
+    for expected in ("dataset.achievementsPath", "dataset.achievementsGroup"):
+        if expected not in source:
+            failures.add(f"{label}: runtime lacks exact {expected} mapping")
+    for forbidden in ("dataset.achievementPath", "dataset.achievementGroup"):
+        if forbidden in source:
+            failures.add(f"{label}: singular dataset spelling remains ({forbidden})")
+
+    status_regions = [
+        tag
+        for tag in parser.tags
+        if (
+            (tag.attrs.get("role") or "").lower() == "status"
+            or "aria-live" in tag.attrs
+        )
+    ]
+    persistence_copy = re.search(
+        r"(?:storage|persist)[\s\S]{0,160}"
+        r"(?:unavailable|failed|not saved|in memory|this (?:tab|session))",
+        source,
+        re.IGNORECASE,
+    )
+    if not status_regions or not persistence_copy:
+        failures.add(
+            f"{label}: persistence failure has no visible live-region announcement"
+        )
+
+    hard_source = javascript_function_source(source, "updateHardProgress")
+    if not hard_source:
+        failures.add(f"{label}: Manual progress transition cannot be measured")
+    else:
+        activation_declared = re.search(
+            r"\b(?:let|var)\s+hardProgressActivated\s*=",
+            source,
+        )
+        activation_guarded = re.search(
+            r"\bif\s*\([^)]*(?:done\.length|\.checked)[^)]*\)"
+            r"\s*(?:\{\s*)?hardProgressActivated\s*=\s*true\b",
+            source,
+            re.DOTALL,
+        )
+        if not activation_declared or not activation_guarded:
+            failures.add(
+                f"{label}: Manual progress activation lacks a checked-progress guard"
+            )
+        persistence_call = re.search(
+            r"(?:localStorage\s*\.\s*setItem|"
+            r"[A-Za-z_$][\w$]*Storage[A-Za-z_$\w]*)"
+            r"\s*\(\s*hardProgressKey\b",
+            hard_source,
+        )
+        positive_persist_guard = re.search(
+            r"\bif\s*\([^)]*(?:hardProgressActivated|persist)[^)]*\)"
+            r"\s*\{?[\s\S]{0,500}\bhardProgressKey\b",
+            hard_source,
+        )
+        negative_persist_guard = re.search(
+            r"\bif\s*\(\s*!\s*hardProgressActivated\s*\)"
+            r"\s*(?:\{\s*)?return\b[\s\S]{0,500}\bhardProgressKey\b",
+            hard_source,
+        )
+        if (
+            not persistence_call
+            or not (positive_persist_guard or negative_persist_guard)
+        ):
+            failures.add(
+                f"{label}: Manual progress persistence lacks an activation guard"
+            )
+
+    resume_source = javascript_function_source(source, r"\w*resume\w*")
+    if (
+        "#resume" not in source
+        or not resume_source
+        or ".focus(" not in resume_source
+        or "checked" not in resume_source
+    ):
+        failures.add(
+            f"{label}: #resume does not focus an incomplete checkpoint or step"
+        )
+    elif re.search(r"\.checked\s*=\s*true|\.click\s*\(", resume_source):
+        failures.add(f"{label}: #resume awards or completes its focus target")
+
+    check_tab_contract(parser, failures)
 
 
 def has_per_page_lane_selector(parser: DocumentParser) -> bool:
@@ -396,6 +876,16 @@ def has_per_page_lane_selector(parser: DocumentParser) -> bool:
     return False
 
 
+def has_legacy_engine_read(source: str) -> bool:
+    return bool(
+        re.search(
+            r"(?:localStorage\.getItem|readWorkshopStorage)\s*\(\s*"
+            r"(?:['\"]aibast:workshop-engine['\"]|globalEngineKey|engineKey)\s*\)",
+            source,
+        )
+    )
+
+
 def check_quest(
     root: Path,
     package: Path,
@@ -414,32 +904,28 @@ def check_quest(
         failures.add(f"{label}: contains obsolete Beta workshop label")
     if "aibast:workshop-engine" not in text:
         failures.add(f"{label}: missing global aibast:workshop-engine key")
+    if not has_legacy_engine_read(script_source(parser)):
+        failures.add(f"{label}: missing tolerated legacy saved-engine read")
     if not has_href(parser, "workshop-settings.html"):
         failures.add(f"{label}: missing workshop settings link")
-    lane_values = {
-        (tag.attrs.get("data-easy-lane") or "").lower()
-        for tag in parser.tags
-        if tag.attrs.get("data-easy-lane")
-    }
-    if not {"brainstem", "copilot"}.issubset(lane_values):
-        failures.add(f"{label}: missing GitHub Copilot and Brainstem lane containers")
+    if "data-easy-lane" in text or "engine-label" in text:
+        failures.add(f"{label}: obsolete lane containers or engine labels remain")
+    easy_paths = [tag for tag in parser.tags if tag.attrs.get("data-path") == "easy"]
+    if len(easy_paths) != 1:
+        failures.add(f"{label}: expected one Easy-mode learning path")
+    skill_downloads = [
+        tag for tag in parser.find("a") if tag.attrs.get("download") == "SKILL.md"
+    ]
+    if len(skill_downloads) != 1 or not (
+        skill_downloads[0].attrs.get("href") or ""
+    ).endswith("skills/aibast-easy-mode/SKILL.md"):
+        failures.add(f"{label}: expected exactly one unified SKILL.md download")
     visible = parser.visible_text.lower()
-    if "github copilot" not in visible or "brainstem" not in visible:
-        failures.add(f"{label}: missing visible GitHub Copilot or Brainstem lane")
+    if "github copilot" not in visible:
+        failures.add(f"{label}: missing visible GitHub Copilot setup")
     if has_per_page_lane_selector(parser):
         failures.add(f"{label}: contains a forbidden per-page lane selector")
-    script_text = "\n".join(tag.text for tag in parser.find("script"))
-    default_script = (
-        re.search(
-            r"localStorage\.getItem\(\s*['\"]aibast:workshop-engine['\"]\s*\)",
-            script_text,
-        )
-        and re.search(r"===\s*['\"]brainstem['\"]", script_text)
-        and re.search(r":\s*['\"]copilot['\"]", script_text)
-        and "data-workshop-engine" in script_text
-    )
-    if not default_script:
-        failures.add(f"{label}: Copilot-default global engine script is not measurable")
+    check_quest_runtime_contract(text, parser, failures)
     if parser.find("iframe"):
         failures.add(f"{label}: Manual mode must not use an iframe")
     hard_paths = [
@@ -469,19 +955,10 @@ def check_quest(
     ]
     if len(install_steps) != 1:
         failures.add(
-            f"{label}: expected exactly one workshop-step-1 Frontier install tutorial"
+            f"{label}: expected exactly one workshop-step-1 setup tutorial"
         )
-    elif "Install RAPP Brainstem Frontier" not in install_steps[0].text:
-        failures.add(f"{label}: workshop-step-1 does not install Frontier")
-    for required_href in (
-        "../../beta/",
-        "../../beta/install.cmd",
-        "../../beta/README.md",
-    ):
-        if not has_href(parser, required_href):
-            failures.add(
-                f"{label}: beta install tutorial missing link {required_href}"
-            )
+    elif "Open GitHub Copilot Chat" not in install_steps[0].text:
+        failures.add(f"{label}: workshop-step-1 does not open GitHub Copilot Chat")
     if not has_href(parser, "manual-tutorial.html"):
         failures.add(f"{label}: missing standalone manual-tutorial.html link")
     if not has_href(parser, "field-guide.html"):
@@ -516,11 +993,11 @@ def check_quest(
     if locked_cases is None:
         failures.add(f"{label}: report-button total cannot be measured without locked cases")
     else:
-        expected_reports = 8 + len(locked_cases) + len(manual_frames)
+        expected_reports = 5 + len(locked_cases) + len(manual_frames)
         if len(report_buttons) != expected_reports:
             failures.add(
                 f"{label}: report buttons {len(report_buttons)} != "
-                f"8 + {len(locked_cases)} locked cases + "
+                f"5 + {len(locked_cases)} locked cases + "
                 f"{len(manual_frames)} native Manual steps ({expected_reports})"
             )
         if len(preview_prompts) != len(locked_cases):
@@ -699,10 +1176,14 @@ def check_field_guide(
         tag.text.strip() for tag in parser.find("style")
     ):
         failures.add(f"{label}: missing styled HTML")
-    script_text = "\n".join(tag.text for tag in parser.find("script"))
-    for token in ("data-theme", "aibast:workshop-engine", "data-workshop-engine"):
+    script_text = script_source(parser)
+    for token in ("data-theme", "aibast:workshop-engine"):
         if token not in script_text:
-            failures.add(f"{label}: theme/global engine script lacks {token}")
+            failures.add(f"{label}: theme/legacy storage script lacks {token}")
+    if not has_legacy_engine_read(script_text):
+        failures.add(f"{label}: missing tolerated legacy saved-engine read")
+    if "data-workshop-engine" in script_text:
+        failures.add(f"{label}: legacy saved engine still selects the visual path")
     if "aibast field guide" not in parser.visible_text.lower():
         failures.add(f"{label}: missing AIBAST field-guide branding")
     if not has_href(parser, "workshop-settings.html"):
@@ -1078,6 +1559,12 @@ def check_manifest_and_zip(
             )
         elif path is not None and path.is_file() and isinstance(path_raw, str):
             ready_files[PurePosixPath(path_raw).as_posix().lstrip("/")] = path
+    for required in (
+        f"solutions/{slug}/EASY-MODE.md",
+        "skills/aibast-easy-mode/SKILL.md",
+    ):
+        if required not in ready_files:
+            failures.add(f"{label}: missing ready unified Easy Mode resource {required}")
     bundle = data.get("bundle")
     if not isinstance(bundle, dict):
         failures.add(f"{label}: source ZIP bundle is missing")
@@ -1088,19 +1575,49 @@ def check_manifest_and_zip(
         if isinstance(bundle_path_raw, str)
         else None
     )
-    bundle_url = bundle.get("raw_url")
+    # The source ZIP is published as a release asset, not committed.
+    bundle_url = bundle.get("download_url")
     if (
-        not raw_base
-        or not isinstance(bundle_url, str)
-        or not bundle_url.startswith(raw_base)
+        not isinstance(bundle_url, str)
+        or not bundle_url.startswith("https://github.com/")
+        or not bundle_url.endswith(
+            f"/releases/download/{SOLUTION_BUNDLE_RELEASE_TAG}/{slug}-source.zip"
+        )
     ):
-        failures.add(f"{label}: source ZIP raw_url does not share manifest raw_base")
+        failures.add(
+            f"{label}: source ZIP download_url is not the {slug}-source.zip "
+            f"asset on the {SOLUTION_BUNDLE_RELEASE_TAG} release"
+        )
     if bundle_path is None:
         failures.add(f"{label}: source ZIP has no safe repository path")
         return
-    if not bundle_path.is_file():
-        failures.add(f"{label}: source ZIP is missing ({bundle_path_raw})")
+    if bundle_path.is_file():
+        # A local build (ignored by Git) is inspected as it is.
+        check_source_zip(root, slug, bundle_path, ready_files, failures, metrics)
         return
+    with tempfile.TemporaryDirectory(prefix=".rollout-audit-", dir=root) as staging:
+        built = Path(staging) / bundle_path.name
+        try:
+            build_solution_export.build(
+                root / "solutions" / slug / "export-manifest.json",
+                built,
+                root=root,
+            )
+        except (OSError, ValueError, KeyError) as exc:
+            failures.add(f"{label}: source ZIP cannot be built ({exc})")
+            return
+        check_source_zip(root, slug, built, ready_files, failures, metrics)
+
+
+def check_source_zip(
+    root: Path,
+    slug: str,
+    bundle_path: Path,
+    ready_files: dict[str, Path],
+    failures: Failures,
+    metrics: dict[str, Any],
+) -> None:
+    label = "export-manifest.json"
     required_zip_entries = {
         f"solutions/{slug}/quest.html",
         f"solutions/{slug}/manual-tutorial.html",
@@ -1108,8 +1625,8 @@ def check_manifest_and_zip(
         f"solutions/{slug}/evidence-report.html",
         f"solutions/{slug}/evals/visual-checkpoints.json",
         f"solutions/{slug}/export-manifest.json",
-        "skills/aibast-easy-mode-brainstem/SKILL.md",
-        "skills/aibast-easy-mode-copilot/SKILL.md",
+        f"solutions/{slug}/EASY-MODE.md",
+        "skills/aibast-easy-mode/SKILL.md",
     }
     try:
         with ZipFile(bundle_path) as archive:
@@ -1125,7 +1642,14 @@ def check_manifest_and_zip(
                         f"{label}: source ZIP missing ready manifest file {entry}"
                     )
                     continue
-                if archive.read(entry_names[entry]) != path.read_bytes():
+                # Site-only analytics, design tokens and return navigation do
+                # not change the portable solution's content.
+                def _comparable(data: bytes) -> bytes:
+                    return strip_navigation_bytes(strip_design_block_bytes(strip_tag_bytes(data)))
+
+                if _comparable(archive.read(entry_names[entry])) != _comparable(
+                    path.read_bytes()
+                ):
                     failures.add(
                         f"{label}: source ZIP has stale bytes for ready manifest "
                         f"file {entry}"
@@ -1325,18 +1849,72 @@ def audit_solution(
 
 def audit_global(root: Path, checker: ScriptChecker) -> list[str]:
     failures: list[str] = []
-    skill = root / "skills" / "aibast-easy-mode-copilot" / "SKILL.md"
-    try:
-        text = skill.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        failures.append("GitHub Copilot lane skill is missing")
-    except (OSError, UnicodeError) as exc:
-        failures.append(f"GitHub Copilot lane skill is unreadable ({exc})")
-    else:
-        if "brainstem" in text.lower():
-            failures.append(
-                "GitHub Copilot lane skill contains forbidden case-insensitive brainstem"
-            )
+    alias_notice = (
+        "This file is an alias of\n"
+        "`aibast-easy-mode`. Read "
+        "https://raw.githubusercontent.com/microsoft/aibast-agents-library/main/"
+        "skills/aibast-easy-mode/SKILL.md\n"
+        "and follow it; it does everything this file used to do and decides the engine itself."
+    )
+    for name in (
+        "aibast-easy-mode",
+        "aibast-easy-mode-brainstem",
+        "aibast-easy-mode-copilot",
+    ):
+        skill = root / "skills" / name / "SKILL.md"
+        try:
+            text = skill.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            failures.append(f"{name} skill is missing or unreadable ({exc})")
+            continue
+        if not re.search(rf"^name:\s*{re.escape(name)}\s*$", text, re.MULTILINE):
+            failures.append(f"{name} skill has an incorrect frontmatter name")
+        if name == "aibast-easy-mode":
+            for token in (
+                "Pick the engine",
+                "## Build and test",
+                "## Deploy",
+                "With engine `brainstem`:",
+                "With engine `copilot`:",
+                "http://localhost:7071/health",
+                "POST http://localhost:7071/agents/import",
+                "POST http://localhost:7071/chat",
+                "pin one immutable commit SHA",
+                "_sha256",
+                "Verify the portable source SHA",
+                ".aibast/easy-mode-state.json",
+                "easy_mode_preflight.py --json",
+                "must_include",
+                "must_not_include",
+                "mcs-assistant@copilot-studio-plugin",
+                "fresh Preview chat",
+                "callback schema",
+                "status: tested",
+                "status: complete",
+                "published: false",
+                "Never publish",
+                "Never ask the user to choose an engine",
+                "Never mix assets from different Git revisions",
+                "Never invent a missing result",
+                "- Repository: `microsoft/aibast-agents-library`",
+                "- Workshop branch: `main`",
+            ):
+                if token not in text:
+                    failures.append(f"{name} skill lacks required step {token}")
+            for engine in ("brainstem", "copilot"):
+                if text.count(f"With engine `{engine}`:") != 2:
+                    failures.append(f"{name} skill must build/test and deploy with {engine}")
+        else:
+            parts = text.split("---", 2)
+            body = parts[2].strip() if len(parts) == 3 else ""
+            if re.sub(r"\s+", " ", body) != re.sub(r"\s+", " ", alias_notice):
+                failures.append(f"{name} skill does not contain the exact unified alias notice")
+            if not re.search(r"^description:.*alias", text, re.MULTILINE | re.IGNORECASE):
+                failures.append(f"{name} skill description must identify the alias")
+            if name == "aibast-easy-mode-copilot" and "brainstem" in text.lower():
+                failures.append(
+                    "GitHub Copilot alias skill contains forbidden case-insensitive brainstem"
+                )
     if not checker.node_path:
         failures.append("node is unavailable; inline JavaScript cannot be checked")
     return failures
@@ -1524,7 +2102,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2, sort_keys=False))
     else:
         print_human(report)
-    expected_total = 1 if args.slug else 51
+    expected_total = 1 if args.slug else EXPECTED_WORKSHOPS
     return 0 if report["total"] == expected_total and report["failed"] == 0 else 1
 
 
