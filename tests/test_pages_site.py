@@ -1069,6 +1069,8 @@ class PagesWorkflowTests(unittest.TestCase):
             r"actions/upload-pages-artifact@[0-9a-f]{40}[\s\S]+?"
             r"with:\s+path: _site",
         )
+        # upload-pages-artifact v4+ drops dotfiles (.nojekyll) unless asked.
+        self.assertIn("include-hidden-files: true", self.text)
         self.assertRegex(
             self.text, r"actions/deploy-pages@[0-9a-f]{40}"
         )
