@@ -21,6 +21,11 @@
       const owner = hostname.endsWith('.github.io') ? hostname.split('.')[0] : 'microsoft';
       return `https://github.com/${owner}/aibast-agents-library/releases/download/solution-bundles/${slug}-cowork-plugin.zip`;
     },
+    // The optional Brainstem plugin is its own release file, so its downloads are counted apart from the agents.
+    brainstemCoworkPluginUrl(hostname) {
+      const owner = hostname.endsWith('.github.io') ? hostname.split('.')[0] : 'microsoft';
+      return `https://github.com/${owner}/aibast-agents-library/releases/download/solution-bundles/brainstem-cowork-plugin.zip`;
+    },
     getLine(solution, pages) {
       return solution.get.prompt.replace('{pages}', pages);
     },

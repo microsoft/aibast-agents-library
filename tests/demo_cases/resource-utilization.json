@@ -11,7 +11,7 @@
       "onepager_bullet": "Implement real-time utilization tracking and capacity analysis",
       "prompt": "Where are we under target today, and which parts of the workforce are sitting available?",
       "operation": "utilization_dashboard",
-      "must_include": ["Firm utilization", "Bench", "Utilization by Level"],
+      "must_include": ["Named-sample utilization", "Bench", "Utilization by Level"],
       "must_not_include": ["pulled from the live PSA"],
       "expects_agent": "ResourceUtilizationAgent"
     },

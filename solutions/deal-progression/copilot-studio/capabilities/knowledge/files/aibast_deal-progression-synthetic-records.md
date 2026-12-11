@@ -127,7 +127,7 @@ The JSON below preserves every source identifier, name, value, label, signal, as
     "last_contact_days": 5,
     "name": "Global Manufacturing",
     "owner": "Lisa Torres",
-    "root_cause": "missing_exec_sponsor",
+    "root_cause": "legal_review",
     "stage": "Negotiation",
     "value": 720000
   },
@@ -211,7 +211,7 @@ The JSON below preserves every source identifier, name, value, label, signal, as
     "last_contact_days": 7,
     "name": "Cascade Media",
     "owner": "Lisa Torres",
-    "root_cause": "competitor_eval",
+    "root_cause": "legal_review",
     "stage": "Negotiation",
     "value": 250000
   },

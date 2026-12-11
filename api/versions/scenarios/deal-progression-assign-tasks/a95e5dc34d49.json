@@ -1,0 +1,44 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "deal-progression-assign-tasks",
+  "solution": "deal-progression",
+  "title": "Map candidate tasks",
+  "persona": "Sales Director",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Map candidate follow-up work to the synthetic rep capacity for my review; do not create tasks or alerts.",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-deal-progression-assign-tasks",
+    "agent": {
+      "id": "@aibast-agents-library/deal-progression",
+      "name": "Deal Progression Agent"
+    },
+    "question": "Map candidate follow-up work to the synthetic rep capacity for my review; do not create tasks or alerts.",
+    "lookups": [],
+    "answer": "I mapped 21 candidate follow-up tasks to the synthetic rep capacity. This is a draft for your review. Nothing was assigned, and no alerts or tracking were set up.\n\n| Rep | Candidate tasks | Deadline | Focus |\n|---|---|---|---|\n| Mike Chen | 6 | This week | TechCorp re-engagement and exec introductions |\n| Lisa Torres | 4 | 5 days | Global Manufacturing contract fast-track |\n| James Park | 8 | 7 days | Apex Financial proof-of-value and competitive positioning |\n| Sarah Kim | 3 | 10 days | Supports Mike on TechCorp: CFO business case |\n\n- **Unassigned capacity:** Ryan Davis has 5 open slots and is free to take the next stalled deal.\n- **Proposed tracking (not turned on):** daily Teams alerts for overdue tasks, stage-change notifications, and a 7-day stall warning (down from 21).\n- **Targets in the plan:** reduce stall time to 10 days, move $4.2M back to active, and add $2.4M to the Q4 commit.\n\nAll names, counts, dates, and values are synthetic planning data, not live CRM figures. Do you want an executive summary of this plan?",
+    "shown": "I mapped 21 candidate follow-up tasks to the synthetic rep capacity. This is a draft for your review. Nothing was assigned, and no alerts or tracking were set up.\n\n| Rep | Candidate tasks | Deadline | Focus |\n|---|---|---|---|\n| Mike Chen | 6 | This week | TechCorp re-engagement and exec introductions |\n| Lisa Torres | 4 | 5 days | Global Manufacturing contract fast-track |\n| James Park | 8 | 7 days | Apex Financial proof-of-value and competitive positioning |\n| Sarah Kim | 3 | 10 days | Supports Mike on TechCorp: CFO business case |\n\n- **Unassigned capacity:** Ryan Davis has 5 open slots and is free to take the next stalled deal.\n- **Proposed tracking (not turned on):** daily Teams alerts for overdue tasks, stage-change notifications, and a 7-day stall warning (down from 21).\n- **Targets in the plan:** reduce stall time to 10 days, move $4.2M back to active, and add $2.4M to the Q4 commit.\n\nAll names, counts, dates, and values are synthetic planning data, not live CRM figures. Do you want an executive summary of this plan?",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": []
+  }
+}

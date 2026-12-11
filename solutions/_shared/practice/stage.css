@@ -31,6 +31,8 @@ main { width:calc(100% - 32px); margin-top:8px; margin-inline:auto; }
   body.practice-page { display:flex; flex-direction:column; height:100dvh; }
   .practice-page #aibast-clarity-consent { position:static !important; flex:none; }
   .practice-page .page .stage { flex:1; min-height:0; display:flex; }
+  /* The page fills the window exactly, so main drops its 8px top margin here (no 8px scroll, no lost line). */
+  .practice-page main { margin-top:0; }
   .practice-page .page { height:100dvh; min-height:0; flex:1; }
   .desktop-stage[data-journey="local"] { flex:1; min-width:0; min-height:0; display:flex; flex-direction:column; }
   .desktop-stage[data-journey="local"] #pc { flex:1; height:auto; min-height:260px; }

@@ -219,10 +219,10 @@ Scheduled replenishment is a draft for planner approval; no purchase or transfer
 
 | Channel | Weight | Allocated Units | Daily Demand Avg | Days Coverage |
 |---------|--------|-----------------|------------------|---------------|
-| In Store | 45% | 536 | 320 | 1.7 |
-| Online Ship | 30% | 357 | 215 | 1.7 |
-| Bopis | 15% | 178 | 108 | 1.6 |
-| Marketplace | 10% | 119 | 72 | 1.7 |
+| In Store | 45% | 536 | 20.0 | 26.8 |
+| Online Ship | 30% | 357 | 13.4 | 26.6 |
+| Bopis | 15% | 178 | 6.8 | 26.2 |
+| Marketplace | 10% | 119 | 4.5 | 26.4 |
 
 ## Allocation Recommendations
 

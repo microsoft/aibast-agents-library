@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "deal-progression-acceleration",
+  "solution": "deal-progression",
+  "title": "Compare acceleration options",
+  "persona": "Sales Director",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Which synthetic timing options could move pipeline review forward without turning scenario value into a forecast commitment?",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-deal-progression-acceleration",
+    "agent": {
+      "id": "@aibast-agents-library/deal-progression",
+      "name": "Deal Progression Agent"
+    },
+    "question": "Which synthetic timing options could move pipeline review forward without turning scenario value into a forecast commitment?",
+    "lookups": [],
+    "answer": "The synthetic acceleration model shows **$6.8M** that could move faster through three levers:\n\n- **Exec alignment:** 7 deals, $3.2M, about 12 days saved\n- **Contract fast-track:** 2 deals, $1.8M, about 8 days saved\n- **Proof-of-value:** 4 deals, $1.8M, about 15 days saved\n\n**Quick wins this week (synthetic, $810K total):**\n- DataFlow, $340K, awaiting signature\n- Summit, $280K, Friday approval\n- Tech Dynamics, $190K, in DocuSign\n\n**Rep-level focus:** Mike Chen and James Park each have 3 stalled deals. Lisa Torres has 2 in contract negotiations, Sarah Kim has 2 needing competitive positioning, and Ryan Davis has 2 needing executive introductions.\n\nThe model also shows a **+$2.4M** Q4 impact. That is planning evidence only and not a forecast commitment, so I'd keep it out of the commit call until these deals are validated.\n\nThis is read-only. Nothing was assigned, sent, or changed in the CRM. Do you want me to prepare the task mapping for your review?",
+    "shown": "The synthetic acceleration model shows **$6.8M** that could move faster through three levers:\n\n- **Exec alignment:** 7 deals, $3.2M, about 12 days saved\n- **Contract fast-track:** 2 deals, $1.8M, about 8 days saved\n- **Proof-of-value:** 4 deals, $1.8M, about 15 days saved\n\n**Quick wins this week (synthetic, $810K total):**\n- DataFlow, $340K, awaiting signature\n- Summit, $280K, Friday approval\n- Tech Dynamics, $190K, in DocuSign\n\n**Rep-level focus:** Mike Chen and James Park each have 3 stalled deals. Lisa Torres has 2 in contract negotiations, Sarah Kim has 2 needing competitive positioning, and Ryan Davis has 2 needing executive introductions.\n\nThe model also shows a **+$2.4M** Q4 impact. That is planning evidence only and not a forecast commitment, so I'd keep it out of the commit call until these deals are validated.\n\nThis is read-only. Nothing was assigned, sent, or changed in the CRM. Do you want me to prepare the task mapping for your review?",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "deal-progression-acceleration.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/59d5ba23a4b7c4ee9611b3b728d89e6ec1d3813d39b92dd2e8e39f33aa297cd3.wav",
+          "contentHash": "59d5ba23a4b7c4ee9611b3b728d89e6ec1d3813d39b92dd2e8e39f33aa297cd3",
+          "mimeType": "audio/wav",
+          "sizeBytes": 257246,
+          "durationMs": 5358
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "The sales director asks for timing options that do not become forecast commitments.",
+              "startMs": 0,
+              "endMs": 5358
+            }
+          ]
+        }
+      },
+      {
+        "id": "deal-progression-acceleration.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/b23cec70877152356042100907ff43c2a464f65da21a2a97555c570895c9ae7b.wav",
+          "contentHash": "b23cec70877152356042100907ff43c2a464f65da21a2a97555c570895c9ae7b",
+          "mimeType": "audio/wav",
+          "sizeBytes": 310746,
+          "durationMs": 6473
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "Three options could save 8 to 15 days, plus 810 thousand dollars in near-ready deals this week.",
+              "startMs": 0,
+              "endMs": 6473
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

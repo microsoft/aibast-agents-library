@@ -1,0 +1,44 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "resource-workforce-plan",
+  "solution": "resource-utilization",
+  "title": "Plan capability building",
+  "persona": "Operations Leader",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Give me an upskilling and internal-innovation plan for the people we cannot place directly, including the business case.",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-resource-workforce-plan",
+    "agent": {
+      "id": "@aibast-agents-library/resource-utilization",
+      "name": "Resource Utilization Agent"
+    },
+    "question": "Give me an upskilling and internal-innovation plan for the people we cannot place directly, including the business case.",
+    "lookups": [],
+    "answer": "**Caveat first:** every figure below comes from synthetic planning data, not your actual HR, certification, or pipeline records. Treat the numbers as scenarios to validate before anyone commits budget.\n\n## Upskilling and innovation plan\n\n**1. Cloud-architect shadow model (5 mid-level infrastructure consultants, about 80% through certification)**\n- Pair them with billable senior cloud architects now, billing at about $175/hr.\n- Move to architect rates (about $250/hr) about 30 days after certification.\n- Certifications finish in 12 to 18 days. Three clients have reportedly pre-approved shadow arrangements. Confirm that before relying on it.\n\n**2. Targeted pathway for the D365 integration gap**\n- Example: Robert Garcia, a 4-week D365 integration accelerator costing $3,200, aimed at FinanceHub Cloud Migration work.\n- Scenario payback is about 3 days of billable deployment after the pathway.\n\n**3. Internal innovation options (low cost, while bench time lasts)**\n- Sarah Kim: document reusable Terraform patterns.\n- Chen Wei: build an internal AI delivery playbook, in case the retail opportunity falls through.\n- Robert Garcia: contribute to the D365 accelerator while in training.\n\n## Business case (scenario figures)\n\n| Horizon | Value |\n|---|---|\n| Monthly bench cost savings | $390K |\n| Monthly new revenue | $1.29M |\n| Monthly total improvement | $1.68M |\n| Quarterly contribution | about $5.0M |\n| Annual bottom-line impact | about $20.2M |\n| Gross margin | 8.5% → 14.2% |\n\n**Investment:** $15K training, already budgeted.\n\n**Concern:** the 580% ROI is computed on the $15K training spend alone. The $20.2M annual figure is the whole-firm model. The two can't be reconciled from this output, so don't present the 580% as the return on the $20.2M. Ask finance to rebuild the bridge from the shadow model to the total impact before this goes to leadership.\n\n## Next steps\n1. Confirm the three client pre-approvals and the certification dates with the practice leads.\n2. Have finance validate the revenue assumptions and the ROI bridge.\n3. Get leadership approval before any assignments or training enrollment.\n\nI can build the tracking dashboard specification once these are validated.",
+    "shown": "**Caveat first:** every figure below comes from synthetic planning data, not your actual HR, certification, or pipeline records. Treat the numbers as scenarios to validate before anyone commits budget.\n\n## Upskilling and innovation plan\n\n**1. Cloud-architect shadow model (5 mid-level infrastructure consultants, about 80% through certification)**\n- Pair them with billable senior cloud architects now, billing at about $175/hr.\n- Move to architect rates (about $250/hr) about 30 days after certification.\n- Certifications finish in 12 to 18 days. Three clients have reportedly pre-approved shadow arrangements. Confirm that before relying on it.\n\n**2. Targeted pathway for the D365 integration gap**\n- Example: Robert Garcia, a 4-week D365 integration accelerator costing $3,200, aimed at FinanceHub Cloud Migration work.\n- Scenario payback is about 3 days of billable deployment after the pathway.\n\n**3. Internal innovation options (low cost, while bench time lasts)**\n- Sarah Kim: document reusable Terraform patterns.\n- Chen Wei: build an internal AI delivery playbook, in case the retail opportunity falls through.\n- Robert Garcia: contribute to the D365 accelerator while in training.\n\n## Business case (scenario figures)\n\n| Horizon | Value |\n|---|---|\n| Monthly bench cost savings | $390K |\n| Monthly new revenue | $1.29M |\n| Monthly total improvement | $1.68M |\n| Quarterly contribution | about $5.0M |\n| Annual bottom-line impact | about $20.2M |\n| Gross margin | 8.5% → 14.2% |\n\n**Investment:** $15K training, already budgeted.\n\n**Concern:** the 580% ROI is computed on the $15K training spend alone. The $20.2M annual figure is the whole-firm model. The two can't be reconciled from this output, so don't present the 580% as the return on the $20.2M. Ask finance to rebuild the bridge from the shadow model to the total impact before this goes to leadership.\n\n## Next steps\n1. Confirm the three client pre-approvals and the certification dates with the practice leads.\n2. Have finance validate the revenue assumptions and the ROI bridge.\n3. Get leadership approval before any assignments or training enrollment.\n\nI can build the tracking dashboard specification once these are validated.",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": []
+  }
+}

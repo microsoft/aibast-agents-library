@@ -1,0 +1,91 @@
+{
+  "schema": "aibast-library-scenario/1.0",
+  "id": "deal-progression-action-plans",
+  "solution": "deal-progression",
+  "title": "Draft intervention plans",
+  "persona": "Account Executive",
+  "notice": "Demo with sample data only. It is not connected to your organization's data, and it should not be.",
+  "question": "Draft reviewable intervention plans for our two largest stalled synthetic deals, but do not assign work or contact anyone.",
+  "answer": {
+    "schema": "rapp-preview-answer/1",
+    "id": "recorded-deal-progression-action-plans",
+    "agent": {
+      "id": "@aibast-agents-library/deal-progression",
+      "name": "Deal Progression Agent"
+    },
+    "question": "Draft reviewable intervention plans for our two largest stalled synthetic deals, but do not assign work or contact anyone.",
+    "lookups": [],
+    "answer": "I drafted intervention plans for the two largest stalled deals. These are drafts only. Nothing was assigned, sent, or written to the CRM.\n\n**1. TechCorp Industries: $890K, Proposal, stalled 34 days**\n- **Blocker:** No executive sponsor.\n- **Steps:**\n  1. Research the CFO.\n  2. Ask the VP IT for an introduction.\n  3. Send the CFO an ROI analysis.\n  4. Arrange VP-to-CFO outreach.\n- **Week 2:** Hold an executive meeting with the business case, re-present the proposal with a finance lens, and build a new champion relationship.\n- **Suggested owner:** Mike Chen, with Sarah Kim supporting CFO alignment.\n\n**2. Global Manufacturing: $720K, Negotiation, stalled 28 days**\n- **Blocker:** Legal redlines.\n- **Steps:**\n  1. Call the champion.\n  2. Send the pre-approved template.\n  3. Offer a 30-day out clause.\n  4. Hold a legal-to-legal call.\n- **Week 2:** Work through the outstanding redlines and escalate any remaining blockers to VP Legal.\n- **Suggested owner:** Lisa Torres, with Legal fast-track support.\n\n**Points to review before acting:**\n- The 30-day out clause is a commercial concession. Confirm it's approved before it goes to the customer.\n- Both plans target a return to active review within 10 days. That's a planning goal, not a forecast.\n- Owners are suggestions for your review. I haven't assigned anyone.\n- All names, values, and dates come from synthetic planning data.\n\nI can also run the pipeline acceleration view, or a task mapping for manager review, if you want to go further.",
+    "shown": "I drafted intervention plans for the two largest stalled deals. These are drafts only. Nothing was assigned, sent, or written to the CRM.\n\n**1. TechCorp Industries: $890K, Proposal, stalled 34 days**\n- **Blocker:** No executive sponsor.\n- **Steps:**\n  1. Research the CFO.\n  2. Ask the VP IT for an introduction.\n  3. Send the CFO an ROI analysis.\n  4. Arrange VP-to-CFO outreach.\n- **Week 2:** Hold an executive meeting with the business case, re-present the proposal with a finance lens, and build a new champion relationship.\n- **Suggested owner:** Mike Chen, with Sarah Kim supporting CFO alignment.\n\n**2. Global Manufacturing: $720K, Negotiation, stalled 28 days**\n- **Blocker:** Legal redlines.\n- **Steps:**\n  1. Call the champion.\n  2. Send the pre-approved template.\n  3. Offer a 30-day out clause.\n  4. Hold a legal-to-legal call.\n- **Week 2:** Work through the outstanding redlines and escalate any remaining blockers to VP Legal.\n- **Suggested owner:** Lisa Torres, with Legal fast-track support.\n\n**Points to review before acting:**\n- The 30-day out clause is a commercial concession. Confirm it's approved before it goes to the customer.\n- Both plans target a return to active review within 10 days. That's a planning goal, not a forecast.\n- Owners are suggestions for your review. I haven't assigned anyone.\n- All names, values, and dates come from synthetic planning data.\n\nI can also run the pipeline acceleration view, or a task mapping for manager review, if you want to go further.",
+    "kind": "recorded",
+    "citations": [],
+    "basis": "recorded-sample"
+  },
+  "narration": {
+    "mode": "synthesized",
+    "captions": true,
+    "status": "first pass - Emma voice, scored against the Cowork reference",
+    "voice": {
+      "engine": "elevenlabs",
+      "voice": "emma",
+      "voiceId": "YEENOUza6MPsbkc1De9E",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.0,
+        "speed": 0.93
+      },
+      "loudnessLufs": -18.7,
+      "note": "Library narration voice, matched against the Cowork demo voice-over. Change this field and regenerate the clips to swap it."
+    },
+    "segments": [
+      {
+        "id": "deal-progression-action-plans.before",
+        "screenId": "ask",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/1bef5646fb43205e6fb78b6ede77cc2031d8724a726d39d35f00c7f6cb4ce09d.wav",
+          "contentHash": "1bef5646fb43205e6fb78b6ede77cc2031d8724a726d39d35f00c7f6cb4ce09d",
+          "mimeType": "audio/wav",
+          "sizeBytes": 295142,
+          "durationMs": 6148
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "The account executive wants intervention plans drafted, without assigning work or contacting anyone.",
+              "startMs": 0,
+              "endMs": 6148
+            }
+          ]
+        }
+      },
+      {
+        "id": "deal-progression-action-plans.after",
+        "screenId": "answer",
+        "startMs": 0,
+        "media": {
+          "url": "solutions/_shared/narration/media/45dba43875c33b4dba8073f3868b9e6a05ae8c1409a80fb84d3ac43c3f9b8315.wav",
+          "contentHash": "45dba43875c33b4dba8073f3868b9e6a05ae8c1409a80fb84d3ac43c3f9b8315",
+          "mimeType": "audio/wav",
+          "sizeBytes": 348640,
+          "durationMs": 7262
+        },
+        "captions": {
+          "unit": "milliseconds",
+          "alignment": "provider-segments",
+          "segments": [
+            {
+              "text": "Step-by-step plans are drafted for both deals with suggested owners. Nothing is assigned or sent.",
+              "startMs": 0,
+              "endMs": 7262
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

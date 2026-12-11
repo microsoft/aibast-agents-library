@@ -15,6 +15,7 @@ on:
     branches: [main, staging]
     paths:
       - 'solutions/**'
+      - 'docs/downloads/brainstem-cowork-plugin.zip'
       - 'tools/build_solution_export.py'
       - 'tools/solution_bundle_assets.py'
       - '.github/workflows/solution-bundle-assets.yml'
@@ -107,8 +108,10 @@ jobs:
             > "$RUNNER_TEMP/published.tsv"
           uploaded=0
           : > "$RUNNER_TEMP/packages.sums"
+          # The optional Brainstem plugin is its own asset, so its downloads count apart from the agents.
           for path in solutions/*/exports/*-cowork-plugin.zip \
-                      solutions/*/exports/*-copilot-studio-solution.zip; do
+                      solutions/*/exports/*-copilot-studio-solution.zip \
+                      docs/downloads/brainstem-cowork-plugin.zip; do
             [ -f "$path" ] || continue
             name="$(basename "$path")"
             sha="$(sha256sum "$path" | cut -d' ' -f1)"

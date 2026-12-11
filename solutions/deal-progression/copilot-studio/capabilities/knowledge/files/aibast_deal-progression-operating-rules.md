@@ -69,6 +69,14 @@ def _avg_days_stalled(deals):
     return round(sum(excess) / len(excess))
 ```
 
+### `_cap_first`
+
+```python
+def _cap_first(text):
+    """Capitalize only the first letter, keeping acronyms like AE intact."""
+    return text[:1].upper() + text[1:]
+```
+
 ### `_blocker_summary`
 
 ```python
@@ -81,6 +89,7 @@ def _blocker_summary(stalled):
             "missing_exec_sponsor": "missing exec sponsor",
             "competitor_eval": "competitor eval",
             "budget_pending": "budget pending",
+            "legal_review": "legal review",
         }.get(b, b.replace("_", " "))
         counts[label] = counts.get(label, 0) + 1
     return counts
@@ -171,7 +180,7 @@ Analyzed **$18M** pipeline (47 deals) - **12 deals stalled** ($4.2M at risk)
 
 **Top Stalled:** TechCorp ($890K, 34 days), Global Mfg ($720K, 28 days), Apex Financial ($580K, 25 days)
 
-**Root Causes:** 5 missing exec sponsor, 4 competitor eval, 3 budget pending
+**Root Causes:** 4 missing exec sponsor, 3 competitor eval, 3 budget pending, 2 legal review
 
 Synthetic source model: [Salesforce + Activity Analytics]
 
@@ -307,11 +316,11 @@ Synthetic source model: [Sales Playbook + Win Patterns]
 
 | Rep | Stalled Deals | Priority Action |
 |-----|---------------|----------------|
-| Mike Chen | 3 | ROI business cases |
+| Mike Chen | 3 | Executive introductions |
 | Lisa Torres | 2 | Contract negotiations |
 | James Park | 3 | Re-engagement campaign |
-| Sarah Kim | 2 | ROI business cases |
-| Ryan Davis | 2 | ROI business cases |
+| Sarah Kim | 2 | Competitive positioning |
+| Ryan Davis | 2 | Executive introductions |
 
 **Synthetic Scenario:** The +$2.4M Q4 figure is planning evidence for your review; it is not a forecast commitment.
 

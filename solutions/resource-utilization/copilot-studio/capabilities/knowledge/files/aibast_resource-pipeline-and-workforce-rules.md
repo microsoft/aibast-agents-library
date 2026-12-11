@@ -76,7 +76,7 @@ The capacity forecast includes project endings on or before 2026-06-30:
 ## Required response headings and decision boundaries
 
 - `Resource Utilization Dashboard`
-- `Firm utilization`
+- `Named-sample utilization`
 - `Utilization by Level`
 - `Capacity Forecast (Next 90 Days)`
 - `Upcoming Project Endings`

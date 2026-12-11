@@ -219,10 +219,10 @@ Scheduled replenishment is a draft for planner approval; no purchase or transfer
 
 | Channel | Weight | Allocated Units | Daily Demand Avg | Days Coverage |
 |---------|--------|-----------------|------------------|---------------|
-| In Store | 45% | 536 | 320 | 1.7 |
-| Online Ship | 30% | 357 | 215 | 1.7 |
-| Bopis | 15% | 178 | 108 | 1.6 |
-| Marketplace | 10% | 119 | 72 | 1.7 |
+| In Store | 45% | 536 | 20.0 | 26.8 |
+| Online Ship | 30% | 357 | 13.4 | 26.6 |
+| Bopis | 15% | 178 | 6.8 | 26.2 |
+| Marketplace | 10% | 119 | 4.5 | 26.4 |
 
 ## Allocation Recommendations
 
@@ -361,7 +361,7 @@ All 8 SKU reallocations drafted for the next 72 hours. Warehouse automation anal
 | SKU-1008 | UV Protection Sunglasses | Portland -> Boise | 55 | $10,800 | $450 |
 
 - 8 SKU transfers drafted across a 3-day window
-- Total units moving: 680 across 15 routes
+- Total units moving: 680 across 15 routes (truck legs; the table shows each SKU's main lane)
 - Combined revenue recovery: $84,200
 - Transport investment: $3,400
 - Store notifications drafted for release by the planner; none sent

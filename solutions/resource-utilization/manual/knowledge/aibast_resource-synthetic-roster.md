@@ -30,7 +30,7 @@
 
 ## Canonical utilization results
 
-- Firm utilization: 43.8%
+- Named-sample utilization: 43.8% (the 10 named consultants); firm-wide: 72% (144 of 200 billable)
 - Firm target: 85%
 - Gap: 41.2 percentage points
 - Total headcount: 10
