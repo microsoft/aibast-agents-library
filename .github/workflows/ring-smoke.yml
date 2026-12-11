@@ -164,6 +164,12 @@ jobs:
       - name: Open, update, or close the incident issue
         run: |
           set -euo pipefail
+          # A skipped smoke (the triggering Pages deploy did not succeed, or the
+          # run was cancelled) says nothing about the published one-liner.
+          if [ "$SMOKE_RESULT" = "skipped" ] || [ "$SMOKE_RESULT" = "cancelled" ]; then
+            echo "smoke $SMOKE_RESULT; leaving incidents unchanged"
+            exit 0
+          fi
           title="Incident: public one-liner smoke failing on $RING_BRANCH"
           existing="$(gh issue list -R "$GITHUB_REPOSITORY" --state open --label incident --search "\"$title\" in:title" --json number --jq '.[0].number // empty')"
           if [ "$SMOKE_RESULT" = "success" ]; then
