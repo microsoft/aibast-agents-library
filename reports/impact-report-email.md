@@ -2,7 +2,7 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-11T20:42:46Z`
+**Snapshot:** `2026-12-11T21:09:50Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
@@ -28,7 +28,7 @@
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
 | GitHub forks | 11 | +0 (+0.0%) | +2 (+22.2%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
-| Open GitHub issues | 11 | -5 (-31.2%) | -5 (-31.2%) |
+| Open GitHub issues | 10 | -6 (-37.5%) | -6 (-37.5%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
 | Workshop usage events | 1,962 | +178 (+10.0%) - partial | +1,307 (+199.5%) - partial |
