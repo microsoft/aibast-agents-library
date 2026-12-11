@@ -2,19 +2,19 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-11T13:43:36Z`
+**Snapshot:** `2026-12-11T20:42:46Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 40,394 | +1,085 observed - partial | +7,931 observed - partial |
+| AIBAST observed repository downloads | 40,612 | +1,085 observed - partial | +7,931 observed - partial |
 | Git clones | 36,036 | +1,085 observed | +7,919 observed |
 | Clones excluding CI estimate | 36,036 | +1,786 (+5.2%) | +9,675 (+36.7%) |
 | AIBAST repository and Pages views | 1,777 | +40 observed | +431 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 3,821 | +618 (+19.3%) | +3,150 (+469.4%) |
+| Release asset downloads | 4,039 | +836 (+26.1%) | +3,368 (+501.9%) |
 | AIBAST direct agent file downloads | 1,349 | +165 (+13.9%) | +653 (+93.8%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
 | AIBAST installer file downloads | 456 | +32 (+7.5%) | +180 (+65.2%) |
@@ -28,13 +28,13 @@
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
 | GitHub forks | 11 | +0 (+0.0%) | +2 (+22.2%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
-| Open GitHub issues | 19 | +3 (+18.8%) | +3 (+18.8%) |
+| Open GitHub issues | 11 | -5 (-31.2%) | -5 (-31.2%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 1,890 | +106 (+5.9%) - partial | +1,235 (+188.5%) - partial |
+| Workshop usage events | 1,962 | +178 (+10.0%) - partial | +1,307 (+199.5%) - partial |
 | Workshop views (14-day top paths) | Unavailable | Unavailable | Unavailable |
 | Workshop file downloads | 517 | +0 (+0.0%) | +290 (+127.8%) |
-| Workshop bundle downloads | 1,373 | +106 (+8.4%) | +945 (+220.8%) |
+| Workshop bundle downloads | 1,445 | +178 (+14.0%) | +1,017 (+237.6%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -66,11 +66,11 @@
 ## Top weekly movers
 
 **Workshop usage**
-- Account Intelligence Agent: +3 (current 103)
-- Customer Escalations Agent: +3 (current 36)
-- Procurement Agent: +3 (current 35)
-- Ask HR Agent: +2 (current 44)
-- Asset Maintenance Forecast Agent: +2 (current 25)
+- Account Intelligence Agent: +4 (current 104)
+- Customer Escalations Agent: +4 (current 37)
+- Procurement Agent: +4 (current 36)
+- Ask HR Agent: +3 (current 45)
+- Asset Maintenance Forecast Agent: +3 (current 26)
 
 **Agent downloads**
 - Clinical Notes Summarizer Agent: +4 (current 18)
@@ -82,11 +82,11 @@
 ## Top monthly movers
 
 **Workshop usage**
-- Deal Progression Agent: +50 (current 86)
-- Account Intelligence Agent: +45 (current 103)
-- Field Service Dispatch Agent: +32 (current 41)
-- Ask HR Agent: +19 (current 44)
-- Retail Store Associate Copilot: +19 (current 25)
+- Deal Progression Agent: +51 (current 87)
+- Account Intelligence Agent: +46 (current 104)
+- Field Service Dispatch Agent: +33 (current 42)
+- Ask HR Agent: +20 (current 45)
+- Retail Store Associate Copilot: +20 (current 26)
 
 **Agent downloads**
 - Account Intelligence Agent: +12 (current 32)
