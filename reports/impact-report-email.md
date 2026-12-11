@@ -2,23 +2,23 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-11T05:31:18Z`
+**Snapshot:** `2026-12-11T13:43:36Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 40,024 | +856 observed - partial | +7,702 observed - partial |
-| Git clones | 35,807 | +856 observed | +7,690 observed |
-| Clones excluding CI estimate | 35,807 | +1,557 (+4.5%) | +9,446 (+35.8%) |
-| AIBAST repository and Pages views | 1,766 | +29 observed | +420 observed |
+| AIBAST observed repository downloads | 40,394 | +1,085 observed - partial | +7,931 observed - partial |
+| Git clones | 36,036 | +1,085 observed | +7,919 observed |
+| Clones excluding CI estimate | 36,036 | +1,786 (+5.2%) | +9,675 (+36.7%) |
+| AIBAST repository and Pages views | 1,777 | +40 observed | +431 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 3,680 | +477 (+14.9%) | +3,009 (+448.4%) |
+| Release asset downloads | 3,821 | +618 (+19.3%) | +3,150 (+469.4%) |
 | AIBAST direct agent file downloads | 1,349 | +165 (+13.9%) | +653 (+93.8%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
 | AIBAST installer file downloads | 456 | +32 (+7.5%) | +180 (+65.2%) |
-| Unique cloners (14-day window) | 687 | -76 (-10.0%) snapshot change | -53 (-7.2%) snapshot change |
+| Unique cloners (14-day window) | 710 | -53 (-6.9%) snapshot change | -30 (-4.1%) snapshot change |
 | Unique visitors (14-day window) | 80 | -16 (-16.7%) snapshot change | +4 (+5.3%) snapshot change |
 
 ## Community engagement
@@ -31,10 +31,10 @@
 | Open GitHub issues | 19 | +3 (+18.8%) | +3 (+18.8%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 1,856 | +72 (+4.0%) - partial | +1,201 (+183.4%) - partial |
+| Workshop usage events | 1,890 | +106 (+5.9%) - partial | +1,235 (+188.5%) - partial |
 | Workshop views (14-day top paths) | Unavailable | Unavailable | Unavailable |
 | Workshop file downloads | 517 | +0 (+0.0%) | +290 (+127.8%) |
-| Workshop bundle downloads | 1,339 | +72 (+5.7%) | +911 (+212.9%) |
+| Workshop bundle downloads | 1,373 | +106 (+8.4%) | +945 (+220.8%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -55,8 +55,8 @@
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| Tracked repository files | 13,337 | +0 (+0.0%) | +367 (+2.8%) |
-| Files covered by download observations | 13,337 | +0 (+0.0%) | +367 (+2.8%) |
+| Tracked repository files | 13,359 | +22 (+0.2%) | +389 (+3.0%) |
+| Files covered by download observations | 13,359 | +22 (+0.2%) | +389 (+3.0%) |
 | Catalog agents | 95 | +0 (+0.0%) | +1 (+1.1%) |
 | Tracked SKILL.md files | 618 | +0 (+0.0%) | +12 (+2.0%) |
 | Canonical workshops | 72 | +0 (+0.0%) | +0 (+0.0%) |
@@ -66,11 +66,11 @@
 ## Top weekly movers
 
 **Workshop usage**
-- Account Intelligence Agent: +1 (current 101)
-- Ask HR Agent: +1 (current 43)
-- Asset Maintenance Forecast Agent: +1 (current 24)
-- Benefits Enrollment Agent: +1 (current 22)
-- Briefing Pack Builder Agent: +1 (current 21)
+- Account Intelligence Agent: +3 (current 103)
+- Customer Escalations Agent: +3 (current 36)
+- Procurement Agent: +3 (current 35)
+- Ask HR Agent: +2 (current 44)
+- Asset Maintenance Forecast Agent: +2 (current 25)
 
 **Agent downloads**
 - Clinical Notes Summarizer Agent: +4 (current 18)
@@ -83,10 +83,10 @@
 
 **Workshop usage**
 - Deal Progression Agent: +50 (current 86)
-- Account Intelligence Agent: +43 (current 101)
-- Field Service Dispatch Agent: +31 (current 40)
-- Ask HR Agent: +18 (current 43)
-- Inventory Visibility Agent: +18 (current 25)
+- Account Intelligence Agent: +45 (current 103)
+- Field Service Dispatch Agent: +32 (current 41)
+- Ask HR Agent: +19 (current 44)
+- Retail Store Associate Copilot: +19 (current 25)
 
 **Agent downloads**
 - Account Intelligence Agent: +12 (current 32)
