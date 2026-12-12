@@ -24,7 +24,7 @@ def test_a_page_toolbar_stays_under_the_frame_and_its_footer_is_kept():
 
 
 def test_redirects_and_deep_pages_are_skipped():
-    for p in ("library.html", "qr.html", "solutions/_shared/m365-copilot-demo.html", "beta/index.html"):
+    for p in ("library.html", "qr.html", "solutions/_shared/m365-copilot-demo.html"):
         assert bps.inject_site_shell(PurePosixPath(p), PAGE) == PAGE
 
 

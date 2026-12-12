@@ -17,7 +17,6 @@ def test_microsoft_facing_pages_do_not_publish_personal_fork_identity():
     pages = list(ROOT.glob("*.html"))
     for directory in ("docs", "reports", "solutions"):
         pages.extend((ROOT / directory).rglob("*.html"))
-    pages.extend((ROOT / "beta").glob("*.html"))
     pages.append(ROOT / "README.md")
     assert pages
     failures = []
@@ -72,9 +71,7 @@ PERSONAL_URL_ALLOWED = {
     "docs/vault/": "RAPP/1 vault provenance and licence notice",
     "tools/rapp1/SOURCE.json": "RAPP/1 corpus provenance",
     "community_rapp/project/SOURCE.json": "CommunityRAPP provenance",
-    "beta/docs/twins/COMPLIANCE.md": "names the canon the twins design is checked against",
     # Build tools read public upstreams at build time only; nothing they write fetches from them.
-    "tools/mirror_rapp_store.py": "upstream catalog for the hosted store copy",
     "tools/build_rapp1_vault.py": "the forbidden-text list itself",
     "scripts/": "metrics builders read public traffic and catalog data",
     # Dated records and collected telemetry.
@@ -84,7 +81,6 @@ PERSONAL_URL_ALLOWED = {
     "state/": "collected metrics snapshots",
     # Tests use these strings as fixtures or as the very patterns they block.
     "tests/": "fixtures and guard patterns",
-    "beta/tests/": "fixtures",
 }
 
 
