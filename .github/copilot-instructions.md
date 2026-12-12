@@ -10,51 +10,6 @@ AIBAST Agents Library is the stable Microsoft downstream for the RAPP stack (see
 
 The repository also owns `agents/@aibast-agents-library/`, `registry.json`, `build_registry.py`, `rapp_ai/`, the production guide, and Microsoft governance files. These are not upstream Grail mirrors.
 
-## Product Golden Path
-
-Read [`beta/GOLDEN_PATH.md`](../beta/GOLDEN_PATH.md) before changing the beta.
-The beta is a chat-driven educational tool: users learn AI by watching GitHub
-Copilot build, hotload, run, test, explain, screenshot, and record real RAPP
-capabilities. External AIs can visibly drive the same Brainstem or Brain Surgeon
-chat to keep users unstuck.
-
-Preserve these invariants:
-
-- unchanged Grail `brainstem.py` and exact RAPP/1 chat wire;
-- global + routed agents composed into isolated hardlinked `AGENTS_PATH`
-  workers;
-- visible Explorer, Copilot Brain Surgeon, Brainstem execution, and evidence;
-- VS Code/terminal remain optional expert surfaces;
-- portable skills promote into Hippocampus and Microsoft downstream hosts
-  without rewriting the agent or chat contract.
-
-### Brainstem internals
-
-`brainstem.py` is the single-file server containing auth, agent orchestration, the tool-calling loop, and all HTTP endpoints.
-
-**Tool-calling loop** (`/chat`, `/chat/stream`): Builds messages from soul + conversation history, then runs up to **3 rounds** of LLM calls. Each round checks for `tool_calls`, executes matching agents via `run_tool_calls()`, appends tool results, and loops. The streaming route returns server-sent events and does not replay an accepted request after interruption.
-
-**Agent auto-discovery**: `load_agents()` globs `*_agent.py` in `AGENTS_PATH`, dynamically imports each file, finds classes with a `perform` method (excluding `BasicAgent` itself), and instantiates them. Each agent's `to_tool()` generates its OpenAI function-calling schema.
-
-**Import shims**: `_register_shims()` injects fake `sys.modules` so agents written for the cloud (CommunityRAPP) work locally:
-- `utils.azure_file_storage` → `local_storage.AzureFileStorageManager`
-- `utils.dynamics_storage` → same local shim (aliased as `DynamicsStorageManager`)
-- `utils.storage_factory` → returns a `LocalStorageManager` instance
-- `agents.basic_agent` → the local `basic_agent.py`
-
-**Auto-pip-install**: When loading an agent hits `ModuleNotFoundError`, `_extract_package_name()` maps import names to pip packages via `_PIP_MAP` (e.g., `bs4` → `beautifulsoup4`, `PIL` → `Pillow`), auto-installs, and retries once.
-
-**Memory agents**: `ManageMemory` and `ContextMemory` get special treatment — the LLM-invented `user_guid` arg is stripped before calling `perform()`. The `/chat` handler auto-injects `<memory>` context from `ContextMemory` into the system prompt if that agent is loaded.
-
-**Auth chain** (in priority order):
-1. `GITHUB_TOKEN` env var
-2. `.copilot_token` file (JSON with `access_token` + `refresh_token` + `saved_at`)
-3. `gh auth token` CLI (skips `gho_` tokens — they lack Copilot access)
-4. Device code OAuth flow via `/login` endpoint
-
-Copilot API tokens are exchanged from the GitHub token, cached in memory (with 60s expiry buffer) and on disk. A `refresh_token` flow allows automatic re-auth without user interaction.
-
-**Model compatibility**: `_NO_TOOL_CHOICE_MODELS` auto-detects models with `o1` in their ID — these don't support the `tool_choice` parameter. Claude models work but return multi-choice responses (text and tool_calls in separate choices); `call_copilot()` merges these into a single choice automatically.
 
 ## Running & Testing
 

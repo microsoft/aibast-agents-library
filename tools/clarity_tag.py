@@ -47,12 +47,11 @@ PRIVACY_STATEMENT_URL = "https://go.microsoft.com/fwlink/?LinkId=521839"
 # scripts/build_pages_site.py for what GitHub Pages actually serves).
 PUBLIC_DIRECTORIES = ("docs", "reports", "solutions")
 # Never tagged: the Brainstem UI that installs on users' machines, the
-# Hippocampus docs bundled with the Azure function, local-first tools, and the
-# beta Electron renderer.
+# Hippocampus docs bundled with the Azure function, and local-first tools.
 # solutions/_shared/surfaces/ holds the product-look templates the demo player loads in a frame;
 # the player page itself is tagged, so tagging its frames would count every visit twice.
 EXCLUDED_PREFIXES = (
-    "rapp_brainstem/", "rapp_ai/", "tools/", "beta/", "node_modules/", "solutions/_shared/surfaces/",
+    "rapp_brainstem/", "rapp_ai/", "tools/", "node_modules/", "solutions/_shared/surfaces/",
 )
 
 # Pages where people type their own business details. They promise that nothing

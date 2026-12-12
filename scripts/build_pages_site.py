@@ -55,25 +55,6 @@ ROOT_PUBLIC_FILES = frozenset(
 PUBLIC_DIRECTORY_ROOTS = frozenset(
     {"academy", "api", "docs", "paths", "reports", "skills", "solutions", "state"}
 )
-BETA_PUBLIC_FILES = frozenset(
-    {
-        "beta/LICENSE",
-        "beta/README.md",
-        "beta/THIRD-PARTY-NOTICES.md",
-        "beta/VERSION",
-        "beta/build/icon.svg",
-        "beta/download-center.js",
-        "beta/frontier.ps1",
-        "beta/frontier.sh",
-        "beta/index.html",
-        "beta/install.cmd",
-        "beta/install.sh",
-        "beta/show-mode.html",
-        "beta/ui/index.html",
-        "beta/ui/renderer.js",
-        "beta/ui/show-mode-tour.js",
-    }
-)
 VENDOR_PUBLIC_FILES = frozenset(
     {"vendor/three/three.module.min.js", "vendor/three/LICENSE"}
 )
@@ -116,7 +97,6 @@ RING_SKILL_PATHS = frozenset(
         "skills/aibast-easy-mode-copilot/SKILL.md",
     }
 )
-FRONTIER_BOOTSTRAP_PATHS = frozenset({"beta/frontier.sh", "beta/frontier.ps1"})
 
 # Pages that show an install command for an experimental tool. The command is
 # written with the production Pages address; each ring serves its own copy.
@@ -162,7 +142,6 @@ SOURCE_SCAN_ROOTS = (
     "skills",
     "solutions",
     "state",
-    "beta",
     "rapp_brainstem",
     "agents",
     "tools",
@@ -545,7 +524,7 @@ def _is_blocked_component(path: PurePosixPath) -> bool:
         return True
     if any(part in NEVER_COPY_COMPONENTS for part in path.parts):
         return True
-    if "build" in path.parts and path.as_posix() != "beta/build/icon.svg":
+    if "build" in path.parts:
         return True
     return False
 
@@ -574,8 +553,6 @@ def classify_source_path(path: PurePosixPath) -> str:
         return INCLUDE
     if top_level in PUBLIC_DIRECTORY_ROOTS:
         return INCLUDE
-    if top_level == "beta":
-        return INCLUDE if path_text in BETA_PUBLIC_FILES else OMIT
     if top_level == "rapp_brainstem":
         return INCLUDE if path_text in RAPP_BRAINSTEM_PUBLIC_FILES else OMIT
     if top_level == "vendor":
@@ -661,7 +638,6 @@ def validate_academy_source(
         PurePosixPath(".nojekyll"),
         PurePosixPath("academy.html"),
         PurePosixPath("academy.json"),
-        PurePosixPath("beta/index.html"),
         PurePosixPath("index.html"),
     }
     missing_basics = sorted(
@@ -969,18 +945,6 @@ def rewrite_html(
     return rewritten, rewritten_count, broken
 
 
-def render_frontier_page(text: str, owner: str, repo: str, branch: str) -> str:
-    """Keep no-JavaScript source and release links in the serving ring."""
-    canonical = f"https://github.com/{CANONICAL_OWNER}/{CANONICAL_REPO}"
-    ring = f"https://github.com/{owner}/{repo}"
-    for kind in ("blob", "tree"):
-        text = text.replace(
-            f"{canonical}/{kind}/{CANONICAL_BRANCH}/",
-            f"{ring}/{kind}/{quote(branch, safe='')}/",
-        )
-    return text.replace(f"{canonical}/releases", f"{ring}/releases")
-
-
 def render_pages_base(path: PurePosixPath, text: str, owner: str, repo: str) -> str:
     """Point production Pages addresses in an install command at the serving ring."""
     if (owner, repo) == (CANONICAL_OWNER, CANONICAL_REPO):
@@ -1224,12 +1188,12 @@ FOOTER_LINKS = (
 
 
 # The vault is a full-window reader app with its own grid; it keeps its own frame.
-SHELL_SKIP_ROOTS = (PurePosixPath("solutions/_shared"), PurePosixPath("beta"), PurePosixPath("docs/vault"))
+SHELL_SKIP_ROOTS = (PurePosixPath("solutions/_shared"), PurePosixPath("docs/vault"))
 
 
 def shell_applies(path: PurePosixPath) -> bool:
     """Every site page except redirects, the print-only QR page, the demo
-    surfaces that run inside frames, and the separate Frontier app."""
+    surfaces that run inside frames."""
     if path.suffix.lower() != ".html":
         return False
     if len(path.parts) == 1 and path.parts[0] in SHELL_SKIP:
@@ -1341,8 +1305,6 @@ def prepare_html(
             text = source.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError) as exc:
             raise BuildError(f"Could not read HTML file {path}: {exc}") from exc
-        if path == PurePosixPath("beta/index.html"):
-            text = render_frontier_page(text, owner, repo, ring_branch)
         if path.as_posix() in RING_PAGES_URL_PATHS:
             text = render_pages_base(path, text, owner, repo)
         rewritten, count, page_broken = rewrite_html(
@@ -1420,22 +1382,6 @@ def _skill_substitutions(
     ]
 
 
-def _frontier_bootstrap_substitutions(
-    suffix: str, owner: str, repo: str
-) -> list[tuple[str, str, bool]]:
-    canonical = f"{CANONICAL_OWNER}/{CANONICAL_REPO}"
-    ring = f"{owner}/{repo}"
-    if suffix == ".sh":
-        return [
-            (
-                "${RAPP_FRONTIER_REPO:-" + canonical + "}",
-                "${RAPP_FRONTIER_REPO:-" + ring + "}",
-                True,
-            )
-        ]
-    return [(f'"{canonical}"', f'"{ring}"', True)]
-
-
 def render_installer(
     path: PurePosixPath, text: str, owner: str, repo: str, branch: str
 ) -> str:
@@ -1453,10 +1399,6 @@ def render_installer(
                     True,
                 )
             ]
-    elif path.as_posix() in FRONTIER_BOOTSTRAP_PATHS:
-        substitutions = _frontier_bootstrap_substitutions(
-            path.suffix.lower(), owner, repo
-        )
     else:
         substitutions = _installer_substitutions(path.suffix.lower(), owner, repo, branch)
     for canonical, ring, required in substitutions:
@@ -1484,7 +1426,7 @@ def prepare_installers(
     prepared: dict[PurePosixPath, bytes] = {}
     for path in sorted(included, key=lambda item: item.as_posix()):
         if path.as_posix() not in (
-            INSTALLER_PATHS | RING_SKILL_PATHS | FRONTIER_BOOTSTRAP_PATHS
+            INSTALLER_PATHS | RING_SKILL_PATHS
         ):
             continue
         source = _assert_regular_source(root, entries[path])
@@ -1661,7 +1603,7 @@ def _artifact_path_forbidden(relative: PurePosixPath) -> bool:
         return True
     if any(part in NEVER_COPY_COMPONENTS for part in relative.parts):
         return True
-    if "build" in relative.parts and relative.as_posix() != "beta/build/icon.svg":
+    if "build" in relative.parts:
         return True
     return False
 

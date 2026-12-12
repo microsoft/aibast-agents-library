@@ -40,8 +40,7 @@ def create_fixture(root: Path) -> None:
         root,
         "index.html",
         '<a href="academy.html">Academy</a>'
-        '<a href="docs/">Docs</a>'
-        '<a href="beta/">Beta</a>',
+        '<a href="docs/">Docs</a>',
     )
     write_text(
         root,
@@ -60,12 +59,6 @@ def create_fixture(root: Path) -> None:
     write_text(root, "state/metrics.json", "{}\n")
     write_text(root, "academy/catalog.json", '{"schema":"fixture"}\n')
     write_text(root, "skills/easy/SKILL.md", "# Easy\n")
-    write_text(
-        root,
-        "beta/index.html",
-        '<a href="../index.html">Home</a><img src="build/icon.svg">',
-    )
-    write_text(root, "beta/build/icon.svg", "<svg></svg>\n")
 
     courses = []
     for index in range(pages.EXPECTED_ACADEMY_COURSES):
@@ -172,24 +165,6 @@ class PagesBuilderFixtureTests(unittest.TestCase):
     def test_missing_overlay_is_allowed(self):
         with fixture_root() as root:
             pages.build_site(root, root / "_site", OWNER, REPO, REF, overlay_value=root / "no-such-dir")
-
-    def test_download_center_module_is_served_with_its_page(self):
-        with fixture_root() as root:
-            module = "export const DEFAULT_REPOSITORY = 'microsoft/aibast-agents-library';\n"
-            write_text(root, "beta/download-center.js", module)
-            write_text(
-                root, "beta/index.html",
-                '<script type="module" src="download-center.js"></script>',
-            )
-            output, _manifest = build_fixture(root)
-            self.assertEqual(
-                (output / "beta/download-center.js").read_text(encoding="utf-8"),
-                module,
-            )
-            self.assertIn(
-                'src="download-center.js"',
-                (output / "beta/index.html").read_text(encoding="utf-8"),
-            )
 
     def test_community_manifest_is_served_for_catalog_rendering_and_export(self):
         with fixture_root() as root:
@@ -636,68 +611,6 @@ class RingInstallerRenderTests(unittest.TestCase):
                 pages.build_site(root, root / "_site", "staging-owner", "staging-repo", REF, ring_branch="../evil")
 
 
-class FrontierPagesRingTests(unittest.TestCase):
-    def write_frontier(self, root):
-        paths = ("beta/frontier.sh", "beta/frontier.ps1", "beta/index.html",
-                 "beta/download-center.js", "beta/build/icon.svg")
-        for name in paths:
-            write_bytes(root, name, (ROOT / name).read_bytes())
-        return {name: (root / name).read_bytes() for name in paths}
-
-    def test_production_frontier_inputs_remain_byte_identical(self):
-        with fixture_root() as root:
-            originals = self.write_frontier(root)
-            output = root / "_site"
-            manifest = pages.build_site(
-                root, output, "microsoft", "aibast-agents-library", REF,
-            )
-            self.assertEqual(manifest["ring"]["rendered_installers"], [])
-            for name, contents in originals.items():
-                self.assertEqual((output / name).read_bytes(), contents, name)
-                self.assertEqual((root / name).read_bytes(), contents, name)
-
-    def test_fork_no_js_links_and_resolvers_use_the_serving_ring(self):
-        with fixture_root() as root:
-            originals = self.write_frontier(root)
-            output = root / "_site"
-            manifest = pages.build_site(
-                root, output, "example-owner", "frontier-fork", REF,
-                ring_branch="staging",
-            )
-            rendered_page = (output / "beta/index.html").read_text(encoding="utf-8")
-            self.assertIn(
-                'href="https://github.com/example-owner/frontier-fork/tree/staging/beta"',
-                rendered_page,
-            )
-            self.assertIn(
-                'href="https://github.com/example-owner/frontier-fork/releases"',
-                rendered_page,
-            )
-            self.assertNotIn("github.com/microsoft/aibast-agents-library", rendered_page)
-            for name in ("beta/frontier.sh", "beta/frontier.ps1"):
-                rendered = (output / name).read_text(encoding="utf-8")
-                self.assertIn("example-owner/frontier-fork", rendered)
-                self.assertNotIn("microsoft/aibast-agents-library", rendered)
-                self.assertIn("RAPP_FRONTIER_REPO", rendered)
-                self.assertIn(name, manifest["ring"]["rendered_installers"])
-            for name, contents in originals.items():
-                self.assertEqual((root / name).read_bytes(), contents, name)
-            self.assertEqual(
-                (output / "beta/download-center.js").read_bytes(),
-                originals["beta/download-center.js"],
-            )
-
-    def test_fork_resolver_default_refactor_fails_closed(self):
-        with fixture_root() as root:
-            self.write_frontier(root)
-            write_text(root, "beta/frontier.sh", "#!/bin/bash\nrepo=unrelated/project\n")
-            with self.assertRaisesRegex(pages.BuildError, "beta/frontier.sh no longer contains"):
-                pages.build_site(
-                    root, root / "_site", "example-owner", "frontier-fork", REF,
-                    ring_branch="staging",
-                )
-
-
 class FullRepositoryArtifactTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -740,8 +653,6 @@ class FullRepositoryArtifactTests(unittest.TestCase):
             "vendor/three/LICENSE",
             "academy.html",
             "academy.json",
-            "beta/index.html",
-            "beta/download-center.js",
             "rapp_brainstem/README.md",
             "rapp_brainstem/VERSION",
         ):
@@ -791,8 +702,8 @@ class FullRepositoryArtifactTests(unittest.TestCase):
             )
         )
         self.assertFalse(any("/node_modules/" in f"/{path}/" for path in relative_files))
-        self.assertFalse(any(path.startswith("beta/electron/") for path in relative_files))
-        self.assertFalse(any(path.startswith("beta/tests/") for path in relative_files))
+        # The Frontier desktop app (beta/) was removed; nothing may publish under it.
+        self.assertFalse(any(path.startswith("beta/") for path in relative_files))
 
     def test_complete_artifact_has_no_broken_relative_links(self):
         self.assertEqual(pages.validate_html_links(self.site), [])
@@ -1033,11 +944,9 @@ class PagesWorkflowTests(unittest.TestCase):
             "/solutions/",
             "/academy/",
             "/skills/",
-            "/beta/index.html",
-            "/beta/download-center.js",
         ):
             self.assertIn(required, self.text)
-        self.assertNotRegex(self.text, r"(?m)^\s+/beta/\s*$")
+        self.assertNotIn("/beta/", self.text)
 
     def test_sparse_checkout_covers_every_required_root_and_vendor_file(self):
         # The site builder stops when a required input is missing from disk, so every

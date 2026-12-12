@@ -63,8 +63,6 @@ def test_installed_software_and_local_tools_are_never_tagged():
     for relative in (
         "rapp_brainstem/index.html",
         "rapp_ai/index.html",
-        "beta/index.html",
-        "beta/ui/index.html",
     ):
         path = ROOT / relative
         if path.exists():

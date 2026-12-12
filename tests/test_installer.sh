@@ -173,46 +173,6 @@ fi
 
 echo ""
 
-# ── beta launcher tests ───────────────────────────────────────────────────────
-
-echo "--- beta launcher ---"
-
-if [ -f "$REPO_ROOT/beta/install.sh" ] \
-   && [ -f "$REPO_ROOT/beta/install.cmd" ] \
-   && [ -f "$REPO_ROOT/beta/package.json" ]; then
-    pass "beta launcher release files exist"
-else
-    fail "beta launcher release files are incomplete"
-fi
-
-if bash -n "$REPO_ROOT/beta/install.sh" \
-   && grep -q 'microsoft/aibast-agents-library.git' "$REPO_ROOT/beta/install.sh" \
-   && ! grep -q 'kody-w/rapp-installer' "$REPO_ROOT/beta/install.sh"; then
-    pass "beta installer uses the canonical AIBAST source"
-else
-    fail "beta installer source or syntax is invalid"
-fi
-
-if grep -q -- 'fetch --progress --filter=blob:none --depth 1 origin "$REPO_REF"' "$REPO_ROOT/beta/install.sh" \
-   && grep -q 'sparse-checkout set beta' "$REPO_ROOT/beta/install.sh" \
-   && grep -q 'Frontier and standard Brainstem share' "$REPO_ROOT/beta/install.sh" \
-   && grep -q 'BRAINSTEM_BETA_COMMIT' "$REPO_ROOT/beta/install.sh"; then
-    pass "beta installer is sparse and shares the global Brainstem"
-else
-    fail "beta installer should stay small and reuse the global Brainstem"
-fi
-
-if grep -Fq 'Learn AI · teach AI · keep the skill' "$REPO_ROOT/beta/ui/index.html" \
-   && grep -Fq 'A customer asks, "Can AI do this process?"' "$REPO_ROOT/beta/ui/index.html" \
-   && grep -Fq 'VS Code remains optional.' "$REPO_ROOT/beta/ui/index.html" \
-   && ! grep -q 'id="vscode"' "$REPO_ROOT/beta/ui/index.html"; then
-    pass "beta first-run guide explains rapid customer use cases"
-else
-    fail "beta launcher should include customer-use-case onboarding"
-fi
-
-echo ""
-
 # ── install.cmd tests ────────────────────────────────────────────────────────
 
 echo "--- install.cmd ---"

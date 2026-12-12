@@ -18,7 +18,7 @@ banner requirement of its own, but see "Privacy posture" below.
   when two pages disagree, or when installed software is tagged.
 
 Never tagged: `rapp_brainstem/` (installs on user machines), `rapp_ai/`
-(bundled with the Azure function), `tools/` (local-first tools), `beta/`.
+(bundled with the Azure function), and `tools/` (local-first tools).
 
 ## Enable it (one time, about five minutes)
 
