@@ -9,28 +9,28 @@
   ],
   "coverage": {
     "achievements": {
-      "as_of": "2026-12-12T05:13:20Z",
+      "as_of": "2026-12-12T05:22:23Z",
       "status": "available"
     },
     "agent_acquisitions": {
-      "as_of": "2026-12-12T05:13:20Z",
+      "as_of": "2026-12-12T05:22:23Z",
       "status": "partial"
     },
     "agent_upvotes": {
-      "as_of": "2026-12-12T05:13:20Z",
+      "as_of": "2026-12-12T05:22:23Z",
       "status": "partial"
     },
     "file_downloads": {
-      "as_of": "2026-12-12T05:13:20Z",
+      "as_of": "2026-12-12T05:22:23Z",
       "status": "complete"
     },
     "traffic": {
-      "as_of": "2026-12-12T05:13:20Z",
+      "as_of": "2026-12-12T05:22:23Z",
       "reason": null,
       "status": "live"
     },
     "workshops": {
-      "as_of": "2026-12-12T05:13:20Z",
+      "as_of": "2026-12-12T05:22:23Z",
       "status": "partial"
     }
   },
@@ -111,7 +111,7 @@
       "@aibast-agents-library/building-permit-processing": {
         "acquisitions": 0,
         "display_name": "Building Permit Processing Agent",
-        "downloads": 27,
+        "downloads": 28,
         "upvotes": 1
       },
       "@aibast-agents-library/campaign-delivery-optimizer": {
@@ -624,7 +624,7 @@
         "source": "downloads",
         "status": "available",
         "unit": "count",
-        "value": 40838
+        "value": 40843
       },
       {
         "daily_fields": [
@@ -703,7 +703,7 @@
         "source": "releases",
         "status": "available",
         "unit": "count",
-        "value": 4265
+        "value": 4270
       },
       {
         "id": "agent_file_downloads",
@@ -717,7 +717,7 @@
         "source": "file_metrics",
         "status": "available",
         "unit": "count",
-        "value": 1349
+        "value": 1350
       },
       {
         "id": "skill_downloads",
@@ -745,7 +745,7 @@
         "source": "file_metrics",
         "status": "available",
         "unit": "count",
-        "value": 464
+        "value": 468
       },
       {
         "id": "clone_uniques_14d",
@@ -2113,7 +2113,7 @@
       }
     }
   },
-  "generated_at": "2026-12-12T05:13:20Z",
+  "generated_at": "2026-12-12T05:22:23Z",
   "links": {
     "email": "https://microsoft.github.io/aibast-agents-library/reports/impact-report-email.txt",
     "html": "https://microsoft.github.io/aibast-agents-library/reports/impact-report.html",
@@ -2202,10 +2202,10 @@
         "agent_file_downloads": {
           "baseline": 696,
           "calculation": "snapshot_change",
-          "change": 653,
-          "change_percent": 93.8,
+          "change": 654,
+          "change_percent": 94.0,
           "status": "available",
-          "value": 1349
+          "value": 1350
         },
         "agent_upvotes": {
           "baseline": null,
@@ -2266,10 +2266,10 @@
         "installer_downloads": {
           "baseline": 276,
           "calculation": "snapshot_change",
-          "change": 188,
-          "change_percent": 68.1,
+          "change": 192,
+          "change_percent": 69.6,
           "status": "available",
-          "value": 464
+          "value": 468
         },
         "observed_files": {
           "baseline": 12970,
@@ -2298,10 +2298,10 @@
         "release_downloads": {
           "baseline": 671,
           "calculation": "snapshot_change",
-          "change": 3594,
-          "change_percent": 535.6,
+          "change": 3599,
+          "change_percent": 536.4,
           "status": "available",
-          "value": 4265
+          "value": 4270
         },
         "skill_downloads": {
           "baseline": 105,
@@ -2436,6 +2436,12 @@
         "agent_acquisitions": [],
         "agent_downloads": [
           {
+            "change": 13,
+            "current": 28,
+            "id": "@aibast-agents-library/building-permit-processing",
+            "label": "Building Permit Processing Agent"
+          },
+          {
             "change": 12,
             "current": 32,
             "id": "@aibast-agents-library/account-intelligence",
@@ -2446,12 +2452,6 @@
             "current": 24,
             "id": "@aibast-agents-library/ask-hr",
             "label": "Ask HR Agent"
-          },
-          {
-            "change": 12,
-            "current": 27,
-            "id": "@aibast-agents-library/building-permit-processing",
-            "label": "Building Permit Processing Agent"
           },
           {
             "change": 11,
@@ -2584,10 +2584,10 @@
         "agent_file_downloads": {
           "baseline": 1184,
           "calculation": "snapshot_change",
-          "change": 165,
-          "change_percent": 13.9,
+          "change": 166,
+          "change_percent": 14.0,
           "status": "available",
-          "value": 1349
+          "value": 1350
         },
         "agent_upvotes": {
           "baseline": null,
@@ -2648,10 +2648,10 @@
         "installer_downloads": {
           "baseline": 424,
           "calculation": "snapshot_change",
-          "change": 40,
-          "change_percent": 9.4,
+          "change": 44,
+          "change_percent": 10.4,
           "status": "available",
-          "value": 464
+          "value": 468
         },
         "observed_files": {
           "baseline": 13337,
@@ -2680,10 +2680,10 @@
         "release_downloads": {
           "baseline": 3203,
           "calculation": "snapshot_change",
-          "change": 1062,
-          "change_percent": 33.2,
+          "change": 1067,
+          "change_percent": 33.3,
           "status": "available",
-          "value": 4265
+          "value": 4270
         },
         "skill_downloads": {
           "baseline": 116,
@@ -2819,6 +2819,12 @@
         "agent_downloads": [
           {
             "change": 4,
+            "current": 28,
+            "id": "@aibast-agents-library/building-permit-processing",
+            "label": "Building Permit Processing Agent"
+          },
+          {
+            "change": 4,
             "current": 18,
             "id": "@aibast-agents-library/clinical-notes-summarizer",
             "label": "Clinical Notes Summarizer Agent"
@@ -2840,12 +2846,6 @@
             "current": 16,
             "id": "@aibast-agents-library/workshop",
             "label": "AIBAST Workshop Engine"
-          },
-          {
-            "change": 3,
-            "current": 27,
-            "id": "@aibast-agents-library/building-permit-processing",
-            "label": "Building Permit Processing Agent"
           }
         ],
         "agent_upvotes": [],
@@ -2889,7 +2889,7 @@
     }
   },
   "repo": {
-    "as_of": "2026-12-12T05:13:20Z",
+    "as_of": "2026-12-12T05:22:23Z",
     "carried_forward": false,
     "created_at": "2025-10-17T16:17:53Z",
     "description": "Main repository for AI BAST Specialist Teal AI Agents Library",
@@ -2898,7 +2898,7 @@
     "name": "aibast-agents-library",
     "open_issues": 0,
     "owner": "microsoft",
-    "pushed_at": "2026-12-12T04:15:24Z",
+    "pushed_at": "2026-12-12T05:13:50Z",
     "site": "https://microsoft.github.io/aibast-agents-library/",
     "size_kb": 5850396,
     "stars": 10,
