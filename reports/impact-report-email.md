@@ -2,7 +2,7 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-13T05:22:08Z`
+**Snapshot:** `2026-12-13T05:29:48Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
@@ -11,15 +11,15 @@
 |---|---:|---:|---:|
 | AIBAST observed repository downloads | 41,497 | +1,165 observed - partial | +7,596 observed - partial |
 | Git clones | 36,683 | +1,165 observed | +7,584 observed |
-| Clones excluding CI estimate | 36,683 | +1,967 (+5.7%) | +10,011 (+37.5%) |
+| Clones excluding CI estimate | 36,683 | +1,732 (+5.0%) | +10,011 (+37.5%) |
 | AIBAST repository and Pages views | 1,817 | +59 observed | +456 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 4,277 | +1,063 (+33.1%) | +3,449 (+416.5%) |
-| AIBAST direct agent file downloads | 1,354 | +170 (+14.4%) | +658 (+94.5%) |
+| Release asset downloads | 4,277 | +1,051 (+32.6%) | +3,449 (+416.5%) |
+| AIBAST direct agent file downloads | 1,354 | +169 (+14.3%) | +658 (+94.5%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
-| AIBAST installer file downloads | 472 | +44 (+10.3%) | +190 (+67.4%) |
-| Unique cloners (14-day window) | 669 | -95 (-12.4%) snapshot change | -100 (-13.0%) snapshot change |
-| Unique visitors (14-day window) | 82 | -13 (-13.7%) snapshot change | +5 (+6.5%) snapshot change |
+| AIBAST installer file downloads | 472 | +39 (+9.0%) | +190 (+67.4%) |
+| Unique cloners (14-day window) | 669 | -109 (-14.0%) snapshot change | -100 (-13.0%) snapshot change |
+| Unique visitors (14-day window) | 82 | -16 (-16.3%) snapshot change | +5 (+6.5%) snapshot change |
 
 ## Community engagement
 
@@ -28,7 +28,7 @@
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
 | GitHub forks | 11 | +0 (+0.0%) | +2 (+22.2%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
-| Open GitHub issues | 0 | -17 (-100.0%) | -16 (-100.0%) |
+| Open GitHub issues | 0 | -16 (-100.0%) | -16 (-100.0%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
 | Workshop usage events | 2,037 | +253 (+14.2%) - partial | +1,227 (+151.5%) - partial |
@@ -77,7 +77,7 @@
 - Clinical Notes Summarizer Agent: +4 (current 18)
 - Emissions Tracking Agent: +4 (current 20)
 - Meeting Prep: +4 (current 22)
-- Account Intelligence Orchestrator: +3 (current 14)
+- Account Messaging: +3 (current 17)
 
 ## Top monthly movers
 
