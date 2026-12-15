@@ -2,7 +2,7 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-15T05:24:33Z`
+**Snapshot:** `2026-12-15T05:31:12Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
@@ -11,15 +11,15 @@
 |---|---:|---:|---:|
 | AIBAST observed repository downloads | 42,415 | +1,568 observed - partial | +7,546 observed - partial |
 | Git clones | 37,375 | +1,568 observed | +7,534 observed |
-| Clones excluding CI estimate | 37,375 | +2,129 (+6.0%) | +8,821 (+30.9%) |
+| Clones excluding CI estimate | 37,375 | +1,857 (+5.2%) | +8,276 (+28.4%) |
 | AIBAST repository and Pages views | 1,842 | +76 observed | +474 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 4,503 | +1,047 (+30.3%) | +3,529 (+362.3%) |
+| Release asset downloads | 4,503 | +1,032 (+29.7%) | +3,517 (+356.7%) |
 | AIBAST direct agent file downloads | 1,354 | +168 (+14.2%) | +378 (+38.7%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
-| AIBAST installer file downloads | 480 | +41 (+9.3%) | +182 (+61.1%) |
-| Unique cloners (14-day window) | 726 | -2 (-0.3%) snapshot change | -41 (-5.3%) snapshot change |
-| Unique visitors (14-day window) | 91 | -3 (-3.2%) snapshot change | +19 (+26.4%) snapshot change |
+| AIBAST installer file downloads | 480 | +37 (+8.4%) | +178 (+58.9%) |
+| Unique cloners (14-day window) | 726 | +0 (+0.0%) snapshot change | -78 (-9.7%) snapshot change |
+| Unique visitors (14-day window) | 91 | +3 (+3.4%) snapshot change | +18 (+24.7%) snapshot change |
 
 ## Community engagement
 
@@ -28,13 +28,13 @@
 | GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
 | GitHub forks | 11 | +0 (+0.0%) | +2 (+22.2%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
-| Open GitHub issues | 0 | -16 (-100.0%) | -16 (-100.0%) |
+| Open GitHub issues | 0 | -17 (-100.0%) | -16 (-100.0%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 2,112 | +256 (+13.8%) - partial | +940 (+80.2%) - partial |
+| Workshop usage events | 2,112 | +256 (+13.8%) - partial | +932 (+79.0%) - partial |
 | Workshop views (14-day top paths) | 3 | Baseline unavailable | Baseline unavailable |
 | Workshop file downloads | 520 | +3 (+0.6%) | +23 (+4.6%) |
-| Workshop bundle downloads | 1,589 | +250 (+18.7%) | +914 (+135.4%) |
+| Workshop bundle downloads | 1,589 | +250 (+18.7%) | +906 (+132.7%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
