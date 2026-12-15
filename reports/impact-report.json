@@ -9,28 +9,28 @@
   ],
   "coverage": {
     "achievements": {
-      "as_of": "2026-12-14T05:33:43Z",
+      "as_of": "2026-12-15T05:13:39Z",
       "status": "available"
     },
     "agent_acquisitions": {
-      "as_of": "2026-12-14T05:33:43Z",
+      "as_of": "2026-12-15T05:13:39Z",
       "status": "partial"
     },
     "agent_upvotes": {
-      "as_of": "2026-12-14T05:33:43Z",
+      "as_of": "2026-12-15T05:13:39Z",
       "status": "partial"
     },
     "file_downloads": {
-      "as_of": "2026-12-14T05:33:43Z",
+      "as_of": "2026-12-15T05:13:39Z",
       "status": "complete"
     },
     "traffic": {
-      "as_of": "2026-12-14T05:33:43Z",
+      "as_of": "2026-12-15T05:13:39Z",
       "reason": null,
       "status": "live"
     },
     "workshops": {
-      "as_of": "2026-12-14T05:33:43Z",
+      "as_of": "2026-12-15T05:13:39Z",
       "status": "partial"
     }
   },
@@ -624,7 +624,7 @@
         "source": "downloads",
         "status": "available",
         "unit": "count",
-        "value": 41718
+        "value": 42411
       },
       {
         "daily_fields": [
@@ -641,7 +641,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 36683
+        "value": 37375
       },
       {
         "id": "clones_excluding_ci",
@@ -655,7 +655,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 36683
+        "value": 37375
       },
       {
         "daily_fields": [
@@ -672,7 +672,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 1817
+        "value": 1842
       },
       {
         "daily_fields": [
@@ -703,7 +703,7 @@
         "source": "releases",
         "status": "available",
         "unit": "count",
-        "value": 4498
+        "value": 4499
       },
       {
         "id": "agent_file_downloads",
@@ -759,7 +759,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 669
+        "value": 726
       },
       {
         "id": "view_uniques_14d",
@@ -773,7 +773,7 @@
         "source": "traffic",
         "status": "available",
         "unit": "count",
-        "value": 82
+        "value": 91
       },
       {
         "id": "stars",
@@ -872,7 +872,7 @@
         "source": "workshops",
         "status": "partial",
         "unit": "count",
-        "value": 2109
+        "value": 2112
       },
       {
         "id": "workshop_views_14d",
@@ -885,9 +885,9 @@
         ],
         "section": "Community engagement",
         "source": "workshop_views",
-        "status": "unavailable",
+        "status": "available",
         "unit": "count",
-        "value": null
+        "value": 3
       },
       {
         "id": "workshop_file_downloads",
@@ -1861,8 +1861,8 @@
         "display_name": "Product Line Optimization Agent",
         "feedback_reports": 0,
         "file_downloads": 3,
-        "usage_events": 25,
-        "views_14d": null
+        "usage_events": 28,
+        "views_14d": 3
       },
       "proposal-generation": {
         "achievement_completions": 0,
@@ -2113,7 +2113,7 @@
       }
     }
   },
-  "generated_at": "2026-12-14T05:33:43Z",
+  "generated_at": "2026-12-15T05:13:39Z",
   "links": {
     "email": "https://microsoft.github.io/aibast-agents-library/reports/impact-report-email.txt",
     "html": "https://microsoft.github.io/aibast-agents-library/reports/impact-report.html",
@@ -2234,18 +2234,18 @@
         "clone_uniques_14d": {
           "baseline": 767,
           "calculation": "snapshot_change",
-          "change": -98,
-          "change_percent": -12.8,
+          "change": -41,
+          "change_percent": -5.3,
           "status": "available",
-          "value": 669
+          "value": 726
         },
         "clones_excluding_ci": {
           "baseline": 28554,
           "calculation": "snapshot_change",
-          "change": 8129,
-          "change_percent": 28.5,
+          "change": 8821,
+          "change_percent": 30.9,
           "status": "available",
-          "value": 36683
+          "value": 37375
         },
         "forks": {
           "baseline": 9,
@@ -2258,10 +2258,10 @@
         "git_clones": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 7144,
+          "change": 7534,
           "change_percent": null,
           "status": "available",
-          "value": 7144
+          "value": 7534
         },
         "installer_downloads": {
           "baseline": 298,
@@ -2290,18 +2290,18 @@
         "page_views": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 450,
+          "change": 474,
           "change_percent": null,
           "status": "available",
-          "value": 450
+          "value": 474
         },
         "release_downloads": {
           "baseline": 974,
           "calculation": "snapshot_change",
-          "change": 3524,
-          "change_percent": 361.8,
+          "change": 3525,
+          "change_percent": 361.9,
           "status": "available",
-          "value": 4498
+          "value": 4499
         },
         "skill_downloads": {
           "baseline": 105,
@@ -2338,10 +2338,10 @@
         "total_downloads": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 7156,
+          "change": 7546,
           "change_percent": null,
           "status": "partial",
-          "value": 7156
+          "value": 7546
         },
         "tracked_files": {
           "baseline": 13187,
@@ -2370,10 +2370,10 @@
         "view_uniques_14d": {
           "baseline": 72,
           "calculation": "snapshot_change",
-          "change": 10,
-          "change_percent": 13.9,
+          "change": 19,
+          "change_percent": 26.4,
           "status": "available",
-          "value": 82
+          "value": 91
         },
         "watchers": {
           "baseline": 0,
@@ -2410,18 +2410,18 @@
         "workshop_usage_events": {
           "baseline": 1172,
           "calculation": "snapshot_change",
-          "change": 937,
-          "change_percent": 79.9,
+          "change": 940,
+          "change_percent": 80.2,
           "status": "partial",
-          "value": 2109
+          "value": 2112
         },
         "workshop_views_14d": {
           "baseline": null,
           "calculation": "snapshot_change",
           "change": null,
           "change_percent": null,
-          "status": "current_unavailable",
-          "value": null
+          "status": "baseline_unavailable",
+          "value": 3
         },
         "workshops": {
           "baseline": 72,
@@ -2488,21 +2488,21 @@
             "label": "Ask HR Agent"
           },
           {
+            "change": 16,
+            "current": 28,
+            "id": "product-line-optimization",
+            "label": "Product Line Optimization Agent"
+          },
+          {
             "change": 15,
             "current": 39,
             "id": "ai-customer-assistant",
             "label": "Customer Escalations Agent"
-          },
-          {
-            "change": 15,
-            "current": 28,
-            "id": "inventory-visibility",
-            "label": "Inventory Visibility Agent"
           }
         ]
       },
       "name": "Monthly",
-      "observed_days": 30.0,
+      "observed_days": 31.0,
       "status": "complete"
     },
     "week": {
@@ -2616,18 +2616,18 @@
         "clone_uniques_14d": {
           "baseline": 728,
           "calculation": "snapshot_change",
-          "change": -59,
-          "change_percent": -8.1,
+          "change": -2,
+          "change_percent": -0.3,
           "status": "available",
-          "value": 669
+          "value": 726
         },
         "clones_excluding_ci": {
           "baseline": 35246,
           "calculation": "snapshot_change",
-          "change": 1437,
-          "change_percent": 4.1,
+          "change": 2129,
+          "change_percent": 6.0,
           "status": "available",
-          "value": 36683
+          "value": 37375
         },
         "forks": {
           "baseline": 11,
@@ -2640,10 +2640,10 @@
         "git_clones": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 978,
+          "change": 1568,
           "change_percent": null,
           "status": "available",
-          "value": 978
+          "value": 1568
         },
         "installer_downloads": {
           "baseline": 439,
@@ -2672,18 +2672,18 @@
         "page_views": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 56,
+          "change": 76,
           "change_percent": null,
           "status": "available",
-          "value": 56
+          "value": 76
         },
         "release_downloads": {
           "baseline": 3456,
           "calculation": "snapshot_change",
-          "change": 1042,
+          "change": 1043,
           "change_percent": 30.2,
           "status": "available",
-          "value": 4498
+          "value": 4499
         },
         "skill_downloads": {
           "baseline": 116,
@@ -2720,10 +2720,10 @@
         "total_downloads": {
           "baseline": null,
           "calculation": "period_activity",
-          "change": 978,
+          "change": 1568,
           "change_percent": null,
           "status": "partial",
-          "value": 978
+          "value": 1568
         },
         "tracked_files": {
           "baseline": 13337,
@@ -2752,10 +2752,10 @@
         "view_uniques_14d": {
           "baseline": 94,
           "calculation": "snapshot_change",
-          "change": -12,
-          "change_percent": -12.8,
+          "change": -3,
+          "change_percent": -3.2,
           "status": "available",
-          "value": 82
+          "value": 91
         },
         "watchers": {
           "baseline": 0,
@@ -2792,18 +2792,18 @@
         "workshop_usage_events": {
           "baseline": 1856,
           "calculation": "snapshot_change",
-          "change": 253,
-          "change_percent": 13.6,
+          "change": 256,
+          "change_percent": 13.8,
           "status": "partial",
-          "value": 2109
+          "value": 2112
         },
         "workshop_views_14d": {
           "baseline": null,
           "calculation": "snapshot_change",
           "change": null,
           "change_percent": null,
-          "status": "current_unavailable",
-          "value": null
+          "status": "baseline_unavailable",
+          "value": 3
         },
         "workshops": {
           "baseline": 72,
@@ -2858,6 +2858,12 @@
             "label": "Account Intelligence Agent"
           },
           {
+            "change": 6,
+            "current": 28,
+            "id": "product-line-optimization",
+            "label": "Product Line Optimization Agent"
+          },
+          {
             "change": 5,
             "current": 39,
             "id": "ai-customer-assistant",
@@ -2874,22 +2880,16 @@
             "current": 47,
             "id": "ask-hr",
             "label": "Ask HR Agent"
-          },
-          {
-            "change": 4,
-            "current": 28,
-            "id": "asset-maintenance-forecast",
-            "label": "Asset Maintenance Forecast Agent"
           }
         ]
       },
       "name": "Weekly",
-      "observed_days": 7.0,
+      "observed_days": 8.0,
       "status": "complete"
     }
   },
   "repo": {
-    "as_of": "2026-12-14T05:33:43Z",
+    "as_of": "2026-12-15T05:13:39Z",
     "carried_forward": false,
     "created_at": "2025-10-17T16:17:53Z",
     "description": "Main repository for AI BAST Specialist Teal AI Agents Library",
@@ -2898,13 +2898,13 @@
     "name": "aibast-agents-library",
     "open_issues": 0,
     "owner": "microsoft",
-    "pushed_at": "2026-12-14T05:25:49Z",
+    "pushed_at": "2026-12-14T05:34:09Z",
     "site": "https://microsoft.github.io/aibast-agents-library/",
-    "size_kb": 5854177,
+    "size_kb": 5844852,
     "stars": 10,
     "url": "https://github.com/microsoft/aibast-agents-library",
     "watchers": 0
   },
   "schema": "aibast-impact-report/1.0",
-  "subject": "AIBAST weekly and monthly impact report - December 14, 2026"
+  "subject": "AIBAST weekly and monthly impact report - December 15, 2026"
 }
