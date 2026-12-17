@@ -2,7 +2,7 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-17T05:20:50Z`
+**Snapshot:** `2026-12-17T05:26:25Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
@@ -14,10 +14,10 @@
 | Clones excluding CI estimate | 37,944 | +2,239 (+6.3%) | +8,405 (+28.5%) |
 | AIBAST repository and Pages views | 1,865 | +77 observed | +460 observed |
 | jsDelivr file hits | 537 | +0 observed | +12 observed |
-| Release asset downloads | 4,689 | +1,040 (+28.5%) | +3,471 (+285.0%) |
+| Release asset downloads | 4,689 | +1,040 (+28.5%) | +3,239 (+223.4%) |
 | AIBAST direct agent file downloads | 1,454 | +106 (+7.9%) | +478 (+49.0%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
-| AIBAST installer file downloads | 493 | +45 (+10.0%) | +187 (+61.1%) |
+| AIBAST installer file downloads | 493 | +45 (+10.0%) | +179 (+57.0%) |
 | Unique cloners (14-day window) | 716 | +16 (+2.3%) snapshot change | -97 (-11.9%) snapshot change |
 | Unique visitors (14-day window) | 94 | +12 (+14.6%) snapshot change | +18 (+23.7%) snapshot change |
 
@@ -31,10 +31,10 @@
 | Open GitHub issues | 0 | -17 (-100.0%) | -16 (-100.0%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 2,112 | +256 (+13.8%) - partial | +848 (+67.1%) - partial |
+| Workshop usage events | 2,112 | +256 (+13.8%) - partial | +768 (+57.1%) - partial |
 | Workshop views (14-day top paths) | 3 | Baseline unavailable | Baseline unavailable |
 | Workshop file downloads | 520 | +3 (+0.6%) | +23 (+4.6%) |
-| Workshop bundle downloads | 1,589 | +250 (+18.7%) | +822 (+107.2%) |
+| Workshop bundle downloads | 1,589 | +250 (+18.7%) | +742 (+87.6%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -55,10 +55,10 @@
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| Tracked repository files | 13,206 | -131 (-1.0%) | +19 (+0.1%) |
-| Files covered by download observations | 13,206 | -131 (-1.0%) | +19 (+0.1%) |
-| Catalog agents | 95 | +0 (+0.0%) | +1 (+1.1%) |
-| Tracked SKILL.md files | 613 | -5 (-0.8%) | +6 (+1.0%) |
+| Tracked repository files | 13,206 | -131 (-1.0%) | -131 (-1.0%) |
+| Files covered by download observations | 13,206 | -131 (-1.0%) | -131 (-1.0%) |
+| Catalog agents | 95 | +0 (+0.0%) | +0 (+0.0%) |
+| Tracked SKILL.md files | 613 | -5 (-0.8%) | -5 (-0.8%) |
 | Canonical workshops | 72 | +0 (+0.0%) | +0 (+0.0%) |
 | Deployable stacks | 73 | +0 (+0.0%) | +0 (+0.0%) |
 | Industry verticals | 13 | +0 (+0.0%) | +0 (+0.0%) |
@@ -82,11 +82,11 @@
 ## Top monthly movers
 
 **Workshop usage**
-- Field Service Dispatch Agent: +24 (current 44)
-- Account Intelligence Agent: +20 (current 109)
-- Ask HR Agent: +15 (current 47)
-- Product Line Optimization Agent: +15 (current 28)
-- Inventory Visibility Agent: +14 (current 28)
+- Field Service Dispatch Agent: +23 (current 44)
+- Account Intelligence Agent: +19 (current 109)
+- Ask HR Agent: +14 (current 47)
+- Inventory Visibility Agent: +13 (current 28)
+- Product Line Optimization Agent: +13 (current 28)
 
 **Agent downloads**
 - Building Permit Processing Agent: +13 (current 31)
