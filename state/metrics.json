@@ -1,17 +1,17 @@
 {
  "schema": "aibast-metrics/1.0",
- "generated_at": "2026-12-17T05:26:25Z",
+ "generated_at": "2026-12-18T05:10:40Z",
  "repo": {
   "stars": 10,
   "forks": 11,
   "watchers": 0,
-  "open_issues": 0,
-  "size_kb": 5848109,
+  "open_issues": 1,
+  "size_kb": 5849909,
   "created_at": "2025-10-17T16:17:53Z",
-  "pushed_at": "2026-12-17T05:21:14Z",
+  "pushed_at": "2026-12-17T06:54:30Z",
   "description": "Main repository for AI BAST Specialist Teal AI Agents Library",
   "homepage": null,
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "carried_forward": false,
   "owner": "microsoft",
   "name": "aibast-agents-library",
@@ -19,8 +19,8 @@
   "site": "https://microsoft.github.io/aibast-agents-library/"
  },
  "totals": {
-  "downloads": 43170,
-  "clones": 37944,
+  "downloads": 43428,
+  "clones": 38202,
   "cdn_hits": 537,
   "release_downloads": 4689,
   "agent_file_downloads": 1454,
@@ -30,14 +30,14 @@
   "copilot_solution_downloads": 1383,
   "agent_upvotes": null,
   "agent_acquisitions": null,
-  "clones_excluding_ci_estimate": 37944,
+  "clones_excluding_ci_estimate": 38202,
   "ci_clone_estimate": 0,
-  "page_views": 1865,
-  "clone_uniques_14d": 716,
-  "view_uniques_14d": 94,
-  "clone_uniques_daily_sum": 5840,
-  "view_uniques_daily_sum": 632,
-  "days_tracked": 133,
+  "page_views": 1871,
+  "clone_uniques_14d": 724,
+  "view_uniques_14d": 91,
+  "clone_uniques_daily_sum": 5903,
+  "view_uniques_daily_sum": 638,
+  "days_tracked": 134,
   "tracking_since": "2026-07-26",
   "global_agent_distribution_fetch_events": 1454,
   "agents": 95,
@@ -50,13 +50,6 @@
   "total_kb": 2633.2
  },
  "daily": [
-  {
-   "date": "2026-09-07",
-   "clones": 72,
-   "clone_uniques": 28,
-   "views": 17,
-   "cdn": 0
-  },
   {
    "date": "2026-09-08",
    "clones": 118,
@@ -679,6 +672,13 @@
    "clone_uniques": 60,
    "views": 13,
    "cdn": 0
+  },
+  {
+   "date": "2026-12-16",
+   "clones": 258,
+   "clone_uniques": 63,
+   "views": 6,
+   "cdn": 0
   }
  ],
  "traffic": {
@@ -686,26 +686,14 @@
    {
     "path": "/microsoft/aibast-agents-library",
     "title": "Overview",
-    "count": 34,
-    "uniques": 26
-   },
-   {
-    "path": "/microsoft/aibast-agents-library/commits/main",
-    "title": "/commits/main",
-    "count": 11,
-    "uniques": 2
+    "count": 30,
+    "uniques": 24
    },
    {
     "path": "/microsoft/aibast-agents-library/tree/main/rapp_ai",
     "title": "/tree/main/rapp_ai",
     "count": 4,
     "uniques": 2
-   },
-   {
-    "path": "/microsoft/aibast-agents-library/commit/c68602f7ee6d7c079aa866f5157e023517277ef9",
-    "title": "/commit/c68602f7ee6d7c079aa866f5157e023517277ef9",
-    "count": 4,
-    "uniques": 1
    },
    {
     "path": "/microsoft/aibast-agents-library/tree/f8e44ed32489d8fecd3f2c867a4d37774da586c1/skills/aibast-business-case",
@@ -726,12 +714,6 @@
     "uniques": 2
    },
    {
-    "path": "/microsoft/aibast-agents-library/commits",
-    "title": "/commits",
-    "count": 3,
-    "uniques": 1
-   },
-   {
     "path": "/microsoft/aibast-agents-library/blob/main/docs/CLARITY.md",
     "title": "/blob/main/docs/CLARITY.md",
     "count": 2,
@@ -742,13 +724,31 @@
     "title": "/blob/main/rapp_ai/function_app.py",
     "count": 2,
     "uniques": 2
+   },
+   {
+    "path": "/microsoft/aibast-agents-library/blob/main/solutions/cart-abandonment-recovery/manual/skills/abandonment-analysis/SKILL.md",
+    "title": "/blob/main/solutions/cart-abandonment-recovery/manual/skills/abandonment-analysis/SKILL.md",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/microsoft/aibast-agents-library/blob/main/solutions/cart-abandonment-recovery/manual/skills/conversion-tracking/SKILL.md",
+    "title": "/blob/main/solutions/cart-abandonment-recovery/manual/skills/conversion-tracking/SKILL.md",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/microsoft/aibast-agents-library/blob/main/solutions/cross-selling/manual/skills/revenue-impact/SKILL.md",
+    "title": "/blob/main/solutions/cross-selling/manual/skills/revenue-impact/SKILL.md",
+    "count": 2,
+    "uniques": 2
    }
   ],
   "referrers": [
    {
     "referrer": "github.com",
-    "count": 44,
-    "uniques": 35
+    "count": 38,
+    "uniques": 33
    },
    {
     "referrer": "Google",
@@ -771,15 +771,15 @@
     "uniques": 1
    }
   ],
-  "clones_14d": 3965,
-  "views_14d": 194,
+  "clones_14d": 3952,
+  "views_14d": 169,
   "live": true,
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "unavailable_reason": null,
   "carried_forward": false
  },
  "cdn": {
-  "total_hits": 1511,
+  "total_hits": 1516,
   "bandwidth": 408352,
   "rank": null,
   "agent_hits": 1454,
@@ -787,7 +787,7 @@
   "files": [
    {
     "file": "/registry.json",
-    "hits": 932,
+    "hits": 937,
     "agent": null,
     "workshop": null,
     "kind": "catalog"
@@ -1066,7 +1066,7 @@
     "kind": "agent"
    }
   ],
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "carried_forward": false
  },
  "releases": {
@@ -3000,7 +3000,7 @@
     "assets": []
    }
   ],
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "carried_forward": false
  },
  "leaderboards": {
@@ -5579,7 +5579,7 @@
  ],
  "agent_discussion_coverage": {
   "status": "partial",
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "pages": 2,
   "discussions_scanned": 144,
   "diagnostics": {
@@ -5606,7 +5606,7 @@
  },
  "agent_upvote_coverage": {
   "status": "partial",
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "pages": 2,
   "discussions_scanned": 144,
   "discussions": 72,
@@ -5623,7 +5623,7 @@
  },
  "agent_acquisition_coverage": {
   "status": "partial",
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "pages": 2,
   "discussions_scanned": 144,
   "discussions": 72,
@@ -5641,12 +5641,12 @@
  "file_metrics": {
   "schema": "aibast-file-metrics/1.0",
   "source_status": "complete",
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "carried_forward": false,
   "totals": {
    "files": 13206,
    "observed_files": 13206,
-   "downloads": 1494,
+   "downloads": 1499,
    "by_kind": {
     "agent": {
      "files": 95,
@@ -5681,7 +5681,7 @@
     "catalog": {
      "files": 6,
      "observed_files": 6,
-     "downloads": 935
+     "downloads": 940
     },
     "code": {
      "files": 353,
@@ -27141,7 +27141,7 @@
     "kind": "catalog",
     "agent_name": null,
     "workshop_slug": null,
-    "downloads": 932,
+    "downloads": 937,
     "status": "observed"
    },
    {
@@ -111357,9 +111357,9 @@
  "workshops": {
   "totals": {
    "workshops": 72,
-   "usage_events": 2112,
-   "views_14d": 3,
-   "view_uniques_14d": 2,
+   "usage_events": 2118,
+   "views_14d": 9,
+   "view_uniques_14d": 8,
    "file_downloads": 520,
    "bundle_downloads": 1589,
    "feedback_reports": 0,
@@ -111368,7 +111368,7 @@
    "agent_upvotes": 4
   },
   "source_totals": {
-   "views_14d": 3,
+   "views_14d": 9,
    "file_downloads": 520,
    "bundle_downloads": 1589,
    "feedback_reports": 0
@@ -111376,7 +111376,7 @@
   "by_source": {
    "catalog": {
     "solutions": 54,
-    "usage_events": 1639,
+    "usage_events": 1645,
     "file_downloads": 448,
     "bundle_downloads": 1188
    },
@@ -111558,6 +111558,25 @@
     "feedback_closed": 0,
     "agent_upvotes": 0,
     "usage_events": 35
+   },
+   {
+    "catalog_key": "@aibast-agents-library/cart-abandonment-recovery",
+    "agent_name": "@aibast-agents-library/cart-abandonment-recovery",
+    "slug": "cart-abandonment-recovery",
+    "display_name": "Cart Abandonment Recovery Agent",
+    "quest_url": "solutions/cart-abandonment-recovery/quest.html",
+    "source": "catalog",
+    "origin": null,
+    "views_14d": 4,
+    "view_uniques_14d": 4,
+    "view_observed": true,
+    "file_downloads": 6,
+    "bundle_downloads": 22,
+    "feedback_reports": 0,
+    "feedback_open": 0,
+    "feedback_closed": 0,
+    "agent_upvotes": 0,
+    "usage_events": 32
    },
    {
     "catalog_key": "@aibast-agents-library/engineering-standards-advisor",
@@ -111750,18 +111769,18 @@
     "usage_events": 28
    },
    {
-    "catalog_key": "@aibast-agents-library/asset-maintenance-forecast",
-    "agent_name": "@aibast-agents-library/asset-maintenance-forecast",
-    "slug": "asset-maintenance-forecast",
-    "display_name": "Asset Maintenance Forecast Agent",
-    "quest_url": "solutions/asset-maintenance-forecast/quest.html",
+    "catalog_key": "@aibast-agents-library/cross-selling",
+    "agent_name": "@aibast-agents-library/cross-selling",
+    "slug": "cross-selling",
+    "display_name": "Cross-Selling Opportunities Agent",
+    "quest_url": "solutions/cross-selling/quest.html",
     "source": "catalog",
     "origin": null,
-    "views_14d": null,
-    "view_uniques_14d": null,
-    "view_observed": false,
-    "file_downloads": 6,
-    "bundle_downloads": 22,
+    "views_14d": 2,
+    "view_uniques_14d": 2,
+    "view_observed": true,
+    "file_downloads": 3,
+    "bundle_downloads": 23,
     "feedback_reports": 0,
     "feedback_open": 0,
     "feedback_closed": 0,
@@ -111769,11 +111788,11 @@
     "usage_events": 28
    },
    {
-    "catalog_key": "@aibast-agents-library/cart-abandonment-recovery",
-    "agent_name": "@aibast-agents-library/cart-abandonment-recovery",
-    "slug": "cart-abandonment-recovery",
-    "display_name": "Cart Abandonment Recovery Agent",
-    "quest_url": "solutions/cart-abandonment-recovery/quest.html",
+    "catalog_key": "@aibast-agents-library/asset-maintenance-forecast",
+    "agent_name": "@aibast-agents-library/asset-maintenance-forecast",
+    "slug": "asset-maintenance-forecast",
+    "display_name": "Asset Maintenance Forecast Agent",
+    "quest_url": "solutions/asset-maintenance-forecast/quest.html",
     "source": "catalog",
     "origin": null,
     "views_14d": null,
@@ -112135,25 +112154,6 @@
     "slug": "contract-risk-review",
     "display_name": "Contract Risk Review Agent",
     "quest_url": "solutions/contract-risk-review/quest.html",
-    "source": "catalog",
-    "origin": null,
-    "views_14d": null,
-    "view_uniques_14d": null,
-    "view_observed": false,
-    "file_downloads": 3,
-    "bundle_downloads": 23,
-    "feedback_reports": 0,
-    "feedback_open": 0,
-    "feedback_closed": 0,
-    "agent_upvotes": 0,
-    "usage_events": 26
-   },
-   {
-    "catalog_key": "@aibast-agents-library/cross-selling",
-    "agent_name": "@aibast-agents-library/cross-selling",
-    "slug": "cross-selling",
-    "display_name": "Cross-Selling Opportunities Agent",
-    "quest_url": "solutions/cross-selling/quest.html",
     "source": "catalog",
     "origin": null,
     "views_14d": null,
@@ -112763,7 +112763,7 @@
    "mixed_windows": true,
    "views": {
     "status": "live popular-path response",
-    "as_of": "2026-12-17T05:26:25Z",
+    "as_of": "2026-12-18T05:10:40Z",
     "censored": true,
     "diagnostics": {
      "duplicate_rows": 0,
@@ -112771,13 +112771,13 @@
      "invalid_rows": 0,
      "rejected_rows": 1,
      "ambiguous_rows": 0,
-     "observed_paths": 1
+     "observed_paths": 4
     },
     "scope": "Observed GitHub popular-path rows only, limited to GitHub's 14-day top-path window; absent workshops are censored, not verified zero. Path-level uniques can repeat across paths."
    },
    "downloads": {
     "status": "complete paginated jsDelivr file response",
-    "as_of": "2026-12-17T05:26:25Z",
+    "as_of": "2026-12-18T05:10:40Z",
     "pages": 1,
     "pagination": "complete",
     "diagnostics": {
@@ -112790,7 +112790,7 @@
    },
    "feedback": {
     "status": "workshop-feedback label + body marker union",
-    "as_of": "2026-12-17T05:26:25Z",
+    "as_of": "2026-12-18T05:10:40Z",
     "issues_scanned": 0,
     "pages": 3,
     "diagnostics": {
@@ -112802,7 +112802,7 @@
    },
    "agent_upvotes": {
     "status": "partial",
-    "as_of": "2026-12-17T05:26:25Z",
+    "as_of": "2026-12-18T05:10:40Z",
     "scope": "Native upvotes on each primary agent's canonical rating Discussion. This preference signal is separate from usage_events and acquisition Discussions."
    }
   },
@@ -112838,7 +112838,7 @@
     "url": "https://microsoft.github.io/aibast-agents-library/registry.json"
    }
   ],
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "carried_forward": false
  },
  "solution_packages": {
@@ -113146,7 +113146,7 @@
  "achievements": {
   "schema": "aibast-achievements/2.0",
   "status": "available",
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "carried_forward": false,
   "caveat": "Verified achievement points are server-scored from opt-in public GitHub progress claims. Each explicitly claimed achievement has a fixed value: started 5, local-proof 15, draft-builder 20, preview-proven 25, workshop-completed 35, and hard-mode-completed 50, for at most 150 points per workshop. Re-syncing unions achievement IDs without duplicating points. Profiles are public by explicit submission consent. GitHub verification confirms authenticated issue authorship and canonical claim format only; achievement completion remains self-reported and is not independently proven. Verified public achievements remain separate from local self-paced state, repository stars, agent upvotes, downloads, and workshop usage events.",
   "totals": {
@@ -114841,7 +114841,7 @@
  "workshop_certification": {
   "schema": "aibast-workshop-certification/1.0",
   "status": "available",
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "carried_forward": false,
   "totals": {
    "cohort_submissions": 0,
@@ -115596,7 +115596,7 @@
  "ecosystem": {
   "schema": "aibast-ecosystem-metrics/1.0",
   "status": "available",
-  "as_of": "2026-12-17T05:26:25Z",
+  "as_of": "2026-12-18T05:10:40Z",
   "sources": {
    "aibast": {
     "status": "available",
