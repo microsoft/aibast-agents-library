@@ -1,25 +1,25 @@
-**Subject:** AIBAST weekly and monthly impact report - December 20, 2026
+**Subject:** AIBAST weekly and monthly impact report - December 21, 2026
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-20T05:25:59Z`
+**Snapshot:** `2026-12-21T05:11:29Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| AIBAST observed repository downloads | 43,925 | +1,310 observed - partial | +7,472 observed - partial |
-| Git clones | 38,685 | +1,310 observed | +7,472 observed |
-| Clones excluding CI estimate | 38,685 | +2,649 (+7.4%) | +8,302 (+27.3%) |
-| AIBAST repository and Pages views | 1,935 | +93 observed | +492 observed |
+| AIBAST observed repository downloads | 44,354 | +1,174 observed - partial | +7,346 observed - partial |
+| Git clones | 38,897 | +1,174 observed | +7,346 observed |
+| Clones excluding CI estimate | 38,897 | +2,214 (+6.0%) | +8,308 (+27.2%) |
+| AIBAST repository and Pages views | 1,940 | +88 observed | +445 observed |
 | jsDelivr file hits | 537 | +0 observed | +0 observed |
-| Release asset downloads | 4,703 | +433 (+10.1%) | +2,991 (+174.7%) |
-| AIBAST direct agent file downloads | 1,455 | +105 (+7.8%) | +432 (+42.2%) |
-| AIBAST skill file downloads | 116 | +0 (+0.0%) | +11 (+10.5%) |
-| AIBAST installer file downloads | 505 | +37 (+7.9%) | +174 (+52.6%) |
-| Unique cloners (14-day window) | 687 | -23 (-3.2%) snapshot change | -192 (-21.8%) snapshot change |
-| Unique visitors (14-day window) | 106 | +26 (+32.5%) snapshot change | +37 (+53.6%) snapshot change |
+| Release asset downloads | 4,920 | +643 (+15.0%) | +2,986 (+154.4%) |
+| AIBAST direct agent file downloads | 1,455 | +101 (+7.5%) | +432 (+42.2%) |
+| AIBAST skill file downloads | 116 | +0 (+0.0%) | +0 (+0.0%) |
+| AIBAST installer file downloads | 505 | +33 (+7.0%) | +170 (+50.7%) |
+| Unique cloners (14-day window) | 689 | +20 (+3.0%) snapshot change | -195 (-22.1%) snapshot change |
+| Unique visitors (14-day window) | 105 | +23 (+28.0%) snapshot change | +31 (+41.9%) snapshot change |
 
 ## Community engagement
 
@@ -31,10 +31,10 @@
 | Open GitHub issues | 1 | +1 | -15 (-93.8%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 2,114 | +80 (+3.9%) - partial | +706 (+50.1%) - partial |
+| Workshop usage events | 2,186 | +149 (+7.3%) - partial | +695 (+46.6%) - partial |
 | Workshop views (14-day top paths) | 4 | Baseline unavailable | Baseline unavailable |
-| Workshop file downloads | 520 | +3 (+0.6%) | +17 (+3.4%) |
-| Workshop bundle downloads | 1,590 | +73 (+4.8%) | +685 (+75.7%) |
+| Workshop file downloads | 520 | +0 (+0.0%) | +6 (+1.2%) |
+| Workshop bundle downloads | 1,662 | +145 (+9.6%) | +685 (+70.1%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -66,27 +66,27 @@
 ## Top weekly movers
 
 **Workshop usage**
-- Cart Abandonment Recovery Agent: +5 (current 32)
-- Account Intelligence Agent: +4 (current 109)
-- Fraud Detection and Alert Agent: +2 (current 30)
-- Ask HR Agent: +1 (current 47)
-- Asset Maintenance Forecast Agent: +1 (current 28)
+- Cart Abandonment Recovery Agent: +6 (current 33)
+- Fraud Detection and Alert Agent: +3 (current 31)
+- Account Intelligence Agent: +2 (current 110)
+- Ask HR Agent: +2 (current 48)
+- Asset Maintenance Forecast Agent: +2 (current 29)
 
 **Agent downloads**
-- Meeting Prep: +4 (current 23)
 - Account Intelligence Agent: +3 (current 35)
 - Building Permit Processing Agent: +3 (current 31)
-- Account Intelligence Orchestrator: +2 (current 15)
 - Ask HR Agent: +2 (current 26)
+- Asset Maintenance Forecast Agent: +2 (current 24)
+- Care Gap Closure Agent: +2 (current 21)
 
 ## Top monthly movers
 
 **Workshop usage**
-- Field Service Dispatch Agent: +21 (current 44)
-- Account Intelligence Agent: +17 (current 109)
-- Cart Abandonment Recovery Agent: +14 (current 32)
-- Customer Escalations Agent: +11 (current 39)
-- Fraud Detection and Alert Agent: +11 (current 30)
+- Account Intelligence Agent: +17 (current 110)
+- Cart Abandonment Recovery Agent: +14 (current 33)
+- Customer Escalations Agent: +11 (current 40)
+- Fraud Detection and Alert Agent: +11 (current 31)
+- Procurement Agent: +11 (current 39)
 
 **Agent downloads**
 - Building Permit Processing Agent: +10 (current 31)
