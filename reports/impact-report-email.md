@@ -2,7 +2,7 @@
 
 # AIBAST - Weekly & Monthly Impact
 
-**Snapshot:** `2026-12-22T05:19:29Z`
+**Snapshot:** `2026-12-22T05:27:08Z`
 **Site:** https://microsoft.github.io/aibast-agents-library/
 
 ## Reach and consumption
@@ -11,30 +11,30 @@
 |---|---:|---:|---:|
 | AIBAST observed repository downloads | 44,610 | +1,199 observed - partial | +7,362 observed - partial |
 | Git clones | 39,143 | +1,199 observed | +7,362 observed |
-| Clones excluding CI estimate | 39,143 | +2,460 (+6.7%) | +8,175 (+26.4%) |
+| Clones excluding CI estimate | 39,143 | +2,460 (+6.7%) | +7,930 (+25.4%) |
 | AIBAST repository and Pages views | 1,941 | +76 observed | +425 observed |
 | jsDelivr file hits | 537 | +0 observed | +0 observed |
-| Release asset downloads | 4,930 | +432 (+9.6%) | +2,989 (+154.0%) |
+| Release asset downloads | 4,930 | +432 (+9.6%) | +2,768 (+128.0%) |
 | AIBAST direct agent file downloads | 1,456 | +102 (+7.5%) | +432 (+42.2%) |
 | AIBAST skill file downloads | 116 | +0 (+0.0%) | +0 (+0.0%) |
-| AIBAST installer file downloads | 514 | +38 (+8.0%) | +175 (+51.6%) |
-| Unique cloners (14-day window) | 675 | +6 (+0.9%) snapshot change | -177 (-20.8%) snapshot change |
-| Unique visitors (14-day window) | 100 | +18 (+22.0%) snapshot change | +25 (+33.3%) snapshot change |
+| AIBAST installer file downloads | 514 | +38 (+8.0%) | +171 (+49.9%) |
+| Unique cloners (14-day window) | 675 | +6 (+0.9%) snapshot change | -142 (-17.4%) snapshot change |
+| Unique visitors (14-day window) | 100 | +18 (+22.0%) snapshot change | +23 (+29.9%) snapshot change |
 
 ## Community engagement
 
 | Metric | Current | 7-day impact | 30-day impact |
 |---|---:|---:|---:|
-| GitHub stars | 10 | +0 (+0.0%) | +2 (+25.0%) |
+| GitHub stars | 10 | +0 (+0.0%) | +0 (+0.0%) |
 | GitHub forks | 12 | +1 (+9.1%) | +3 (+33.3%) |
 | GitHub watchers | 0 | +0 (+0.0%) | +0 (+0.0%) |
 | Open GitHub issues | 1 | +1 | -15 (-93.8%) |
 | Agent upvotes | Unavailable | Unavailable | Unavailable |
 | Signed-in agent acquisitions | Unavailable | Unavailable | Unavailable |
-| Workshop usage events | 2,186 | +77 (+3.7%) - partial | +695 (+46.6%) - partial |
+| Workshop usage events | 2,186 | +77 (+3.7%) - partial | +623 (+39.9%) - partial |
 | Workshop views (14-day top paths) | 4 | Baseline unavailable | Baseline unavailable |
 | Workshop file downloads | 520 | +0 (+0.0%) | +6 (+1.2%) |
-| Workshop bundle downloads | 1,662 | +73 (+4.6%) | +685 (+70.1%) |
+| Workshop bundle downloads | 1,662 | +73 (+4.6%) | +613 (+58.4%) |
 | Workshop feedback reports | 0 | +0 (+0.0%) | +0 (+0.0%) |
 
 ## Learning impact
@@ -82,11 +82,11 @@
 ## Top monthly movers
 
 **Workshop usage**
-- Account Intelligence Agent: +17 (current 110)
-- Cart Abandonment Recovery Agent: +14 (current 33)
-- Customer Escalations Agent: +11 (current 40)
-- Fraud Detection and Alert Agent: +11 (current 31)
-- Procurement Agent: +11 (current 39)
+- Account Intelligence Agent: +16 (current 110)
+- Cart Abandonment Recovery Agent: +13 (current 33)
+- Customer Escalations Agent: +10 (current 40)
+- Fraud Detection and Alert Agent: +10 (current 31)
+- Procurement Agent: +10 (current 39)
 
 **Agent downloads**
 - Building Permit Processing Agent: +10 (current 31)
