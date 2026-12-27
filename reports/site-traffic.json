@@ -1,49 +1,57 @@
 {
   "schema": "aibast-site-traffic/1.0",
-  "as_of": "2026-12-26",
-  "days_collected": 79,
+  "as_of": "2026-12-27",
+  "days_collected": 80,
   "this_week": {
     "days": 7,
-    "page_visits": 8,
+    "page_visits": 16,
     "staging_visits": 0,
-    "active_seconds_per_visit": 0,
+    "active_seconds_per_visit": 26,
     "top_pages": [
       {
+        "page": "/docs/installer.html",
+        "visits": 4
+      },
+      {
         "page": "/solutions/_shared/m365-copilot-demo.html",
-        "visits": 3
+        "visits": 4
+      },
+      {
+        "page": "/start.html",
+        "visits": 4
       },
       {
         "page": "Library home",
         "visits": 3
       },
       {
-        "page": "/docs/installer.html",
-        "visits": 2
+        "page": "/request-info.html",
+        "visits": 1
       }
     ],
     "friction": {
-      "DeadClickCount": 0,
-      "QuickbackClick": 0,
+      "DeadClickCount": 6,
+      "QuickbackClick": 19,
       "RageClickCount": 0
     }
   },
   "last_week": {
     "days": 7,
-    "page_visits": 67,
+    "page_visits": 63,
     "staging_visits": 0,
     "active_seconds_per_visit": 105,
     "top_pages": [
       {
         "page": "Library home",
-        "visits": 14
+        "visits": 13
       },
       {
         "page": "/solutions/_shared/m365-copilot-demo.html",
-        "visits": 12
+        "visits": 11
       },
       {
         "page": "/docs/installer.html",
-        "visits": 10
+        "visits": 9
       },
       {
         "page": "/docs/practice/windows.html",
@@ -66,17 +74,17 @@
         "visits": 3
       },
       {
-        "page": "/docs/rapp-guide.html",
-        "visits": 2
+        "page": "/academy.html",
+        "visits": 1
       },
       {
-        "page": "/academy.html",
+        "page": "/docs/rapp-guide.html",
         "visits": 1
       }
     ],
     "friction": {
       "DeadClickCount": 3,
-      "QuickbackClick": 15,
+      "QuickbackClick": 16,
       "RageClickCount": 0
     }
   }
